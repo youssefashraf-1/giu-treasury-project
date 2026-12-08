@@ -1,0 +1,4 @@
+1 M1 {"body":{"amount":50,"reason":"pizza"},"op":"spend","seq":1,"sig":"304402205b9b77545cb68d4bb322871efbd97d5e0a79f8234d290e557b3e510347383898022070b704e6fbff47676e10abde24ea79464781d35ce82402083dcb7857067a9748"}
+2 M2 {"body":{"amount":35,"reason":"posters"},"op":"spend","seq":1,"sig":"3046022100a5f5fe237af6db92dbbb5e24fc258239be265805608f259ea91bd84de1efaa1b022100f12b75d21489088115f1a3ab3b51bf768fc3ed87442fa89b0841484b1abdeaff"}
+3 M1 {"body":{"amount":12,"reason":"printing"},"op":"spend","seq":2,"sig":"3046022100aed165041f19f02f2a300e5acd0e96fc2e2c601ff2e9279643c4e1662151e0e6022100b57a2711ddd24c0b84774bfeb0d1db2ca603f2ee866c5f9c5853c0e4808db9f3"}
+4 M2 {"body":{"amount":20,"reason":"supplies"},"op":"spend","seq":2,"sig":"3045022100c4b55fa449ee97c776be7dc0840308da2e0dc0f5957873ad52d828cdc6ca9899022040b53d72e6302a51cf3d5c70705cc7538144ba169f8afbba82c1eb564655ccb7"}

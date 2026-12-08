@@ -1,0 +1,61 @@
+server   19:09:08  generated server signing key and exported public key
+server   19:09:08  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   19:09:08  listening on 127.0.0.1:5050
+server   19:09:08  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=908f8fc5
+server   19:09:08  sent server certificate, Y=61aa61f6, handshake signature=30450220
+server   19:09:08  handshake M1: signature=30440220 OK
+server   19:09:08  received AES-GCM counter=0 authentication OK
+server   19:09:09  registration M1 X_M=3026a4dd: stored first commitment
+server   19:09:09  sent AES-GCM counter=0 (54 bytes)
+server   19:09:09  received AES-GCM counter=1 authentication OK
+server   19:09:09  login M1 interactive: received R=9fbf4df3, sending e=fa7868ecadb10ffb8e04671caa09e2b7
+server   19:09:09  sent AES-GCM counter=1 (87 bytes)
+server   19:09:09  received AES-GCM counter=2 authentication OK
+server   19:09:09  login M1 interactive: R=9fbf4df3 e=fa7868ec z=56bb418d X_M=3026a4dd g^z = R*X_M^e: OK
+server   19:09:09  sent AES-GCM counter=2 (47 bytes)
+server   19:09:09  received AES-GCM counter=3 authentication OK
+server   19:09:09  request M1 seq=1 op='spend' amount=50 signature=30440220 OK, ledger #1
+server   19:09:09  sent AES-GCM counter=3 (67 bytes)
+server   19:09:09  connection M1 closed
+server   19:09:09  handshake M2: certificate OK (group 16003169-16004383-16006439-16009475), X=01b8817c
+server   19:09:09  sent server certificate, Y=c6c043e5, handshake signature=30440220
+server   19:09:09  handshake M2: signature=30450220 OK
+server   19:09:09  received AES-GCM counter=0 authentication OK
+server   19:09:09  registration M2 X_M=a72df4db: stored first commitment
+server   19:09:09  sent AES-GCM counter=0 (54 bytes)
+server   19:09:09  received AES-GCM counter=1 authentication OK
+server   19:09:09  login M2 noninteractive: sending one-time N=ec6fa896248f0b640d750b38b72738bf
+server   19:09:09  sent AES-GCM counter=1 (87 bytes)
+server   19:09:09  received AES-GCM counter=2 authentication OK
+server   19:09:09  login M2 noninteractive: R=817a1b39 e=6a1dd90a z=72b7120b X_M=a72df4db g^z = R*X_M^e: OK
+server   19:09:09  sent AES-GCM counter=2 (47 bytes)
+server   19:09:09  received AES-GCM counter=3 authentication OK
+server   19:09:09  request M2 seq=1 op='spend' amount=35 signature=30460221 OK, ledger #2
+server   19:09:09  sent AES-GCM counter=3 (67 bytes)
+server   19:09:09  connection M2 closed
+server   19:09:09  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=ca94edf9
+server   19:09:09  sent server certificate, Y=07e880c7, handshake signature=30450221
+server   19:09:09  handshake M1: signature=30450221 OK
+server   19:09:09  received AES-GCM counter=0 authentication OK
+server   19:09:09  login M1 noninteractive: sending one-time N=61708c81c9ba483d1cd1fddfbb3f2cb9
+server   19:09:09  sent AES-GCM counter=0 (87 bytes)
+server   19:09:09  received AES-GCM counter=1 authentication OK
+server   19:09:09  login M1 noninteractive: R=a98efc33 e=37c1c68b z=578b6076 X_M=3026a4dd g^z = R*X_M^e: OK
+server   19:09:09  sent AES-GCM counter=1 (47 bytes)
+server   19:09:09  received AES-GCM counter=2 authentication OK
+server   19:09:09  request M1 seq=2 op='spend' amount=12 signature=30460221 OK, ledger #3
+server   19:09:09  sent AES-GCM counter=2 (67 bytes)
+server   19:09:09  connection M1 closed
+server   19:09:09  handshake M2: certificate OK (group 16003169-16004383-16006439-16009475), X=2bf6ba93
+server   19:09:09  sent server certificate, Y=ec4b4622, handshake signature=30460221
+server   19:09:09  handshake M2: signature=30440220 OK
+server   19:09:09  received AES-GCM counter=0 authentication OK
+server   19:09:09  login M2 interactive: received R=42d6ecb7, sending e=42d75795af1af0730ad44787555831ab
+server   19:09:09  sent AES-GCM counter=0 (87 bytes)
+server   19:09:09  received AES-GCM counter=1 authentication OK
+server   19:09:09  login M2 interactive: R=42d6ecb7 e=42d75795 z=3ca535c6 X_M=a72df4db g^z = R*X_M^e: OK
+server   19:09:09  sent AES-GCM counter=1 (47 bytes)
+server   19:09:09  received AES-GCM counter=2 authentication OK
+server   19:09:09  request M2 seq=2 op='spend' amount=20 signature=30450221 OK, ledger #4
+server   19:09:09  sent AES-GCM counter=2 (67 bytes)
+server   19:09:09  connection M2 closed

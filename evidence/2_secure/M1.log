@@ -1,0 +1,18 @@
+M1       19:10:04  generated member signing key and exported public key
+M1       19:10:04  sent certificate and ephemeral X=9947aa4f
+M1       19:10:04  server certificate OK (group 16003169-16004383-16006439-16009475), Y=4dc1e49c, handshake signature=30440220 OK
+M1       19:10:04  sent member handshake signature=30450220
+M1       19:10:04  sending registration X_M=ec5ff48a
+M1       19:10:04  sent AES-GCM counter=0 (568 bytes)
+M1       19:10:04  received AES-GCM counter=0 authentication OK
+M1       19:10:04  sending interactive commitment R=3dd42b92
+M1       19:10:04  sent AES-GCM counter=1 (584 bytes)
+M1       19:10:04  received AES-GCM counter=1 authentication OK
+M1       19:10:04  received e=44b7f1b3, sending proof z=37efe715
+M1       19:10:04  sent AES-GCM counter=2 (563 bytes)
+M1       19:10:05  received AES-GCM counter=2 authentication OK
+M1       19:10:05  interactive login accepted
+M1       19:10:05  sending signed request seq=1 op='spend' signature=30450220
+M1       19:10:05  sent AES-GCM counter=3 (239 bytes)
+M1       19:10:05  received AES-GCM counter=3 authentication OK
+M1       19:10:05  server accepted seq=1 into ledger #1

@@ -1,0 +1,31 @@
+M2       19:09:08  generated member signing key and exported public key
+M2       19:09:09  sent certificate and ephemeral X=01b8817c
+M2       19:09:09  server certificate OK (group 16003169-16004383-16006439-16009475), Y=c6c043e5, handshake signature=30440220 OK
+M2       19:09:09  sent member handshake signature=30450220
+M2       19:09:09  sending registration X_M=a72df4db
+M2       19:09:09  sent AES-GCM counter=0 (568 bytes)
+M2       19:09:09  received AES-GCM counter=0 authentication OK
+M2       19:09:09  sent AES-GCM counter=1 (68 bytes)
+M2       19:09:09  received AES-GCM counter=1 authentication OK
+M2       19:09:09  received N=ec6fa896, sending proof R=817a1b39 z=72b7120b
+M2       19:09:09  sent AES-GCM counter=2 (1082 bytes)
+M2       19:09:09  received AES-GCM counter=2 authentication OK
+M2       19:09:09  noninteractive login accepted
+M2       19:09:09  sending signed request seq=1 op='spend' signature=30460221
+M2       19:09:09  sent AES-GCM counter=3 (243 bytes)
+M2       19:09:09  received AES-GCM counter=3 authentication OK
+M2       19:09:09  server accepted seq=1 into ledger #2
+M2       19:09:09  sent certificate and ephemeral X=2bf6ba93
+M2       19:09:09  server certificate OK (group 16003169-16004383-16006439-16009475), Y=ec4b4622, handshake signature=30460221 OK
+M2       19:09:09  sent member handshake signature=30440220
+M2       19:09:09  sending interactive commitment R=42d6ecb7
+M2       19:09:09  sent AES-GCM counter=0 (584 bytes)
+M2       19:09:09  received AES-GCM counter=0 authentication OK
+M2       19:09:09  received e=42d75795, sending proof z=3ca535c6
+M2       19:09:09  sent AES-GCM counter=1 (563 bytes)
+M2       19:09:09  received AES-GCM counter=1 authentication OK
+M2       19:09:09  interactive login accepted
+M2       19:09:09  sending signed request seq=2 op='spend' signature=30450221
+M2       19:09:09  sent AES-GCM counter=2 (242 bytes)
+M2       19:09:09  received AES-GCM counter=2 authentication OK
+M2       19:09:09  server accepted seq=2 into ledger #4

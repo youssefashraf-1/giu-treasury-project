@@ -1,0 +1,20 @@
+test_canonical_json_sorts_keys_and_removes_spaces (test_encoding.EncodingTests.test_canonical_json_sorts_keys_and_removes_spaces) ... ok
+test_round_trip (test_framing.FramingTests.test_round_trip) ... ok
+test_expired_certificate_refused (test_milestone1.Certificates.test_expired_certificate_refused) ... ok
+test_founder_issued_certificate_accepted (test_milestone1.Certificates.test_founder_issued_certificate_accepted) ... ok
+test_handshake_stops_when_server_signature_is_missing (test_milestone1.Certificates.test_handshake_stops_when_server_signature_is_missing) ... ok
+test_wrong_issuer_group_and_name_refused (test_milestone1.Certificates.test_wrong_issuer_group_and_name_refused) ... ok
+test_binary_frame_round_trip_and_independent_counters (test_milestone1.Channel.test_binary_frame_round_trip_and_independent_counters) ... ok
+test_directional_keys_are_bound_to_the_transcript (test_milestone1.Channel.test_directional_keys_are_bound_to_the_transcript) ... ok
+test_invalid_tag_refused_without_advancing (test_milestone1.Channel.test_invalid_tag_refused_without_advancing) ... ok
+test_used_counter_refused_without_advancing (test_milestone1.Channel.test_used_counter_refused_without_advancing) ... ok
+test_interactive_proof_and_subgroup (test_milestone1.LoginAndLedger.test_interactive_proof_and_subgroup) ... ok
+test_noninteractive_proof_is_bound_to_fresh_challenge (test_milestone1.LoginAndLedger.test_noninteractive_proof_is_bound_to_fresh_challenge) ... ok
+test_only_valid_increasing_requests_reach_persistent_ledger (test_milestone1.LoginAndLedger.test_only_valid_increasing_requests_reach_persistent_ledger) ... ok
+test_registration_and_nonce_invariants_survive_restart (test_milestone1.LoginAndLedger.test_registration_and_nonce_invariants_survive_restart) ... ok
+test_signature_covers_body_member_group_and_sequence (test_milestone1.LoginAndLedger.test_signature_covers_body_member_group_and_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.393s
+
+OK

@@ -1,0 +1,19 @@
+server   19:10:04  generated server signing key and exported public key
+server   19:10:04  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   19:10:04  listening on 127.0.0.1:5050
+server   19:10:04  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=9947aa4f
+server   19:10:04  sent server certificate, Y=4dc1e49c, handshake signature=30440220
+server   19:10:04  handshake M1: signature=30450220 OK
+server   19:10:04  received AES-GCM counter=0 authentication OK
+server   19:10:04  registration M1 X_M=ec5ff48a: stored first commitment
+server   19:10:04  sent AES-GCM counter=0 (54 bytes)
+server   19:10:04  received AES-GCM counter=1 authentication OK
+server   19:10:04  login M1 interactive: received R=3dd42b92, sending e=44b7f1b37671177bb2ff3fce1fed0a63
+server   19:10:04  sent AES-GCM counter=1 (87 bytes)
+server   19:10:04  received AES-GCM counter=2 authentication OK
+server   19:10:05  login M1 interactive: R=3dd42b92 e=44b7f1b3 z=37efe715 X_M=ec5ff48a g^z = R*X_M^e: OK
+server   19:10:05  sent AES-GCM counter=2 (47 bytes)
+server   19:10:05  received AES-GCM counter=3 authentication OK
+server   19:10:05  request M1 seq=1 op='spend' amount=50 signature=30450220 OK, ledger #1
+server   19:10:05  sent AES-GCM counter=3 (67 bytes)
+server   19:10:05  connection M1 closed

@@ -1,0 +1,19 @@
+Secure TCP capture | 8 December 2026 | Docker Linux loopback
+Read with Wireshark: tcp.port == 5050 || tcp.port == 6000
+Follow TCP Stream: stream 0. Frame numbers refer to the bundled pcapng.
+Each length excludes its four-byte prefix. GCM payload lengths include the nonce and tag.
+
+Packet  4   M1 -> server   clear handshake: X, cert | GROUP 16003169-16004383-16006439-16009475 | X=9947aa4f...
+Packet  6   server -> M1   clear handshake: Y, cert, sig | GROUP 16003169-16004383-16006439-16009475 | Y=4dc1e49c...
+Packet  8   M1 -> server   clear handshake: sig
+Packet 10   M1 -> server   AES-GCM counter 0, 568 bytes (registration per matching log)
+Packet 12   server -> M1   AES-GCM counter 0, 54 bytes (registration acknowledgement per matching log)
+Packet 13   M1 -> server   AES-GCM counter 1, 584 bytes (login commitment per matching log)
+Packet 14   server -> M1   AES-GCM counter 1, 87 bytes (login challenge per matching log)
+Packet 15   M1 -> server   AES-GCM counter 2, 563 bytes (login proof per matching log)
+Packet 17   server -> M1   AES-GCM counter 2, 47 bytes (login acknowledgement per matching log)
+Packet 18   M1 -> server   AES-GCM counter 3, 239 bytes (signed request per matching log)
+Packet 20   server -> M1   AES-GCM counter 3, 67 bytes (request acknowledgement per matching log)
+
+Verified one TCP stream, three clear handshake messages, and four encrypted frames in each direction.
+M1 registered, completed interactive login, and wrote signed request sequence 1 to the ledger.

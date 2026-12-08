@@ -1,0 +1,1 @@
+1 M1 {"body":{"amount":50,"reason":"pizza"},"op":"spend","seq":1,"sig":"304502205ae7a67e98e78d3b2fdab11eb01e04fd0e76e1a4196a8715f68977ebb901eacf022100c14f4a7bfdd67c04e2cd6b83f2e0c2135cfe087aa4f4ef824c205843e6bab7f7"}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+runtime/
+*.pem
+*.key
+*.secret
+*.share
+*.pcapng
+
+# Keep the captures and matching logs that are part of the deliverable.
+!evidence/**/*.log
+!evidence/**/*.pcapng
