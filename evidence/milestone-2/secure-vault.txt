@@ -1,0 +1,71 @@
+Milestone 2 secure vault — 9 December 2026
+CLI demos over authenticated TCP on 127.0.0.1 in fresh runtimes.
+
+3of5
+server   15:20:37  loaded founder-signed vault a92bb782d177 (3 of 5)
+M1: share matches the founder's commitments
+M2: share matches the founder's commitments
+M3: share matches the founder's commitments
+M4: share matches the founder's commitments
+M5: share matches the founder's commitments
+first group: 1 3 5 | Opening 6
+M1: proof accepted for opening 6 (1/3 verified)
+M3: proof accepted for opening 6 (2/3 verified)
+Vault opening 6 pending: 2/3 approved
+M5: proof accepted for opening 6 (3/3 verified)
+first opening matches the input file byte for byte.
+second group: 2 4 5 | Opening 15
+M2: proof accepted for opening 15 (1/3 verified)
+M4: proof accepted for opening 15 (2/3 verified)
+Vault opening 15 pending: 2/3 approved
+M5: proof accepted for opening 15 (3/3 verified)
+second opening matches the input file byte for byte.
+Threshold verified: 3 of 5. Both groups recovered the same file.
+
+2of4
+server   15:20:37  loaded founder-signed vault b48dc6f504c2 (2 of 4)
+M1: share matches the founder's commitments
+M2: share matches the founder's commitments
+M3: share matches the founder's commitments
+M4: share matches the founder's commitments
+first group: 1 2 | Opening 5
+M1: proof accepted for opening 5 (1/2 verified)
+Vault opening 5 pending: 1/2 approved
+M2: proof accepted for opening 5 (2/2 verified)
+first opening matches the input file byte for byte.
+second group: 3 4 | Opening 12
+M3: proof accepted for opening 12 (1/2 verified)
+Vault opening 12 pending: 1/2 approved
+M4: proof accepted for opening 12 (2/2 verified)
+second opening matches the input file byte for byte.
+Threshold verified: 2 of 4. Both groups recovered the same file.
+
+4of5
+server   15:20:37  loaded founder-signed vault 59502b5089ad (4 of 5)
+M1: share matches the founder's commitments
+M2: share matches the founder's commitments
+M3: share matches the founder's commitments
+M4: share matches the founder's commitments
+M5: share matches the founder's commitments
+first group: 1 2 3 4 | Opening 6
+M1: proof accepted for opening 6 (1/4 verified)
+M2: proof accepted for opening 6 (2/4 verified)
+M3: proof accepted for opening 6 (3/4 verified)
+Vault opening 6 pending: 3/4 approved
+M4: proof accepted for opening 6 (4/4 verified)
+first opening matches the input file byte for byte.
+second group: 2 3 4 5 | Opening 17
+M2: proof accepted for opening 17 (1/4 verified)
+M3: proof accepted for opening 17 (2/4 verified)
+M4: proof accepted for opening 17 (3/4 verified)
+Vault opening 17 pending: 3/4 approved
+M5: proof accepted for opening 17 (4/4 verified)
+second opening matches the input file byte for byte.
+Threshold verified: 4 of 5. Both groups recovered the same file.
+
+Milestone 1 regression
+1 M1
+2 M2
+3 M1
+4 M2
+Four signed entries accepted using the original secure demo.

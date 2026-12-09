@@ -1,5 +1,6 @@
 """Member entry point for secure login and signed treasury requests."""
 import argparse
+from pathlib import Path
 import re
 
 from .channel import member_handshake
@@ -12,6 +13,7 @@ from .login import begin_interactive_login, make_interactive_response
 from .login import make_noninteractive_response, register_login_secret
 from .network import connect
 from .requests import MAX_SEQUENCE, sign_request
+from .vault_client import run_vault_command
 
 
 def own_login_secret(name: str, register: bool) -> tuple[int, int]:
@@ -74,7 +76,21 @@ def main() -> None:
     parser.add_argument("--seq", type=int, help="send a signed request with this sequence number")
     parser.add_argument("--op", default="spend")
     parser.add_argument("--body", default='{"amount":50,"reason":"pizza"}')
+    vault = parser.add_mutually_exclusive_group()
+    vault.add_argument("--vault-check", action="store_true", help="check the founder-signed commitments")
+    vault.add_argument("--vault-open", action="store_true", help="request a new vault opening")
+    vault.add_argument("--vault-approve", type=int, metavar="ID", help="approve an opening")
+    vault.add_argument("--vault-status", type=int, metavar="ID", help="retrieve an opening result")
+    parser.add_argument("--output", type=Path, help="new destination file for --vault-status")
     args = parser.parse_args()
+    uses_vault = (args.vault_check or args.vault_open or args.vault_approve is not None
+                  or args.vault_status is not None)
+    if uses_vault and args.seq is None:
+        parser.error("vault commands require --seq")
+    if (args.vault_status is not None) != (args.output is not None):
+        parser.error("--vault-status and --output must be used together")
+    if (args.vault_check or args.vault_approve is not None) and args.seq == MAX_SEQUENCE:
+        parser.error("this vault action may need one more sequence number")
     validate_group()
     if not re.fullmatch(r"M[1-9][0-9]*", args.name) or not 1 <= int(args.name[1:]) <= args.n:
         parser.error("member name is outside the configured roster")
@@ -97,7 +113,9 @@ def main() -> None:
                 require_reply(channel, sock, log, "registration-ok")
             login(sock, channel, args.name, args.login, secret, commitment, log)
             del secret
-            if args.seq is not None:
+            if uses_vault:
+                run_vault_command(args, channel, sock, private, founder_key, log)
+            elif args.seq is not None:
                 body = decode_json(args.body.encode("utf-8"))
                 if not isinstance(body, dict) or not args.op:
                     raise ProtocolError("the request needs an operation and a JSON object body")

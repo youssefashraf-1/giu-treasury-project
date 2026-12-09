@@ -50,6 +50,11 @@ class TreasuryState:
                     return nonce
 
     def append_request(self, name: str, public_key, request: dict) -> int:
+        entry, _ = self.record_request(name, public_key, request)
+        return entry
+
+    def record_request(self, name, public_key, request, process=None):
+        """Record a verified request and apply its operation in one SQLite transaction."""
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             last, = db.execute("SELECT COALESCE(MAX(seq), -1) FROM ledger WHERE member = ?",
@@ -58,7 +63,9 @@ class TreasuryState:
                 raise ProtocolError(f"request signature, fields or sequence invalid (last={last})")
             cursor = db.execute("INSERT INTO ledger(member, seq, request) VALUES (?, ?, ?)",
                                 (name, request["seq"], canonical_json(request).decode()))
-            return cursor.lastrowid
+            entry = cursor.lastrowid
+            result = process(db, name, request, entry) if process else None
+            return entry, result
 
     def entries(self):
         with closing(sqlite3.connect(self.path)) as db:

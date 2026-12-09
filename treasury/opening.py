@@ -1,20 +1,46 @@
-"""Milestone 2 verifiable decryption shares. A5 is mandatory."""
+"""Chaum-Pedersen proofs and threshold combination for a vault ciphertext."""
+import secrets
 
-def make_decryption_share(share: int, member_index: int, c1: int, *args, **kwargs):
-    """TODO: d_i=c1^s_i and a Chaum-Pedersen equality-of-discrete-logs proof."""
-    raise NotImplementedError
+from .config import G, P, Q
+from .encoding import H, parse_hex
+from .login import is_group_element
+from .sharing import lagrange_coefficient
 
-
-def verify_decryption_share(*args, **kwargs) -> bool:
-    """TODO: verify both proof equations before accepting d_i.
-
-    Mandatory A5 comparison: --weak no-proof must skip this verification;
-    secure mode must reject an invalid/missing proof and continue with valid
-    participants if at least t valid shares remain.
-    """
-    raise NotImplementedError
+HEX_DIGITS = (P.bit_length() + 3) // 4
+PROOF_FIELDS = ("d", "T1", "T2", "z")
 
 
-def combine_decryption_shares(*args, **kwargs):
-    """TODO: Lagrange-combine t accepted decryption shares."""
-    raise NotImplementedError
+def make_decryption_share(share: int, member_index: int, c1: int, h_i: int) -> dict:
+    w = 1 + secrets.randbelow(Q - 1)
+    d = pow(c1, share, P)
+    T1 = pow(G, w, P)
+    T2 = pow(c1, w, P)
+    e = H("dec", member_index, c1, h_i, d, T1, T2, q=Q)
+    z = (w + e * share) % Q
+    return {field: format(value, "x") for field, value in zip(PROOF_FIELDS, (d, T1, T2, z))}
+
+
+def verify_decryption_share(proof: dict, index: int, c1: int, h_i: int) -> bool:
+    if not isinstance(proof, dict) or set(proof) != set(PROOF_FIELDS):
+        return False
+    try:
+        d, T1, T2, z = (parse_hex(proof[field], HEX_DIGITS) for field in PROOF_FIELDS)
+    except ValueError:
+        return False
+    if not 0 <= z < Q or any(not is_group_element(x, P, Q) for x in (d, T1, T2)):
+        return False
+    e = H("dec", index, c1, h_i, d, T1, T2, q=Q)
+    return (pow(G, z, P) == T1 * pow(h_i, e, P) % P
+            and pow(c1, z, P) == T2 * pow(d, e, P) % P)
+
+
+def combine_decryption_shares(shares: dict[int, int], threshold: int) -> int:
+    """Interpolate in the exponent using already verified partial decryptions."""
+    if not 1 <= threshold <= len(shares):
+        raise ValueError("insufficient verified decryption shares")
+    indices = sorted(shares)[:threshold]
+    result = 1
+    for index in indices:
+        weight = lagrange_coefficient(index, indices, Q)
+        result = result * pow(shares[index], weight, P) % P
+    return result

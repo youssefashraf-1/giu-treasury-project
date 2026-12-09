@@ -19,11 +19,11 @@
 - [ ] Optional bonus attack.
 
 ## Milestone 2 — treasury key
-- [ ] General Shamir sharing for configurable `t` and `n`.
-- [ ] Signed public commitments and member-side share verification.
-- [ ] Encrypted vault file and erasure of founder's temporary secret values.
-- [ ] Decryption shares with equality-of-discrete-logs proofs.
-- [ ] Lagrange combination using any valid threshold-sized subset.
+- [x] General Shamir sharing for configurable `t` and `n`.
+- [x] Signed public commitments and member-side share verification.
+- [x] Encrypted vault file and erasure of founder's temporary secret values.
+- [x] Decryption shares with equality-of-discrete-logs proofs.
+- [x] Lagrange combination using any valid threshold-sized subset.
 - [ ] Mandatory A5: implement `--weak no-proof`; show invalid share damage and proof-based rejection.
 - [ ] Optional bonus A6: implement `--weak no-share-check`.
 

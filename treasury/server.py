@@ -11,6 +11,8 @@ from .logging_utils import get_logger
 from .login import is_group_element, verify_interactive_login
 from .network import serve_connections
 from .state import TreasuryState
+from .vault import VAULT_PATH, EncryptedVault
+from .vault_service import VAULT_OPERATIONS, VaultService
 
 LOGIN_HEX_DIGITS = (P.bit_length() + 3) // 4
 
@@ -63,7 +65,7 @@ def authenticate(sock, channel, name, state, log) -> None:
     channel.send(sock, {"type": "login-ok"}, log)
 
 
-def session(sock, address, identity, members, state, log) -> None:
+def session(sock, address, identity, members, state, log, vault=None) -> None:
     name = f"peer at {address[0]}:{address[1]}"
     try:
         name, member_key, channel = server_handshake(sock, *identity, members, log)
@@ -73,6 +75,15 @@ def session(sock, address, identity, members, state, log) -> None:
             if request is None:
                 log.info("connection %s closed", name)
                 return
+            op = request.get("op")
+            if isinstance(op, str) and op in VAULT_OPERATIONS:
+                if vault is None:
+                    raise ProtocolError("no vault configured; run founder vault setup and restart the server")
+                entry, result = state.record_request(name, member_key, request, vault.process)
+                audit = {key: value for key, value in result.items() if key not in {"data", "manifest"}}
+                log.info("vault %s %s seq=%d ledger #%d %s", name, op, request["seq"], entry, audit)
+                channel.send(sock, {"type": "vault-ok", "result": result, "seq": request["seq"]}, log)
+                continue
             entry = state.append_request(name, member_key, request)
             amount = request["body"].get("amount")
             log.info("request %s seq=%d op=%r amount=%r signature=%s OK, ledger #%d",
@@ -113,10 +124,19 @@ def main() -> None:
         identity = load_identity("server")
         state = TreasuryState(state_path)
         members = {f"M{i}" for i in range(1, args.n + 1)}
+        vault = None
+        if VAULT_PATH.is_file():
+            encrypted = EncryptedVault.load(identity[2])
+            manifest = encrypted.manifest
+            if manifest.member_count != args.n:
+                raise ProtocolError("server --n differs from the founder-signed vault roster")
+            vault = VaultService(encrypted, state_path)
+            log.info("loaded founder-signed vault %s (%d of %d)",
+                     manifest.id[:12], manifest.threshold, manifest.member_count)
         log.info("loaded founder-signed server certificate for group %s", GROUP)
 
         def handle_connection(sock, address):
-            session(sock, address, identity, members, state, log)
+            session(sock, address, identity, members, state, log, vault)
 
         serve_connections(handle_connection, args.host, args.port, log)
     except KeyboardInterrupt:
