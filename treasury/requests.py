@@ -1,6 +1,7 @@
 """Milestone 1 signed requests and sequence-number protection."""
 from .certificates import sign, verify
 from .config import GROUP
+from .framing import ProtocolError, require_fields
 
 MAX_SEQUENCE = 2**63 - 1
 
@@ -23,3 +24,11 @@ def verify_request(public_key, request: dict, last_sequence: int, *, name: str,
             or not isinstance(op, str) or not op or not isinstance(body, dict)):
         return False
     return verify(public_key, request_transcript(group, name, seq, op, body), request["sig"])
+
+
+def exchange_signed_request(channel, sock, log, private, name, seq, op, body, reply_type):
+    channel.send(sock, sign_request(private, GROUP, name, seq, op, body), log)
+    reply = require_fields(channel.receive(sock, log), "type", "seq", "result")
+    if reply["type"] != reply_type or reply["seq"] != seq:
+        raise ProtocolError("invalid signed-operation acknowledgement")
+    return reply["result"]

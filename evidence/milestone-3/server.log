@@ -1,0 +1,470 @@
+server   15:29:21  generated server signing key and exported public key
+server   15:29:22  loaded founder-signed vault f0afd195c4a7 (3 of 5)
+server   15:29:22  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   15:29:22  listening on 127.0.0.1:15053
+server   15:29:22  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=b7eebd80
+server   15:29:22  sent server certificate, Y=9e173c5f, handshake signature=30440220
+server   15:29:22  handshake M1: signature=30440220 OK
+server   15:29:22  received AES-GCM counter=0 authentication OK
+server   15:29:23  registration M1 X_M=50570d88: stored first commitment
+server   15:29:23  sent AES-GCM counter=0 (54 bytes)
+server   15:29:23  received AES-GCM counter=1 authentication OK
+server   15:29:23  login M1 interactive: received R=e71f3275, sending e=1786d3e6ea849505d83508c6cac503e2
+server   15:29:23  sent AES-GCM counter=1 (87 bytes)
+server   15:29:23  received AES-GCM counter=2 authentication OK
+server   15:29:23  login M1 interactive: R=e71f3275 e=1786d3e6 z=44b029d3 X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:23  sent AES-GCM counter=2 (47 bytes)
+server   15:29:23  received AES-GCM counter=3 authentication OK
+server   15:29:23  vault M1 vault-info seq=1 ledger #1 {}
+server   15:29:23  sent AES-GCM counter=3 (3023 bytes)
+server   15:29:23  connection M1 closed
+server   15:29:23  handshake M2: certificate OK (group 16003169-16004383-16006439-16009475), X=2bc083bd
+server   15:29:23  sent server certificate, Y=c951b783, handshake signature=30460221
+server   15:29:23  handshake M2: signature=30440220 OK
+server   15:29:23  received AES-GCM counter=0 authentication OK
+server   15:29:23  registration M2 X_M=5946a2ef: stored first commitment
+server   15:29:23  sent AES-GCM counter=0 (54 bytes)
+server   15:29:23  received AES-GCM counter=1 authentication OK
+server   15:29:23  login M2 interactive: received R=6d03aa1f, sending e=cbe1047af4f738c77c9ff7f45f1ac1bf
+server   15:29:23  sent AES-GCM counter=1 (87 bytes)
+server   15:29:23  received AES-GCM counter=2 authentication OK
+server   15:29:23  login M2 interactive: R=6d03aa1f e=cbe1047a z=72b527c5 X_M=5946a2ef g^z = R*X_M^e: OK
+server   15:29:23  sent AES-GCM counter=2 (47 bytes)
+server   15:29:23  received AES-GCM counter=3 authentication OK
+server   15:29:23  vault M2 vault-info seq=1 ledger #2 {}
+server   15:29:23  sent AES-GCM counter=3 (3023 bytes)
+server   15:29:23  connection M2 closed
+server   15:29:23  handshake M3: certificate OK (group 16003169-16004383-16006439-16009475), X=5ebce6fb
+server   15:29:23  sent server certificate, Y=bf76b9eb, handshake signature=30450221
+server   15:29:23  handshake M3: signature=30460221 OK
+server   15:29:23  received AES-GCM counter=0 authentication OK
+server   15:29:23  registration M3 X_M=73b38b77: stored first commitment
+server   15:29:23  sent AES-GCM counter=0 (54 bytes)
+server   15:29:24  received AES-GCM counter=1 authentication OK
+server   15:29:24  login M3 interactive: received R=6b467fbc, sending e=5c23866a5d081d4b0f8802f72dc086ed
+server   15:29:24  sent AES-GCM counter=1 (87 bytes)
+server   15:29:24  received AES-GCM counter=2 authentication OK
+server   15:29:24  login M3 interactive: R=6b467fbc e=5c23866a z=429d4663 X_M=73b38b77 g^z = R*X_M^e: OK
+server   15:29:24  sent AES-GCM counter=2 (47 bytes)
+server   15:29:24  received AES-GCM counter=3 authentication OK
+server   15:29:24  vault M3 vault-info seq=1 ledger #3 {}
+server   15:29:24  sent AES-GCM counter=3 (3023 bytes)
+server   15:29:24  connection M3 closed
+server   15:29:24  handshake M4: certificate OK (group 16003169-16004383-16006439-16009475), X=c8ad64c8
+server   15:29:24  sent server certificate, Y=7c91cfb3, handshake signature=30450220
+server   15:29:24  handshake M4: signature=30450220 OK
+server   15:29:24  received AES-GCM counter=0 authentication OK
+server   15:29:24  registration M4 X_M=c0ca3064: stored first commitment
+server   15:29:24  sent AES-GCM counter=0 (54 bytes)
+server   15:29:24  received AES-GCM counter=1 authentication OK
+server   15:29:24  login M4 interactive: received R=6f9894bd, sending e=84b33310aa248eeb8f67cc9ee35f87f2
+server   15:29:24  sent AES-GCM counter=1 (87 bytes)
+server   15:29:24  received AES-GCM counter=2 authentication OK
+server   15:29:24  login M4 interactive: R=6f9894bd e=84b33310 z=6569fdcf X_M=c0ca3064 g^z = R*X_M^e: OK
+server   15:29:24  sent AES-GCM counter=2 (47 bytes)
+server   15:29:24  received AES-GCM counter=3 authentication OK
+server   15:29:24  vault M4 vault-info seq=1 ledger #4 {}
+server   15:29:24  sent AES-GCM counter=3 (3023 bytes)
+server   15:29:24  connection M4 closed
+server   15:29:24  handshake M5: certificate OK (group 16003169-16004383-16006439-16009475), X=ec14d6ee
+server   15:29:24  sent server certificate, Y=aa5115e5, handshake signature=30450220
+server   15:29:24  handshake M5: signature=30440220 OK
+server   15:29:24  received AES-GCM counter=0 authentication OK
+server   15:29:24  registration M5 X_M=f77ba7f7: stored first commitment
+server   15:29:24  sent AES-GCM counter=0 (54 bytes)
+server   15:29:24  received AES-GCM counter=1 authentication OK
+server   15:29:24  login M5 interactive: received R=939f1cd6, sending e=b54880a6fac943eeaee449446572214b
+server   15:29:24  sent AES-GCM counter=1 (87 bytes)
+server   15:29:24  received AES-GCM counter=2 authentication OK
+server   15:29:25  login M5 interactive: R=939f1cd6 e=b54880a6 z=17d40e2a X_M=f77ba7f7 g^z = R*X_M^e: OK
+server   15:29:25  sent AES-GCM counter=2 (47 bytes)
+server   15:29:25  received AES-GCM counter=3 authentication OK
+server   15:29:25  vault M5 vault-info seq=1 ledger #5 {}
+server   15:29:25  sent AES-GCM counter=3 (3023 bytes)
+server   15:29:25  connection M5 closed
+server   15:29:25  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=5176af86
+server   15:29:25  sent server certificate, Y=9db5752e, handshake signature=30460221
+server   15:29:25  handshake M1: signature=30450220 OK
+server   15:29:25  received AES-GCM counter=0 authentication OK
+server   15:29:25  login M1 interactive: received R=b38c56c2, sending e=f9578dcea3e477997d768e99161ccff4
+server   15:29:25  sent AES-GCM counter=0 (87 bytes)
+server   15:29:25  received AES-GCM counter=1 authentication OK
+server   15:29:25  login M1 interactive: R=b38c56c2 e=f9578dce z=1e1cc7fa X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:25  sent AES-GCM counter=1 (47 bytes)
+server   15:29:25  received AES-GCM counter=2 authentication OK
+server   15:29:25  vote M1 vote-propose seq=10 ledger #6 {'vote': 6}
+server   15:29:25  sent AES-GCM counter=2 (75 bytes)
+server   15:29:25  connection M1 closed
+server   15:29:25  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=4495e9a9
+server   15:29:25  sent server certificate, Y=b118af13, handshake signature=30460221
+server   15:29:25  handshake M1: signature=30440220 OK
+server   15:29:25  received AES-GCM counter=0 authentication OK
+server   15:29:25  login M1 interactive: received R=8e73c1a2, sending e=2fb03d8082f68f9cee04680e79049d81
+server   15:29:25  sent AES-GCM counter=0 (87 bytes)
+server   15:29:25  received AES-GCM counter=1 authentication OK
+server   15:29:25  login M1 interactive: R=8e73c1a2 e=2fb03d80 z=1d74bffc X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:25  sent AES-GCM counter=1 (47 bytes)
+server   15:29:25  received AES-GCM counter=2 authentication OK
+server   15:29:25  vote M1 vote-status seq=11 ledger #7 {'vote': 6, 'ballots': 0, 'members': 5, 'verified': 0, 'threshold': 3, 'status': 'pending'}
+server   15:29:25  sent AES-GCM counter=2 (145 bytes)
+server   15:29:25  connection M1 closed
+server   15:29:25  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=94293b4b
+server   15:29:25  sent server certificate, Y=19f4d758, handshake signature=30460221
+server   15:29:25  handshake M1: signature=30460221 OK
+server   15:29:25  received AES-GCM counter=0 authentication OK
+server   15:29:25  login M1 interactive: received R=45d329ee, sending e=df015de7db9fd5bfef113a54398af6b0
+server   15:29:25  sent AES-GCM counter=0 (87 bytes)
+server   15:29:25  received AES-GCM counter=1 authentication OK
+server   15:29:25  login M1 interactive: R=45d329ee e=df015de7 z=7a1f8d4a X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:25  sent AES-GCM counter=1 (47 bytes)
+server   15:29:25  received AES-GCM counter=2 authentication OK
+server   15:29:25  vote M1 vote-info seq=12 ledger #8 {'vote': 6}
+server   15:29:25  sent AES-GCM counter=2 (3088 bytes)
+server   15:29:26  received AES-GCM counter=3 authentication OK
+server   15:29:26  vote M1 vote-ballot seq=13 ledger #9 {'vote': 6, 'ballots': 1, 'members': 5}
+server   15:29:26  sent AES-GCM counter=3 (99 bytes)
+server   15:29:26  connection M1 closed
+server   15:29:26  handshake M2: certificate OK (group 16003169-16004383-16006439-16009475), X=468c7393
+server   15:29:26  sent server certificate, Y=edcd5c39, handshake signature=30440220
+server   15:29:26  handshake M2: signature=30460221 OK
+server   15:29:26  received AES-GCM counter=0 authentication OK
+server   15:29:26  login M2 interactive: received R=244339fe, sending e=33ab345a03f1ef1b77f3e4c8e88ec4b1
+server   15:29:26  sent AES-GCM counter=0 (87 bytes)
+server   15:29:26  received AES-GCM counter=1 authentication OK
+server   15:29:26  login M2 interactive: R=244339fe e=33ab345a z=42d72484 X_M=5946a2ef g^z = R*X_M^e: OK
+server   15:29:26  sent AES-GCM counter=1 (47 bytes)
+server   15:29:26  received AES-GCM counter=2 authentication OK
+server   15:29:26  vote M2 vote-info seq=12 ledger #10 {'vote': 6}
+server   15:29:26  sent AES-GCM counter=2 (3088 bytes)
+server   15:29:26  received AES-GCM counter=3 authentication OK
+server   15:29:26  vote M2 vote-ballot seq=13 ledger #11 {'vote': 6, 'ballots': 2, 'members': 5}
+server   15:29:26  sent AES-GCM counter=3 (99 bytes)
+server   15:29:26  connection M2 closed
+server   15:29:26  handshake M3: certificate OK (group 16003169-16004383-16006439-16009475), X=59e97464
+server   15:29:26  sent server certificate, Y=dae740e5, handshake signature=30460221
+server   15:29:26  handshake M3: signature=30440220 OK
+server   15:29:26  received AES-GCM counter=0 authentication OK
+server   15:29:26  login M3 interactive: received R=c187c918, sending e=ae1f1a26aa2368e8b0dcbc34be2a01de
+server   15:29:26  sent AES-GCM counter=0 (87 bytes)
+server   15:29:26  received AES-GCM counter=1 authentication OK
+server   15:29:27  login M3 interactive: R=c187c918 e=ae1f1a26 z=15edd667 X_M=73b38b77 g^z = R*X_M^e: OK
+server   15:29:27  sent AES-GCM counter=1 (47 bytes)
+server   15:29:27  received AES-GCM counter=2 authentication OK
+server   15:29:27  vote M3 vote-info seq=12 ledger #12 {'vote': 6}
+server   15:29:27  sent AES-GCM counter=2 (3088 bytes)
+server   15:29:27  received AES-GCM counter=3 authentication OK
+server   15:29:27  vote M3 vote-ballot seq=13 ledger #13 {'vote': 6, 'ballots': 3, 'members': 5}
+server   15:29:27  sent AES-GCM counter=3 (99 bytes)
+server   15:29:27  connection M3 closed
+server   15:29:27  handshake M4: certificate OK (group 16003169-16004383-16006439-16009475), X=bb33e108
+server   15:29:27  sent server certificate, Y=0d8d5d72, handshake signature=30450220
+server   15:29:27  handshake M4: signature=30450220 OK
+server   15:29:27  received AES-GCM counter=0 authentication OK
+server   15:29:27  login M4 interactive: received R=1842e691, sending e=674d2ddededfe0c0318c4c3c68b322c8
+server   15:29:27  sent AES-GCM counter=0 (87 bytes)
+server   15:29:27  received AES-GCM counter=1 authentication OK
+server   15:29:27  login M4 interactive: R=1842e691 e=674d2dde z=7d2f408e X_M=c0ca3064 g^z = R*X_M^e: OK
+server   15:29:27  sent AES-GCM counter=1 (47 bytes)
+server   15:29:27  received AES-GCM counter=2 authentication OK
+server   15:29:27  vote M4 vote-info seq=12 ledger #14 {'vote': 6}
+server   15:29:27  sent AES-GCM counter=2 (3088 bytes)
+server   15:29:27  received AES-GCM counter=3 authentication OK
+server   15:29:27  vote M4 vote-ballot seq=13 ledger #15 {'vote': 6, 'ballots': 4, 'members': 5}
+server   15:29:27  sent AES-GCM counter=3 (99 bytes)
+server   15:29:27  connection M4 closed
+server   15:29:28  handshake M5: certificate OK (group 16003169-16004383-16006439-16009475), X=054d17af
+server   15:29:28  sent server certificate, Y=10ed5c68, handshake signature=30450220
+server   15:29:28  handshake M5: signature=30450221 OK
+server   15:29:28  received AES-GCM counter=0 authentication OK
+server   15:29:28  login M5 interactive: received R=44f4ff90, sending e=d1297f3eceac808d9efa140b74028348
+server   15:29:28  sent AES-GCM counter=0 (87 bytes)
+server   15:29:28  received AES-GCM counter=1 authentication OK
+server   15:29:28  login M5 interactive: R=44f4ff90 e=d1297f3e z=1181c413 X_M=f77ba7f7 g^z = R*X_M^e: OK
+server   15:29:28  sent AES-GCM counter=1 (47 bytes)
+server   15:29:28  received AES-GCM counter=2 authentication OK
+server   15:29:28  vote M5 vote-info seq=12 ledger #16 {'vote': 6}
+server   15:29:28  sent AES-GCM counter=2 (3088 bytes)
+server   15:29:28  received AES-GCM counter=3 authentication OK
+server   15:29:28  vote M5 vote-ballot seq=13 ledger #17 {'vote': 6, 'ballots': 5, 'members': 5}
+server   15:29:28  sent AES-GCM counter=3 (99 bytes)
+server   15:29:28  connection M5 closed
+server   15:29:28  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=1d02e854
+server   15:29:28  sent server certificate, Y=81330a82, handshake signature=30450220
+server   15:29:28  handshake M1: signature=30450221 OK
+server   15:29:28  received AES-GCM counter=0 authentication OK
+server   15:29:28  login M1 interactive: received R=c23ddc37, sending e=15390075e6a6d868a2fe530187ea0544
+server   15:29:28  sent AES-GCM counter=0 (87 bytes)
+server   15:29:28  received AES-GCM counter=1 authentication OK
+server   15:29:28  login M1 interactive: R=c23ddc37 e=15390075 z=5d66542a X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:28  sent AES-GCM counter=1 (47 bytes)
+server   15:29:28  received AES-GCM counter=2 authentication OK
+server   15:29:28  vote M1 vote-status seq=15 ledger #18 {'vote': 6, 'ballots': 5, 'members': 5, 'verified': 0, 'threshold': 3, 'status': 'pending'}
+server   15:29:28  sent AES-GCM counter=2 (145 bytes)
+server   15:29:28  connection M1 closed
+server   15:29:28  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=085a8faf
+server   15:29:28  sent server certificate, Y=67fa5ed8, handshake signature=30460221
+server   15:29:28  handshake M1: signature=30450220 OK
+server   15:29:28  received AES-GCM counter=0 authentication OK
+server   15:29:28  login M1 interactive: received R=5ad2a428, sending e=4d63e903d41e8b962121f5d366fd5b60
+server   15:29:28  sent AES-GCM counter=0 (87 bytes)
+server   15:29:28  received AES-GCM counter=1 authentication OK
+server   15:29:28  login M1 interactive: R=5ad2a428 e=4d63e903 z=71eca2f1 X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:28  sent AES-GCM counter=1 (47 bytes)
+server   15:29:28  received AES-GCM counter=2 authentication OK
+server   15:29:28  vote M1 vote-board seq=16 ledger #19 {'vote': 6}
+server   15:29:28  sent AES-GCM counter=2 (11417 bytes)
+server   15:29:29  received AES-GCM counter=3 authentication OK
+server   15:29:29  vote M1 vote-approve seq=17 ledger #20 {'vote': 6, 'verified': 1, 'threshold': 3, 'new_approval': True}
+server   15:29:29  sent AES-GCM counter=3 (122 bytes)
+server   15:29:29  connection M1 closed
+server   15:29:29  handshake M3: certificate OK (group 16003169-16004383-16006439-16009475), X=df35167d
+server   15:29:29  sent server certificate, Y=447f7f6d, handshake signature=30440220
+server   15:29:29  handshake M3: signature=30460221 OK
+server   15:29:29  received AES-GCM counter=0 authentication OK
+server   15:29:29  login M3 interactive: received R=500d7ce2, sending e=51060a2584bc1baf17e3e91820669dfa
+server   15:29:29  sent AES-GCM counter=0 (87 bytes)
+server   15:29:29  received AES-GCM counter=1 authentication OK
+server   15:29:29  login M3 interactive: R=500d7ce2 e=51060a25 z=51df91bc X_M=73b38b77 g^z = R*X_M^e: OK
+server   15:29:29  sent AES-GCM counter=1 (47 bytes)
+server   15:29:29  received AES-GCM counter=2 authentication OK
+server   15:29:29  vote M3 vote-board seq=16 ledger #21 {'vote': 6}
+server   15:29:29  sent AES-GCM counter=2 (11417 bytes)
+server   15:29:30  received AES-GCM counter=3 authentication OK
+server   15:29:30  vote M3 vote-approve seq=17 ledger #22 {'vote': 6, 'verified': 2, 'threshold': 3, 'new_approval': True}
+server   15:29:30  sent AES-GCM counter=3 (122 bytes)
+server   15:29:30  connection M3 closed
+server   15:29:30  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=fdd6dd92
+server   15:29:30  sent server certificate, Y=c589f56c, handshake signature=30450220
+server   15:29:30  handshake M1: signature=30440220 OK
+server   15:29:30  received AES-GCM counter=0 authentication OK
+server   15:29:30  login M1 interactive: received R=1ece59c7, sending e=67483399fbbe1498494a858a84fc02c5
+server   15:29:30  sent AES-GCM counter=0 (87 bytes)
+server   15:29:30  received AES-GCM counter=1 authentication OK
+server   15:29:30  login M1 interactive: R=1ece59c7 e=67483399 z=6915c7bf X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:30  sent AES-GCM counter=1 (47 bytes)
+server   15:29:30  received AES-GCM counter=2 authentication OK
+server   15:29:30  vote M1 vote-status seq=18 ledger #23 {'vote': 6, 'ballots': 5, 'members': 5, 'verified': 2, 'threshold': 3, 'status': 'pending'}
+server   15:29:30  sent AES-GCM counter=2 (145 bytes)
+server   15:29:30  connection M1 closed
+server   15:29:30  handshake M5: certificate OK (group 16003169-16004383-16006439-16009475), X=05806699
+server   15:29:30  sent server certificate, Y=877308e6, handshake signature=30440220
+server   15:29:30  handshake M5: signature=30450221 OK
+server   15:29:31  received AES-GCM counter=0 authentication OK
+server   15:29:31  login M5 interactive: received R=9e8de63d, sending e=912b588ec02710f6f0413a2e18a11f7d
+server   15:29:31  sent AES-GCM counter=0 (87 bytes)
+server   15:29:31  received AES-GCM counter=1 authentication OK
+server   15:29:31  login M5 interactive: R=9e8de63d e=912b588e z=56e737fe X_M=f77ba7f7 g^z = R*X_M^e: OK
+server   15:29:31  sent AES-GCM counter=1 (47 bytes)
+server   15:29:31  received AES-GCM counter=2 authentication OK
+server   15:29:31  vote M5 vote-board seq=16 ledger #24 {'vote': 6}
+server   15:29:31  sent AES-GCM counter=2 (11417 bytes)
+server   15:29:31  received AES-GCM counter=3 authentication OK
+server   15:29:31  vote M5 vote-approve seq=17 ledger #25 {'vote': 6, 'verified': 3, 'threshold': 3, 'new_approval': True}
+server   15:29:31  sent AES-GCM counter=3 (122 bytes)
+server   15:29:31  connection M5 closed
+server   15:29:31  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=3e2f2bdf
+server   15:29:31  sent server certificate, Y=1f8b031d, handshake signature=30450220
+server   15:29:31  handshake M1: signature=30450221 OK
+server   15:29:31  received AES-GCM counter=0 authentication OK
+server   15:29:32  login M1 interactive: received R=2a69d070, sending e=c19db75e6d34d1c37905bfc01c8b6139
+server   15:29:32  sent AES-GCM counter=0 (87 bytes)
+server   15:29:32  received AES-GCM counter=1 authentication OK
+server   15:29:32  login M1 interactive: R=2a69d070 e=c19db75e z=51bccc01 X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:32  sent AES-GCM counter=1 (47 bytes)
+server   15:29:32  received AES-GCM counter=2 authentication OK
+server   15:29:32  vote M1 vote-status seq=19 ledger #26 {'vote': 6, 'ballots': 5, 'members': 5, 'verified': 3, 'threshold': 3, 'status': 'tallied', 'yes': 3, 'no': 2, 'approved': True}
+server   15:29:32  sent AES-GCM counter=2 (176 bytes)
+server   15:29:32  connection M1 closed
+server   15:29:32  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=947561a2
+server   15:29:32  sent server certificate, Y=695ce9a1, handshake signature=30440220
+server   15:29:32  handshake M1: signature=30450221 OK
+server   15:29:32  received AES-GCM counter=0 authentication OK
+server   15:29:32  login M1 interactive: received R=615ab3a9, sending e=7004ddbc73e65e2abc9f67f66d34b36d
+server   15:29:32  sent AES-GCM counter=0 (87 bytes)
+server   15:29:32  received AES-GCM counter=1 authentication OK
+server   15:29:32  login M1 interactive: R=615ab3a9 e=7004ddbc z=57c25ccf X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:32  sent AES-GCM counter=1 (47 bytes)
+server   15:29:32  received AES-GCM counter=2 authentication OK
+server   15:29:32  vote M1 vote-propose seq=30 ledger #27 {'vote': 27}
+server   15:29:32  sent AES-GCM counter=2 (76 bytes)
+server   15:29:32  connection M1 closed
+server   15:29:32  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=f31dc97c
+server   15:29:32  sent server certificate, Y=04245a90, handshake signature=30450221
+server   15:29:32  handshake M1: signature=30450221 OK
+server   15:29:32  received AES-GCM counter=0 authentication OK
+server   15:29:32  login M1 interactive: received R=d84b93e7, sending e=f093af3dc344fc38413ebaffc1915e63
+server   15:29:32  sent AES-GCM counter=0 (87 bytes)
+server   15:29:32  received AES-GCM counter=1 authentication OK
+server   15:29:32  login M1 interactive: R=d84b93e7 e=f093af3d z=7e5bb665 X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:32  sent AES-GCM counter=1 (47 bytes)
+server   15:29:32  received AES-GCM counter=2 authentication OK
+server   15:29:32  vote M1 vote-status seq=31 ledger #28 {'vote': 27, 'ballots': 0, 'members': 5, 'verified': 0, 'threshold': 3, 'status': 'pending'}
+server   15:29:32  sent AES-GCM counter=2 (146 bytes)
+server   15:29:32  connection M1 closed
+server   15:29:32  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=591f9323
+server   15:29:32  sent server certificate, Y=27acd2e2, handshake signature=30460221
+server   15:29:32  handshake M1: signature=30450221 OK
+server   15:29:32  received AES-GCM counter=0 authentication OK
+server   15:29:32  login M1 interactive: received R=1ce8b4ef, sending e=22dc9603fe25f7c7f44e9a5ee1e178dc
+server   15:29:32  sent AES-GCM counter=0 (87 bytes)
+server   15:29:32  received AES-GCM counter=1 authentication OK
+server   15:29:32  login M1 interactive: R=1ce8b4ef e=22dc9603 z=4ed036ae X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:32  sent AES-GCM counter=1 (47 bytes)
+server   15:29:32  received AES-GCM counter=2 authentication OK
+server   15:29:32  vote M1 vote-info seq=32 ledger #29 {'vote': 27}
+server   15:29:32  sent AES-GCM counter=2 (3089 bytes)
+server   15:29:33  received AES-GCM counter=3 authentication OK
+server   15:29:33  vote M1 vote-ballot seq=33 ledger #30 {'vote': 27, 'ballots': 1, 'members': 5}
+server   15:29:33  sent AES-GCM counter=3 (100 bytes)
+server   15:29:33  connection M1 closed
+server   15:29:33  handshake M2: certificate OK (group 16003169-16004383-16006439-16009475), X=257d1fe6
+server   15:29:33  sent server certificate, Y=55d7b8ee, handshake signature=30440220
+server   15:29:33  handshake M2: signature=30450221 OK
+server   15:29:33  received AES-GCM counter=0 authentication OK
+server   15:29:33  login M2 interactive: received R=492c7bd3, sending e=ef48837f7c587b0d882beaafcbab686c
+server   15:29:33  sent AES-GCM counter=0 (87 bytes)
+server   15:29:33  received AES-GCM counter=1 authentication OK
+server   15:29:33  login M2 interactive: R=492c7bd3 e=ef48837f z=2a4961e0 X_M=5946a2ef g^z = R*X_M^e: OK
+server   15:29:33  sent AES-GCM counter=1 (47 bytes)
+server   15:29:33  received AES-GCM counter=2 authentication OK
+server   15:29:33  vote M2 vote-info seq=32 ledger #31 {'vote': 27}
+server   15:29:33  sent AES-GCM counter=2 (3089 bytes)
+server   15:29:33  received AES-GCM counter=3 authentication OK
+server   15:29:33  vote M2 vote-ballot seq=33 ledger #32 {'vote': 27, 'ballots': 2, 'members': 5}
+server   15:29:33  sent AES-GCM counter=3 (100 bytes)
+server   15:29:33  connection M2 closed
+server   15:29:33  handshake M3: certificate OK (group 16003169-16004383-16006439-16009475), X=c5f87b94
+server   15:29:33  sent server certificate, Y=c3031de2, handshake signature=30450220
+server   15:29:33  handshake M3: signature=30450221 OK
+server   15:29:33  received AES-GCM counter=0 authentication OK
+server   15:29:33  login M3 interactive: received R=80328881, sending e=1a938d7ee65eeb0e6592f1563e0dc741
+server   15:29:33  sent AES-GCM counter=0 (87 bytes)
+server   15:29:33  received AES-GCM counter=1 authentication OK
+server   15:29:33  login M3 interactive: R=80328881 e=1a938d7e z=10dc20c1 X_M=73b38b77 g^z = R*X_M^e: OK
+server   15:29:33  sent AES-GCM counter=1 (47 bytes)
+server   15:29:33  received AES-GCM counter=2 authentication OK
+server   15:29:33  vote M3 vote-info seq=32 ledger #33 {'vote': 27}
+server   15:29:33  sent AES-GCM counter=2 (3089 bytes)
+server   15:29:34  received AES-GCM counter=3 authentication OK
+server   15:29:34  vote M3 vote-ballot seq=33 ledger #34 {'vote': 27, 'ballots': 3, 'members': 5}
+server   15:29:34  sent AES-GCM counter=3 (100 bytes)
+server   15:29:34  connection M3 closed
+server   15:29:34  handshake M4: certificate OK (group 16003169-16004383-16006439-16009475), X=78bb6019
+server   15:29:34  sent server certificate, Y=c3655f03, handshake signature=30450221
+server   15:29:34  handshake M4: signature=30450221 OK
+server   15:29:34  received AES-GCM counter=0 authentication OK
+server   15:29:34  login M4 interactive: received R=d5c99a4d, sending e=0d2b3ce41d5b1b7f738d7907a63c4b83
+server   15:29:34  sent AES-GCM counter=0 (87 bytes)
+server   15:29:34  received AES-GCM counter=1 authentication OK
+server   15:29:34  login M4 interactive: R=d5c99a4d e=d2b3ce41 z=6b585838 X_M=c0ca3064 g^z = R*X_M^e: OK
+server   15:29:34  sent AES-GCM counter=1 (47 bytes)
+server   15:29:34  received AES-GCM counter=2 authentication OK
+server   15:29:34  vote M4 vote-info seq=32 ledger #35 {'vote': 27}
+server   15:29:34  sent AES-GCM counter=2 (3089 bytes)
+server   15:29:34  received AES-GCM counter=3 authentication OK
+server   15:29:34  vote M4 vote-ballot seq=33 ledger #36 {'vote': 27, 'ballots': 4, 'members': 5}
+server   15:29:34  sent AES-GCM counter=3 (100 bytes)
+server   15:29:34  connection M4 closed
+server   15:29:34  handshake M5: certificate OK (group 16003169-16004383-16006439-16009475), X=1e09b56e
+server   15:29:34  sent server certificate, Y=980b7ec1, handshake signature=30450220
+server   15:29:34  handshake M5: signature=30450220 OK
+server   15:29:34  received AES-GCM counter=0 authentication OK
+server   15:29:34  login M5 interactive: received R=1b29e433, sending e=b54478f712e473a0a9406c4d8a7f0940
+server   15:29:34  sent AES-GCM counter=0 (87 bytes)
+server   15:29:34  received AES-GCM counter=1 authentication OK
+server   15:29:34  login M5 interactive: R=1b29e433 e=b54478f7 z=55293a01 X_M=f77ba7f7 g^z = R*X_M^e: OK
+server   15:29:34  sent AES-GCM counter=1 (47 bytes)
+server   15:29:34  received AES-GCM counter=2 authentication OK
+server   15:29:34  vote M5 vote-info seq=32 ledger #37 {'vote': 27}
+server   15:29:34  sent AES-GCM counter=2 (3089 bytes)
+server   15:29:35  received AES-GCM counter=3 authentication OK
+server   15:29:35  vote M5 vote-ballot seq=33 ledger #38 {'vote': 27, 'ballots': 5, 'members': 5}
+server   15:29:35  sent AES-GCM counter=3 (100 bytes)
+server   15:29:35  connection M5 closed
+server   15:29:35  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=71474f45
+server   15:29:35  sent server certificate, Y=b46a7969, handshake signature=30460221
+server   15:29:35  handshake M1: signature=30450220 OK
+server   15:29:35  received AES-GCM counter=0 authentication OK
+server   15:29:35  login M1 interactive: received R=a74a213d, sending e=0fff2bbfd24591ade059741940aa7123
+server   15:29:35  sent AES-GCM counter=0 (87 bytes)
+server   15:29:35  received AES-GCM counter=1 authentication OK
+server   15:29:35  login M1 interactive: R=a74a213d e=fff2bbfd z=5c6d1394 X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:35  sent AES-GCM counter=1 (47 bytes)
+server   15:29:35  received AES-GCM counter=2 authentication OK
+server   15:29:35  vote M1 vote-status seq=35 ledger #39 {'vote': 27, 'ballots': 5, 'members': 5, 'verified': 0, 'threshold': 3, 'status': 'pending'}
+server   15:29:35  sent AES-GCM counter=2 (146 bytes)
+server   15:29:35  connection M1 closed
+server   15:29:35  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=d4d90a3e
+server   15:29:35  sent server certificate, Y=0b0b30dc, handshake signature=30440220
+server   15:29:35  handshake M1: signature=30450220 OK
+server   15:29:35  received AES-GCM counter=0 authentication OK
+server   15:29:35  login M1 interactive: received R=81f3f22f, sending e=e3d7d29bc68bf2a0afcd70d2005334da
+server   15:29:35  sent AES-GCM counter=0 (87 bytes)
+server   15:29:35  received AES-GCM counter=1 authentication OK
+server   15:29:35  login M1 interactive: R=81f3f22f e=e3d7d29b z=1e530570 X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:35  sent AES-GCM counter=1 (47 bytes)
+server   15:29:35  received AES-GCM counter=2 authentication OK
+server   15:29:35  vote M1 vote-board seq=36 ledger #40 {'vote': 27}
+server   15:29:35  sent AES-GCM counter=2 (11415 bytes)
+server   15:29:36  received AES-GCM counter=3 authentication OK
+server   15:29:36  vote M1 vote-approve seq=37 ledger #41 {'vote': 27, 'verified': 1, 'threshold': 3, 'new_approval': True}
+server   15:29:36  sent AES-GCM counter=3 (123 bytes)
+server   15:29:36  connection M1 closed
+server   15:29:36  handshake M3: certificate OK (group 16003169-16004383-16006439-16009475), X=e95f16de
+server   15:29:36  sent server certificate, Y=cb609e76, handshake signature=30450221
+server   15:29:36  handshake M3: signature=30460221 OK
+server   15:29:36  received AES-GCM counter=0 authentication OK
+server   15:29:36  login M3 interactive: received R=8eb93400, sending e=58d8dc2196f68684b747cc3a486b9c0e
+server   15:29:36  sent AES-GCM counter=0 (87 bytes)
+server   15:29:36  received AES-GCM counter=1 authentication OK
+server   15:29:36  login M3 interactive: R=8eb93400 e=58d8dc21 z=4ade123a X_M=73b38b77 g^z = R*X_M^e: OK
+server   15:29:36  sent AES-GCM counter=1 (47 bytes)
+server   15:29:36  received AES-GCM counter=2 authentication OK
+server   15:29:36  vote M3 vote-board seq=36 ledger #42 {'vote': 27}
+server   15:29:36  sent AES-GCM counter=2 (11415 bytes)
+server   15:29:37  received AES-GCM counter=3 authentication OK
+server   15:29:37  vote M3 vote-approve seq=37 ledger #43 {'vote': 27, 'verified': 2, 'threshold': 3, 'new_approval': True}
+server   15:29:37  sent AES-GCM counter=3 (123 bytes)
+server   15:29:37  connection M3 closed
+server   15:29:37  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=cbc64292
+server   15:29:37  sent server certificate, Y=0682dd5c, handshake signature=30450221
+server   15:29:37  handshake M1: signature=30450220 OK
+server   15:29:37  received AES-GCM counter=0 authentication OK
+server   15:29:37  login M1 interactive: received R=f500785c, sending e=0d14ad3fc22e2cb85a10471ec589c9b2
+server   15:29:37  sent AES-GCM counter=0 (87 bytes)
+server   15:29:37  received AES-GCM counter=1 authentication OK
+server   15:29:37  login M1 interactive: R=f500785c e=d14ad3fc z=2814763b X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:37  sent AES-GCM counter=1 (47 bytes)
+server   15:29:37  received AES-GCM counter=2 authentication OK
+server   15:29:37  vote M1 vote-status seq=38 ledger #44 {'vote': 27, 'ballots': 5, 'members': 5, 'verified': 2, 'threshold': 3, 'status': 'pending'}
+server   15:29:37  sent AES-GCM counter=2 (146 bytes)
+server   15:29:37  connection M1 closed
+server   15:29:37  handshake M5: certificate OK (group 16003169-16004383-16006439-16009475), X=14818d93
+server   15:29:37  sent server certificate, Y=9c415071, handshake signature=30450221
+server   15:29:37  handshake M5: signature=30450220 OK
+server   15:29:37  received AES-GCM counter=0 authentication OK
+server   15:29:37  login M5 interactive: received R=d7ce417c, sending e=ab7e0f6c282e4a0adc08cae7adcfbeac
+server   15:29:37  sent AES-GCM counter=0 (87 bytes)
+server   15:29:37  received AES-GCM counter=1 authentication OK
+server   15:29:37  login M5 interactive: R=d7ce417c e=ab7e0f6c z=232de581 X_M=f77ba7f7 g^z = R*X_M^e: OK
+server   15:29:37  sent AES-GCM counter=1 (47 bytes)
+server   15:29:37  received AES-GCM counter=2 authentication OK
+server   15:29:37  vote M5 vote-board seq=36 ledger #45 {'vote': 27}
+server   15:29:37  sent AES-GCM counter=2 (11415 bytes)
+server   15:29:38  received AES-GCM counter=3 authentication OK
+server   15:29:38  vote M5 vote-approve seq=37 ledger #46 {'vote': 27, 'verified': 3, 'threshold': 3, 'new_approval': True}
+server   15:29:38  sent AES-GCM counter=3 (123 bytes)
+server   15:29:38  connection M5 closed
+server   15:29:38  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=c83082df
+server   15:29:38  sent server certificate, Y=0f7b8ef5, handshake signature=30450220
+server   15:29:38  handshake M1: signature=30460221 OK
+server   15:29:38  received AES-GCM counter=0 authentication OK
+server   15:29:38  login M1 interactive: received R=9db09ec3, sending e=942986855d12a8dc05d1aeb021a0a674
+server   15:29:38  sent AES-GCM counter=0 (87 bytes)
+server   15:29:38  received AES-GCM counter=1 authentication OK
+server   15:29:38  login M1 interactive: R=9db09ec3 e=94298685 z=5e28e68f X_M=50570d88 g^z = R*X_M^e: OK
+server   15:29:38  sent AES-GCM counter=1 (47 bytes)
+server   15:29:38  received AES-GCM counter=2 authentication OK
+server   15:29:38  vote M1 vote-status seq=39 ledger #47 {'vote': 27, 'ballots': 5, 'members': 5, 'verified': 3, 'threshold': 3, 'status': 'tallied', 'yes': 2, 'no': 3, 'approved': False}
+server   15:29:38  sent AES-GCM counter=2 (178 bytes)
+server   15:29:38  connection M1 closed

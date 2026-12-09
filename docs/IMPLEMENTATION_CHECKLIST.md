@@ -28,10 +28,10 @@
 - [ ] Optional bonus A6: implement `--weak no-share-check`.
 
 ## Milestone 3 — private spending vote
-- [ ] Signed spending request and unique vote number.
-- [ ] Encrypted yes/no ballot and ballot signature.
-- [ ] Aggregate ciphertext without exposing individual votes.
-- [ ] Threshold decryption of the aggregate and recovery of total yes votes.
+- [x] Signed spending request and unique vote number.
+- [x] Encrypted yes/no ballot and ballot signature.
+- [x] Aggregate ciphertext without exposing individual votes.
+- [x] Threshold decryption of the aggregate and recovery of total yes votes.
 - [ ] Optional bonus A7: implement `--weak unsigned-ballots`.
 
 ## Evaluation and submission
@@ -39,6 +39,6 @@
 - [x] Secure test expectations are in the tests and observed results are in evidence/tests.log.
 - [ ] Capture the Milestone 1 Wireshark traces listed in the handout.
 - [x] Keep matching logs with the secure capture. Other captures are pending.
-- [x] README contains secure run commands. The Milestone 1 design sheet is three pages.
+- [x] README contains secure run commands. The project design sheet is four pages.
 - [ ] Complete the attack and later milestone run instructions.
 - [ ] Screen-record each required attack; keep each recording at or below three minutes.

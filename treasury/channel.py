@@ -148,4 +148,4 @@ def server_handshake(sock, private_key, certificate: dict, founder_key, members,
     member_key_bytes, server_key_bytes = derive_directional_keys(
         ephemeral.exchange(ec.ECDH(), peer), name, X, Y)
     del ephemeral
-    return name, member_key, SecureChannel(server_key_bytes, member_key_bytes)
+    return name, member_key, hello["cert"], SecureChannel(server_key_bytes, member_key_bytes)

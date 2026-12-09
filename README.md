@@ -1,6 +1,6 @@
-# Treasury Project · Milestones 1 and 2
+# Treasury Project
 
-Secure channel, proof-of-knowledge login, signed requests, and a threshold-encrypted vault. This project extends the official Treasury Student Starter Project.
+Secure channel, proof-of-knowledge login, signed requests, a threshold-encrypted vault, and private spending votes. This project extends the official Treasury Student Starter Project.
 
 **GROUP** `16003169-16004383-16006439-16009475`
 
@@ -117,7 +117,38 @@ For a standalone share check, use `--vault-check`. Approve uses the supplied seq
 
 The secure vault uses Shamir shares and Feldman commitments. The server checks both Chaum–Pedersen equations before combining partial decryptions with Lagrange weights. The server recovers the per-file group element for HKDF and AES-GCM. The founder's polynomial coefficients and encryption exponents stay in process memory during setup, and the founder process exits after publication. The opening protocol reconstructs no polynomial scalar.
 
-See the [design sheet](docs/Treasury-Design.pdf) and [observed demo results](evidence/milestone-2/secure-vault.txt). The secure tests cover a missing proof, duplicate approvals, rejection of retrieval by a non-requester, signed complaints, and recovery with another valid member.
+See the [four-page project design sheet](docs/Treasury-Design.pdf) and [observed demo results](evidence/milestone-2/secure-vault.txt). The secure tests cover a missing proof, duplicate approvals, rejection of retrieval by a non-requester, signed complaints, and recovery with another valid member.
+
+## Run Milestone 3 private voting
+
+From the project root, with the requirements installed:
+
+```sh
+./scripts/demo_vote.sh
+```
+
+The script runs two spending votes with a fresh 3-of-5 vault and synthetic ballots. It checks that the first proposal passes with 3 yes votes and the second is rejected with 2. Both results stay pending at two verified tally approvals. It prints the runtime directory containing the matching logs.
+
+For a manual run, generate the identities, publish the vault and start the server using the Milestone 2 setup above. Use the same `TREASURY_RUNTIME` in every terminal. Here `1` is the vote identifier printed by the first request in a fresh ledger. Use the actual ID if the ledger already has entries.
+
+```sh
+python -m treasury.member --name M1 --register --seq 1 --vote-propose --body '{"amount":75,"reason":"club supplies"}'
+python -m treasury.member --name M1 --seq 2 --ballot 1
+python -m treasury.member --name M2 --register --seq 1 --ballot 1
+python -m treasury.member --name M3 --register --seq 1 --ballot 1
+python -m treasury.member --name M4 --register --seq 1 --ballot 1
+python -m treasury.member --name M5 --register --seq 1 --ballot 1
+python -m treasury.member --name M1 --seq 4 --vote-approve 1
+python -m treasury.member --name M3 --seq 3 --vote-approve 1
+python -m treasury.member --name M5 --seq 3 --vote-approve 1
+python -m treasury.member --name M1 --seq 6 --vote-status 1
+```
+
+Enter `yes` or `no` at each private prompt. For scripted synthetic votes, `--choice` can supply the input. Casting a ballot and approving a tally both use two signed requests, so each consumes the given sequence number and its successor. Before sending a tally partial, the member checks all five founder-certified ballot signatures and recomputes the aggregate.
+
+For the live demo, show the five encrypted ballot acknowledgements, the pending status after two tally approvals, then the public totals after the third. The server log contains member IDs, counts and the aggregate result, with individual choices kept in ciphertext. See the [Milestone 3 run transcript](evidence/milestone-3/secure-voting.txt) and [matching server log](evidence/milestone-3/server.log).
+
+The member CLI accepts a bit. The course protocol's signatures and subgroup checks authenticate the ciphertext, while a malicious member's choice would require a zero-knowledge proof that it encrypts 0 or 1. A7 is an optional comparison. The secure ballot-signature check is included.
 
 ## Code map
 
@@ -130,8 +161,12 @@ See the [design sheet](docs/Treasury-Design.pdf) and [observed demo results](evi
 | `requests.py`, `state.py` | Signed request validation and SQLite state |
 | `sharing.py`, `opening.py` | Shamir math, public commitments, proofs, and combination |
 | `vault.py`, `vault_service.py`, `vault_client.py` | Founder setup, durable openings, member commands |
+| `voting.py`, `vote_service.py`, `vote_client.py` | Ballot encryption, signed storage, and aggregate tally |
 | `tests/` | Secure-path and rejection tests |
 
 ## Course submission status
 
-The secure Milestone 1 code, demo logs, secure capture and [Milestone 1 design sheet](docs/Milestone-1-Design.pdf) are included. The mandatory A1 live attack, attack recording, and captures `1_plain`, `3_A1_mitm`, and `6_replayed_frame` remain outstanding. This private repository contains the verified secure implementation. Team contributions, the TA invitation and course submission remain pending. The secure Milestone 2 vault and demo evidence are included. The mandatory live A5 comparison and its recording remain outstanding. Milestone 3 and bonus attacks are pending. The Overview lists 12 December 2026 as the project deadline.
+- **Milestone 1:** Secure code, run logs and capture included. A1 live comparison, recording and three captures remain pending.
+- **Milestone 2:** Secure vault and threshold demo evidence included. The live A5 comparison and its recording remain pending.
+- **Milestone 3:** Required secure voting and demo evidence included. A7 is optional.
+- **Project:** Team contributions, the TA invitation, live evaluation and course submission remain pending. The Overview lists 12 December 2026 as the deadline.

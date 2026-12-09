@@ -1,0 +1,31 @@
+Milestone 3 secure voting — 9 December 2026
+Real loopback TCP demo with synthetic choices, five members, and three required tally approvals.
+
+Spending proposal opened as vote 6.
+Vote 6 pending: 0/5 ballots, 0/3 tally approvals
+M1: signed encrypted ballot accepted for vote 6 (1/5)
+M2: signed encrypted ballot accepted for vote 6 (2/5)
+M3: signed encrypted ballot accepted for vote 6 (3/5)
+M4: signed encrypted ballot accepted for vote 6 (4/5)
+M5: signed encrypted ballot accepted for vote 6 (5/5)
+Vote 6 pending: 5/5 ballots, 0/3 tally approvals
+M1: aggregate proof accepted for vote 6 (1/3)
+M3: aggregate proof accepted for vote 6 (2/3)
+Vote 6 pending: 5/5 ballots, 2/3 tally approvals
+M5: aggregate proof accepted for vote 6 (3/3)
+Vote 6 total: 3 yes, 2 no | APPROVED
+Spending proposal opened as vote 27.
+Vote 27 pending: 0/5 ballots, 0/3 tally approvals
+M1: signed encrypted ballot accepted for vote 27 (1/5)
+M2: signed encrypted ballot accepted for vote 27 (2/5)
+M3: signed encrypted ballot accepted for vote 27 (3/5)
+M4: signed encrypted ballot accepted for vote 27 (4/5)
+M5: signed encrypted ballot accepted for vote 27 (5/5)
+Vote 27 pending: 5/5 ballots, 0/3 tally approvals
+M1: aggregate proof accepted for vote 27 (1/3)
+M3: aggregate proof accepted for vote 27 (2/3)
+Vote 27 pending: 5/5 ballots, 2/3 tally approvals
+M5: aggregate proof accepted for vote 27 (3/3)
+Vote 27 total: 2 yes, 3 no | REJECTED
+
+Regression demos also passed for the Milestone 1 signed ledger and Milestone 2 threshold vault.

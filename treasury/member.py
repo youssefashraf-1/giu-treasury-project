@@ -1,5 +1,6 @@
 """Member entry point for secure login and signed treasury requests."""
 import argparse
+from getpass import getpass
 from pathlib import Path
 import re
 
@@ -14,6 +15,7 @@ from .login import make_noninteractive_response, register_login_secret
 from .network import connect
 from .requests import MAX_SEQUENCE, sign_request
 from .vault_client import run_vault_command
+from .vote_client import run_vote_command
 
 
 def own_login_secret(name: str, register: bool) -> tuple[int, int]:
@@ -81,16 +83,27 @@ def main() -> None:
     vault.add_argument("--vault-open", action="store_true", help="request a new vault opening")
     vault.add_argument("--vault-approve", type=int, metavar="ID", help="approve an opening")
     vault.add_argument("--vault-status", type=int, metavar="ID", help="retrieve an opening result")
+    vault.add_argument("--vote-propose", action="store_true", help="open a signed spending proposal")
+    vault.add_argument("--ballot", type=int, metavar="ID", help="submit one encrypted ballot")
+    vault.add_argument("--vote-approve", type=int, metavar="ID", help="approve just the full aggregate tally")
+    vault.add_argument("--vote-status", type=int, metavar="ID", help="view the aggregate vote result")
+    parser.add_argument("--choice", choices=["yes", "no"], help="local choice for --ballot")
     parser.add_argument("--output", type=Path, help="new destination file for --vault-status")
     args = parser.parse_args()
     uses_vault = (args.vault_check or args.vault_open or args.vault_approve is not None
                   or args.vault_status is not None)
-    if uses_vault and args.seq is None:
-        parser.error("vault commands require --seq")
+    uses_vote = (args.vote_propose or args.ballot is not None or args.vote_approve is not None
+                 or args.vote_status is not None)
+    if (uses_vault or uses_vote) and args.seq is None:
+        parser.error("vault and vote commands require --seq")
+    if args.choice is not None and args.ballot is None:
+        parser.error("--choice is only for --ballot")
     if (args.vault_status is not None) != (args.output is not None):
         parser.error("--vault-status and --output must be used together")
-    if (args.vault_check or args.vault_approve is not None) and args.seq == MAX_SEQUENCE:
-        parser.error("this vault action may need one more sequence number")
+    two_requests = (args.vault_check or args.vault_approve is not None
+                    or args.ballot is not None or args.vote_approve is not None)
+    if two_requests and args.seq == MAX_SEQUENCE:
+        parser.error("this action may need one more sequence number")
     validate_group()
     if not re.fullmatch(r"M[1-9][0-9]*", args.name) or not 1 <= int(args.name[1:]) <= args.n:
         parser.error("member name is outside the configured roster")
@@ -103,6 +116,10 @@ def main() -> None:
             generate_identity(args.name)
             log.info("generated member signing key and exported public key")
             return
+        if args.ballot is not None and args.choice is None:
+            args.choice = getpass("Private ballot (yes/no): ").strip().lower()
+            if args.choice not in ("yes", "no"):
+                raise ProtocolError("enter yes or no")
         private, certificate, founder_key = load_identity(args.name)
         secret, commitment = own_login_secret(args.name, args.register)
         with connect(args.host, args.port) as sock:
@@ -115,6 +132,8 @@ def main() -> None:
             del secret
             if uses_vault:
                 run_vault_command(args, channel, sock, private, founder_key, log)
+            elif uses_vote:
+                run_vote_command(args, channel, sock, private, founder_key, log)
             elif args.seq is not None:
                 body = decode_json(args.body.encode("utf-8"))
                 if not isinstance(body, dict) or not args.op:
@@ -127,7 +146,7 @@ def main() -> None:
                 if response["seq"] != args.seq:
                     raise ProtocolError("server acknowledged a different sequence number")
                 log.info("server accepted seq=%d into ledger #%d", args.seq, response["entry"])
-    except (ValueError, OSError, ProtocolError, RecursionError) as exc:
+    except (ValueError, OSError, EOFError, ProtocolError, RecursionError) as exc:
         log.error("connection or setup failed: %s", exc)
         raise SystemExit(1) from exc
 

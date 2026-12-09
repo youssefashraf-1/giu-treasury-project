@@ -13,6 +13,7 @@ from .network import serve_connections
 from .state import TreasuryState
 from .vault import VAULT_PATH, EncryptedVault
 from .vault_service import VAULT_OPERATIONS, VaultService
+from .vote_service import VOTE_OPERATIONS, VoteService
 
 LOGIN_HEX_DIGITS = (P.bit_length() + 3) // 4
 
@@ -65,10 +66,10 @@ def authenticate(sock, channel, name, state, log) -> None:
     channel.send(sock, {"type": "login-ok"}, log)
 
 
-def session(sock, address, identity, members, state, log, vault=None) -> None:
+def session(sock, address, identity, members, state, log, vault=None, votes=None) -> None:
     name = f"peer at {address[0]}:{address[1]}"
     try:
-        name, member_key, channel = server_handshake(sock, *identity, members, log)
+        name, member_key, member_cert, channel = server_handshake(sock, *identity, members, log)
         authenticate(sock, channel, name, state, log)
         while True:
             request = channel.receive(sock, log)
@@ -83,6 +84,19 @@ def session(sock, address, identity, members, state, log, vault=None) -> None:
                 audit = {key: value for key, value in result.items() if key not in {"data", "manifest"}}
                 log.info("vault %s %s seq=%d ledger #%d %s", name, op, request["seq"], entry, audit)
                 channel.send(sock, {"type": "vault-ok", "result": result, "seq": request["seq"]}, log)
+                continue
+            if isinstance(op, str) and op in VOTE_OPERATIONS:
+                if votes is None:
+                    raise ProtocolError("voting requires a configured threshold vault")
+
+                def apply_vote(db, member, signed_request, entry):
+                    return votes.process(db, member, signed_request, entry, member_key, member_cert)
+
+                entry, result = state.record_request(name, member_key, request, apply_vote)
+                audit = {key: value for key, value in result.items()
+                         if key not in {"manifest", "board", "proposal"}}
+                log.info("vote %s %s seq=%d ledger #%d %s", name, op, request["seq"], entry, audit)
+                channel.send(sock, {"type": "vote-ok", "result": result, "seq": request["seq"]}, log)
                 continue
             entry = state.append_request(name, member_key, request)
             amount = request["body"].get("amount")
@@ -124,19 +138,20 @@ def main() -> None:
         identity = load_identity("server")
         state = TreasuryState(state_path)
         members = {f"M{i}" for i in range(1, args.n + 1)}
-        vault = None
+        vault = votes = None
         if VAULT_PATH.is_file():
             encrypted = EncryptedVault.load(identity[2])
             manifest = encrypted.manifest
             if manifest.member_count != args.n:
                 raise ProtocolError("server --n differs from the founder-signed vault roster")
             vault = VaultService(encrypted, state_path)
+            votes = VoteService(manifest, state_path)
             log.info("loaded founder-signed vault %s (%d of %d)",
                      manifest.id[:12], manifest.threshold, manifest.member_count)
         log.info("loaded founder-signed server certificate for group %s", GROUP)
 
         def handle_connection(sock, address):
-            session(sock, address, identity, members, state, log, vault)
+            session(sock, address, identity, members, state, log, vault, votes)
 
         serve_connections(handle_connection, args.host, args.port, log)
     except KeyboardInterrupt:
