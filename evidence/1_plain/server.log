@@ -1,0 +1,20 @@
+server   14:05:01  generated server signing key and exported public key
+server   14:05:04  WEAK MODE --weak no-encryption is ON: this server is deliberately insecure
+server   14:05:04  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   14:05:04  listening on 127.0.0.1:5050
+server   14:05:09  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=ef917bbf
+server   14:05:09  sent server certificate, Y=e9a19eb9, handshake signature=30450220
+server   14:05:09  handshake M1: signature=30450221 OK
+server   14:05:09  WEAK no-encryption: received PLAINTEXT frame 0
+server   14:05:09  registration M1 X_M=b1a70c77: stored first commitment
+server   14:05:09  WEAK no-encryption: sent PLAINTEXT frame 0 (26 bytes)
+server   14:05:09  WEAK no-encryption: received PLAINTEXT frame 1
+server   14:05:09  login M1 interactive: received R=d1a90fb0, sending e=65984c3ad877a25fc714c9f37d6b7bcd
+server   14:05:09  WEAK no-encryption: sent PLAINTEXT frame 1 (59 bytes)
+server   14:05:09  WEAK no-encryption: received PLAINTEXT frame 2
+server   14:05:09  login M1 interactive: R=d1a90fb0 e=65984c3a z=2cffb594 X_M=b1a70c77 g^z = R*X_M^e: OK
+server   14:05:09  WEAK no-encryption: sent PLAINTEXT frame 2 (19 bytes)
+server   14:05:09  WEAK no-encryption: received PLAINTEXT frame 3
+server   14:05:09  request M1 seq=1 op='spend' amount=50 signature=30440220 OK, ledger #1
+server   14:05:09  WEAK no-encryption: sent PLAINTEXT frame 3 (39 bytes)
+server   14:05:09  connection M1 closed

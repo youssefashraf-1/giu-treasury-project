@@ -1,0 +1,29 @@
+server   14:05:35  generated server signing key and exported public key
+server   14:05:38  WEAK MODE --weak unsigned-handshake is ON: this server is deliberately insecure
+server   14:05:38  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   14:05:38  listening on 127.0.0.1:5050
+server   14:05:44  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=aa3e1d0e
+server   14:05:44  WEAK unsigned-handshake: sent server certificate, Y=df2d7066, NO signature; member signature NOT required
+server   14:05:44  received AES-GCM counter=0 authentication OK
+server   14:05:44  registration M1 X_M=81967c18: stored first commitment
+server   14:05:44  sent AES-GCM counter=0 (54 bytes)
+server   14:05:44  received AES-GCM counter=1 authentication OK
+server   14:05:44  login M1 noninteractive: sending one-time N=6334d1dade2163e89f7dac02edee8564
+server   14:05:44  sent AES-GCM counter=1 (87 bytes)
+server   14:05:44  received AES-GCM counter=2 authentication OK
+server   14:05:44  login M1 noninteractive: R=48648642 e=c0ca857b z=32e83b8d X_M=81967c18 g^z = R*X_M^e: OK
+server   14:05:44  sent AES-GCM counter=2 (47 bytes)
+server   14:05:44  received AES-GCM counter=3 authentication OK
+server   14:05:44  request M1 seq=1 op='spend' amount=50 signature=30450221 OK, ledger #1
+server   14:05:44  sent AES-GCM counter=3 (67 bytes)
+server   14:05:44  connection M1 closed
+server   14:05:47  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=1a751c40
+server   14:05:47  WEAK unsigned-handshake: sent server certificate, Y=2320d16b, NO signature; member signature NOT required
+server   14:05:47  received AES-GCM counter=0 authentication OK
+server   14:05:47  login M1 interactive: received R=1d6c1161, sending e=2ebdd35541ffddf9f2da5c98db6123b5
+server   14:05:47  sent AES-GCM counter=0 (87 bytes)
+server   14:05:47  received AES-GCM counter=1 authentication OK
+server   14:05:47  login M1 interactive: R=1d6c1161 e=2ebdd355 z=615d8f2c X_M=81967c18 g^z = R*X_M^e: OK
+server   14:05:47  sent AES-GCM counter=1 (47 bytes)
+server   14:05:47  received AES-GCM counter=2 authentication OK
+server   14:05:47  connection M1 rejected and closed: request signature, fields or sequence invalid (last=1)
