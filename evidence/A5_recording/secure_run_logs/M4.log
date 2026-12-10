@@ -1,33 +1,33 @@
-M4       14:14:36  generated member signing key and exported public key
-M4       14:14:48  sent certificate and ephemeral X=95397614
-M4       14:14:48  server certificate OK (group 16003169-16004383-16006439-16009475), Y=14f36bfb, handshake signature=30460221 OK
-M4       14:14:48  sent member handshake signature=30460221
-M4       14:14:48  sending registration X_M=6a339406
-M4       14:14:48  sent AES-GCM counter=0 (568 bytes)
-M4       14:14:48  received AES-GCM counter=0 authentication OK
-M4       14:14:48  sending interactive commitment R=27d7c370
-M4       14:14:48  sent AES-GCM counter=1 (584 bytes)
-M4       14:14:49  received AES-GCM counter=1 authentication OK
-M4       14:14:49  received e=e91e87e3, sending proof z=51581eb8
-M4       14:14:49  sent AES-GCM counter=2 (563 bytes)
-M4       14:14:49  received AES-GCM counter=2 authentication OK
-M4       14:14:49  interactive login accepted
-M4       14:14:49  sent AES-GCM counter=3 (232 bytes)
-M4       14:14:49  received AES-GCM counter=3 authentication OK
-M4       14:14:49  founder signature and share commitment verified for vault dcb7e48eff6a
-M4       14:15:02  sent certificate and ephemeral X=34983f6a
-M4       14:15:02  server certificate OK (group 16003169-16004383-16006439-16009475), Y=f4433054, handshake signature=30450221 OK
-M4       14:15:02  sent member handshake signature=30450221
-M4       14:15:02  sending interactive commitment R=47f6ded5
-M4       14:15:02  sent AES-GCM counter=0 (584 bytes)
-M4       14:15:02  received AES-GCM counter=0 authentication OK
-M4       14:15:02  received e=e7cd30fd, sending proof z=40a041eb
-M4       14:15:02  sent AES-GCM counter=1 (562 bytes)
-M4       14:15:03  received AES-GCM counter=1 authentication OK
-M4       14:15:03  interactive login accepted
-M4       14:15:03  sent AES-GCM counter=2 (227 bytes)
-M4       14:15:03  received AES-GCM counter=2 authentication OK
-M4       14:15:03  founder signature and share commitment verified for vault dcb7e48eff6a
-M4       14:15:03  sending d_4=11ffa258 with proof T1=88ec3a0b T2=dd527b86 z=660c4097
-M4       14:15:03  sent AES-GCM counter=3 (2392 bytes)
-M4       14:15:03  received AES-GCM counter=3 authentication OK
+M4       15:14:03  generated member signing key and exported public key
+M4       15:14:14  sent certificate and ephemeral X=844c128b
+M4       15:14:14  server certificate OK (group 16003169-16004383-16006439-16009475), Y=ab048d91, handshake signature=30440220 OK
+M4       15:14:14  sent member handshake signature=30460221
+M4       15:14:14  sending registration X_M=f327e81b
+M4       15:14:14  sent AES-GCM counter=0 (568 bytes)
+M4       15:14:14  received AES-GCM counter=0 authentication OK
+M4       15:14:14  sending interactive commitment R=47a6af26
+M4       15:14:14  sent AES-GCM counter=1 (584 bytes)
+M4       15:14:14  received AES-GCM counter=1 authentication OK
+M4       15:14:14  received e=acdd42c5, sending proof z=db80cc80
+M4       15:14:14  sent AES-GCM counter=2 (562 bytes)
+M4       15:14:15  received AES-GCM counter=2 authentication OK
+M4       15:14:15  interactive login accepted
+M4       15:14:15  sent AES-GCM counter=3 (228 bytes)
+M4       15:14:15  received AES-GCM counter=3 authentication OK
+M4       15:14:15  founder signature and share commitment verified for vault b906f79a18c0
+M4       15:14:25  sent certificate and ephemeral X=f06774e6
+M4       15:14:25  server certificate OK (group 16003169-16004383-16006439-16009475), Y=e19db174, handshake signature=30440220 OK
+M4       15:14:25  sent member handshake signature=30450220
+M4       15:14:25  sending interactive commitment R=14f3cc91
+M4       15:14:25  sent AES-GCM counter=0 (584 bytes)
+M4       15:14:26  received AES-GCM counter=0 authentication OK
+M4       15:14:26  received e=cdc73c90, sending proof z=630800c2
+M4       15:14:26  sent AES-GCM counter=1 (562 bytes)
+M4       15:14:26  received AES-GCM counter=1 authentication OK
+M4       15:14:26  interactive login accepted
+M4       15:14:26  sent AES-GCM counter=2 (227 bytes)
+M4       15:14:26  received AES-GCM counter=2 authentication OK
+M4       15:14:26  founder signature and share commitment verified for vault b906f79a18c0
+M4       15:14:26  sending d_4=8632ff77 with proof T1=31e2173f T2=894cf726 z=3dd4e9f3
+M4       15:14:26  sent AES-GCM counter=3 (2391 bytes)
+M4       15:14:26  received AES-GCM counter=3 authentication OK

@@ -1,17 +1,17 @@
-M2       14:14:34  generated member signing key and exported public key
-M2       14:14:44  sent certificate and ephemeral X=1e57122b
-M2       14:14:44  server certificate OK (group 16003169-16004383-16006439-16009475), Y=737e6d69, handshake signature=30460221 OK
-M2       14:14:44  sent member handshake signature=30450221
-M2       14:14:44  sending registration X_M=ed7bfff4
-M2       14:14:44  sent AES-GCM counter=0 (568 bytes)
-M2       14:14:44  received AES-GCM counter=0 authentication OK
-M2       14:14:44  sending interactive commitment R=1f4046c5
-M2       14:14:44  sent AES-GCM counter=1 (584 bytes)
-M2       14:14:45  received AES-GCM counter=1 authentication OK
-M2       14:14:45  received e=30d8b830, sending proof z=150315c6
-M2       14:14:45  sent AES-GCM counter=2 (563 bytes)
-M2       14:14:45  received AES-GCM counter=2 authentication OK
-M2       14:14:45  interactive login accepted
-M2       14:14:45  sent AES-GCM counter=3 (232 bytes)
-M2       14:14:45  received AES-GCM counter=3 authentication OK
-M2       14:14:45  founder signature and share commitment verified for vault dcb7e48eff6a
+M2       15:14:02  generated member signing key and exported public key
+M2       15:14:11  sent certificate and ephemeral X=754d2259
+M2       15:14:11  server certificate OK (group 16003169-16004383-16006439-16009475), Y=29b22aef, handshake signature=30460221 OK
+M2       15:14:11  sent member handshake signature=30460221
+M2       15:14:11  sending registration X_M=b8f30f48
+M2       15:14:11  sent AES-GCM counter=0 (568 bytes)
+M2       15:14:11  received AES-GCM counter=0 authentication OK
+M2       15:14:11  sending interactive commitment R=344ee683
+M2       15:14:11  sent AES-GCM counter=1 (584 bytes)
+M2       15:14:11  received AES-GCM counter=1 authentication OK
+M2       15:14:11  received e=ba1305af, sending proof z=5d6efc7e
+M2       15:14:11  sent AES-GCM counter=2 (563 bytes)
+M2       15:14:11  received AES-GCM counter=2 authentication OK
+M2       15:14:11  interactive login accepted
+M2       15:14:11  sent AES-GCM counter=3 (232 bytes)
+M2       15:14:11  received AES-GCM counter=3 authentication OK
+M2       15:14:12  founder signature and share commitment verified for vault b906f79a18c0
