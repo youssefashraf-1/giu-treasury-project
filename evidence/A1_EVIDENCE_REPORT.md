@@ -64,7 +64,7 @@ Key timestamps (approximate):
 | 0:37 | **STEP 4** — secure run: M1 logs `server handshake signature invalid`, `mallory` logs `A1 FAILED`; the stopping check is shown (`treasury/channel.py:157`) |
 | 0:43 | `Logs of this run saved in evidence/A1_recording/`; prompt returns |
 
-Matching run logs for this clip: `evidence/A1_recording/weak_run_logs/` and `evidence/A1_recording/secure_run_logs/`.
+The Mac recording shows the Terminal logs from its own run. The separate `weak_run_logs/` and `secure_run_logs/` folders contain logs from the earlier Terminal-rendered demo.
 
 ---
 
