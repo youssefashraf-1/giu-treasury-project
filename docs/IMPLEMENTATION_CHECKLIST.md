@@ -16,7 +16,7 @@
 - [x] Signed requests with strictly increasing sequence numbers.
 - [x] Mandatory A1: implement `--weak unsigned-handshake`; demonstrate the MITM proxy and secure rejection (`scripts/demo_a1.sh`).
 - [x] Non-interactive login with a one-time challenge.
-- [ ] Optional bonus attack.
+- [x] Optional bonus A4: replay a non-interactive login with `--weak no-nonce`; save the offline replay capture (`scripts/demo_a4.sh`).
 
 ## Milestone 2 — treasury key
 - [x] General Shamir sharing for configurable `t` and `n`.
@@ -39,6 +39,7 @@
 - [x] Secure test expectations are in the tests and observed results are in evidence/tests.log.
 - [x] Capture the Milestone 1 Wireshark traces listed in the handout (1_plain, 2_secure, 3_A1_mitm, 6_replayed_frame).
 - [x] Keep matching logs with every capture (`scripts/check_evidence.py`).
+- [x] A4 replay capture shows acceptance with `no-nonce` and rejection when nonce binding is restored.
 - [x] README contains secure run commands. The project design sheet is four pages.
 - [x] Complete the attack and later milestone run instructions.
 - [x] Screen-record each required attack; keep each recording at or below three minutes (A1 51 s, A5 86 s).

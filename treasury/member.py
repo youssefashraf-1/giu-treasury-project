@@ -43,7 +43,7 @@ def require_reply(channel, sock, log, kind: str, *fields) -> dict:
     return message
 
 
-def login(sock, channel, name, mode, secret, commitment, log) -> None:
+def login(sock, channel, name, mode, secret, commitment, log, weak=frozenset()) -> None:
     if mode == "interactive":
         k, R = begin_interactive_login()
         log.info("sending interactive commitment R=%s", hex_prefix(R))
@@ -58,7 +58,11 @@ def login(sock, channel, name, mode, secret, commitment, log) -> None:
         channel.send(sock, {"type": "login", "mode": mode}, log)
         reply = require_reply(channel, sock, log, "challenge", "N")
         nonce = parse_hex(reply["N"], 32)
-        R, z = make_noninteractive_response(name, secret, commitment, nonce)
+        bind_nonce = "no-nonce" not in weak
+        R, z = make_noninteractive_response(name, secret, commitment, nonce,
+                                             bind_nonce=bind_nonce)
+        if not bind_nonce:
+            log.warning("WEAK no-nonce: building a replayable proof without the server nonce")
         proof = {"type": "proof", "R": format(R, "x"), "z": format(z, "x")}
         log.info("received N=%s, sending proof R=%s z=%s",
                  hex_prefix(nonce), hex_prefix(R), hex_prefix(z))
@@ -139,7 +143,7 @@ def main() -> None:
                 log.info("sending registration X_M=%s", hex_prefix(commitment))
                 channel.send(sock, {"type": "register", "X_M": format(commitment, "x")}, log)
                 require_reply(channel, sock, log, "registration-ok")
-            login(sock, channel, args.name, args.login, secret, commitment, log)
+            login(sock, channel, args.name, args.login, secret, commitment, log, args.weak)
             del secret
             if uses_vault:
                 run_vault_command(args, channel, sock, private, founder_key, log)

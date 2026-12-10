@@ -1,0 +1,39 @@
+server   21:15:51  generated server signing key and exported public key
+server   21:15:51  WEAK MODE --weak no-nonce is ON: this server is deliberately insecure
+server   21:15:51  WEAK MODE --weak unsigned-handshake is ON: this server is deliberately insecure
+server   21:15:51  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   21:15:51  listening on 127.0.0.1:5050
+server   21:15:52  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=b8ce9493
+server   21:15:52  WEAK unsigned-handshake: sent server certificate, Y=ca624a54, NO signature; member signature NOT required
+server   21:15:52  received AES-GCM counter=0 authentication OK
+server   21:15:52  registration M1 X_M=14c42ecb: stored first commitment
+server   21:15:52  sent AES-GCM counter=0 (54 bytes)
+server   21:15:52  received AES-GCM counter=1 authentication OK
+server   21:15:52  login M1 noninteractive: sending one-time N=ec2430e60fdf1cb954aa5b7fca17de27
+server   21:15:52  sent AES-GCM counter=1 (87 bytes)
+server   21:15:52  received AES-GCM counter=2 authentication OK
+server   21:15:52  WEAK no-nonce: verifying the login without binding it to N
+server   21:15:52  login M1 noninteractive: R=f3679704 e=c3dfb6c3 z=5a1d5781 X_M=14c42ecb g^z = R*X_M^e: OK
+server   21:15:52  sent AES-GCM counter=2 (47 bytes)
+server   21:15:52  connection M1 closed
+server   21:15:56  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=c3254c3c
+server   21:15:56  WEAK unsigned-handshake: sent server certificate, Y=cfcbab42, NO signature; member signature NOT required
+server   21:15:56  received AES-GCM counter=0 authentication OK
+server   21:15:56  login M1 noninteractive: sending one-time N=ff06d5d853e5cfb02b1de0a7e7b31d2e
+server   21:15:56  sent AES-GCM counter=0 (87 bytes)
+server   21:15:56  received AES-GCM counter=1 authentication OK
+server   21:15:56  WEAK no-nonce: verifying the login without binding it to N
+server   21:15:56  login M1 noninteractive: R=f3679704 e=c3dfb6c3 z=5a1d5781 X_M=14c42ecb g^z = R*X_M^e: OK
+server   21:15:56  sent AES-GCM counter=1 (47 bytes)
+server   21:15:56  connection M1 closed
+server   21:16:00  WEAK MODE --weak unsigned-handshake is ON: this server is deliberately insecure
+server   21:16:00  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   21:16:00  listening on 127.0.0.1:5050
+server   21:16:00  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=d547d010
+server   21:16:00  WEAK unsigned-handshake: sent server certificate, Y=3f8d6287, NO signature; member signature NOT required
+server   21:16:00  received AES-GCM counter=0 authentication OK
+server   21:16:00  login M1 noninteractive: sending one-time N=07ce2788a52fc2f50f15afdfa4d39cb4
+server   21:16:00  sent AES-GCM counter=0 (87 bytes)
+server   21:16:00  received AES-GCM counter=1 authentication OK
+server   21:16:00  login M1 noninteractive: R=f3679704 e=f7cf03aa z=5a1d5781 X_M=14c42ecb g^z = R*X_M^e: FAILED
+server   21:16:00  connection M1 rejected and closed: login proof rejected

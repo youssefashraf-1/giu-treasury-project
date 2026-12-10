@@ -33,7 +33,9 @@ def verify_interactive_login(R: int, z: int, e: int, X_M: int, p: int, q: int, g
 
 
 def make_noninteractive_response(name: str, x_M: int, X_M: int, nonce: int,
-                                 p: int = P, q: int = Q, g: int = G) -> tuple[int, int]:
+                                 p: int = P, q: int = Q, g: int = G, *,
+                                 bind_nonce: bool = True) -> tuple[int, int]:
     k, R = begin_interactive_login(p, q, g)
-    e = H("login", name, X_M, R, nonce, q=q)
+    challenge_values = (name, X_M, R, nonce) if bind_nonce else (name, X_M, R)
+    e = H("login", *challenge_values, q=q)
     return R, make_interactive_response(x_M, e, q, k=k)

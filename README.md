@@ -150,13 +150,14 @@ For the live demo, show the five encrypted ballot acknowledgements, the pending 
 
 The member CLI accepts a bit. The course protocol's signatures and subgroup checks authenticate the ciphertext, while a malicious member's choice would require a zero-knowledge proof that it encrypts 0 or 1. A7 is an optional comparison. The secure ballot-signature check is included.
 
-## Attacks A1 and A5, and the Wireshark captures
+## Attacks A1, A4 and A5, and the Wireshark captures
 
 Every weakness is switched on with `--weak <name>` on the server and the members. Without it the programs are the secure version. `treasury/mallory.py` is the attacker. She listens on port 6000 and forwards to the server on 5050.
 
 | Attack | One command, all four steps | What stops Mallory in the secure version |
 | --- | --- | --- |
 | A1 unsigned handshake | `./scripts/demo_a1.sh` | M1 checks the server's signature on `["hs-server", GROUP, M1, X, Y]` (`treasury/channel.py`, `server handshake signature invalid`) |
+| A4 replayed login | `./scripts/demo_a4.sh` | The server includes fresh `N` in `H("login", M1, X_M, R, N)`; the recorded `(R,z)` no longer verifies |
 | A5 cheating member | `./scripts/demo_a5.sh` | The server checks the Chaum–Pedersen proof of every `d_i` (`treasury/vault_service.py` → `opening.verify_decryption_share`) |
 
 For a recording of at most 3 minutes, slow the steps down with `PAUSE=6 ./scripts/demo_a1.sh`. Each run saves the logs of its weak and secure halves in `evidence/A1_recording/` or `evidence/A5_recording/`. The recorded videos `A1_demo.mp4` (51 s) and `A5_demo.mp4` (86 s) are in the same folders, next to the logs of the run they show; `evidence/EVIDENCE_INDEX.md` explains how they were made.
@@ -172,6 +173,8 @@ python -m treasury.member --name M1 --weak unsigned-handshake --port 6000 --regi
 
 To run A5 by hand, use the Milestone 2 vault setup above. Start the server with `--weak no-proof` and give the approving members `--weak no-proof`. The cheater uses `--cheat`, which sends `d_i * g`, for example `python -m treasury.member --name M3 --weak no-proof --cheat --seq 3 --vault-approve 1`. In the secure version the same `--cheat` member is rejected with `proof FAILED`, and another member completes the opening. `--cheat` works for any member, for example "make M4 cheat".
 
+To run A4, use `PAUSE=0 ./scripts/demo_a4.sh` for a fast rehearsal. M1 first logs in through the A1 proxy with `--weak no-nonce`; Mallory saves only M1's public certificate and the observed `(R,z)`. M1 then exits. Mallory opens a new connection and replays that proof while the server has both `--weak unsigned-handshake` and `--weak no-nonce`. The script restarts the server without `no-nonce` and repeats the login; the fresh nonce is now bound into the hash and the replay is rejected. To save `evidence/5_A4_replay/5_A4_replay.pcapng`, set `TSHARK` and `CAPTURE_IFACE` as shown below before running the script. The login is accepted, but Mallory does not have M1's signing key, so she cannot create a signed ledger request.
+
 The remaining captures come from one script. Each goes into its own folder with the logs of every program from the same run. The filter is `tcp port 5050 or tcp port 6000`.
 
 ```sh
@@ -179,7 +182,7 @@ TSHARK=/Applications/Wireshark.app/Contents/MacOS/tshark CAPTURE_IFACE=lo0 ./scr
 TSHARK=tshark CAPTURE_IFACE=lo ./scripts/capture_evidence.sh                                              # Linux
 ```
 
-It writes `evidence/1_plain` (`--weak no-encryption`), `evidence/3_A1_mitm` and `evidence/6_replayed_frame` (`python -m treasury.mallory --attack replay`). `python scripts/check_evidence.py evidence/*_*/` confirms that every capture matches its logs. See [the evidence index](evidence/EVIDENCE_INDEX.md) for what each file shows.
+It writes `evidence/1_plain` (`--weak no-encryption`), `evidence/3_A1_mitm` and `evidence/6_replayed_frame` (`python -m treasury.mallory --attack replay`). A4's dedicated demo saves `evidence/5_A4_replay/`. `python scripts/check_evidence.py evidence/*_*/` confirms that every capture matches its logs. See [the evidence index](evidence/EVIDENCE_INDEX.md) for what each file shows.
 
 ## Code map
 
@@ -193,13 +196,13 @@ It writes `evidence/1_plain` (`--weak no-encryption`), `evidence/3_A1_mitm` and 
 | `sharing.py`, `opening.py` | Shamir math, public commitments, proofs, and combination |
 | `vault.py`, `vault_service.py`, `vault_client.py` | Founder setup, durable openings, member commands |
 | `voting.py`, `vote_service.py`, `vote_client.py` | Ballot encryption, signed storage, and aggregate tally |
-| `mallory.py` | Attacker proxy: A1 man in the middle and the frame replay |
+| `mallory.py` | A1 man-in-the-middle proxy, A4 login replay, and encrypted-frame replay |
 | `tests/` | Secure-path, rejection and attack tests |
 | `scripts/record_terminal.py` | Records a demo script's terminal output with timing and renders it to MP4 |
 
 ## Course submission status
 
-- **Milestone 1:** Secure code, run logs and the four required captures are included: 1_plain, 2_secure, 3_A1_mitm and 6_replayed_frame. A1 runs in weak and secure modes with saved logs and a 51-second recording.
+- **Milestone 1:** Secure code, run logs and the four required captures are included: 1_plain, 2_secure, 3_A1_mitm and 6_replayed_frame. Optional A4 is implemented with a matching offline-login replay capture and accepted/rejected logs.
 - **Milestone 2:** Secure vault and threshold demo evidence are included. A5 runs in weak and secure modes with saved logs and an 86-second recording.
 - **Milestone 3:** Required secure voting and demo evidence are included. A7 is optional and not implemented.
 - **Tests and design sheet:** All 33 automated tests pass (`evidence/tests.log`). The four-page design sheet is `docs/Treasury-Design.pdf` (source `docs/Treasury-Design.html`).

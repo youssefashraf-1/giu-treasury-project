@@ -5,10 +5,10 @@ GROUP `16003169-16004383-16006439-16009475`. Every capture sits in its own folde
 Verify any time (read-only, needs Wireshark's `tshark`):
 
 ```sh
-python scripts/check_evidence.py evidence/1_plain evidence/2_secure evidence/3_A1_mitm evidence/6_replayed_frame
+python scripts/check_evidence.py evidence/1_plain evidence/2_secure evidence/3_A1_mitm evidence/5_A4_replay evidence/6_replayed_frame
 ```
 
-On 10 December 2026 all four printed **MATCHES**. For each capture, every handshake X and Y also appears in that folder's logs, and the capture time overlaps the log times.
+On 10 December 2026 all five printed **MATCHES**. For each capture, every handshake X and Y also appears in that folder's logs, and the capture time overlaps the log times.
 
 ## Wireshark captures (Milestone 1 table)
 
@@ -17,9 +17,10 @@ On 10 December 2026 all four printed **MATCHES**. For each capture, every handsh
 | [`1_plain/`](1_plain/) | `scripts/capture_evidence.sh`: server and M1 with `--weak no-encryption`. M1 registers, logs in interactively and sends one request | Packets 4/6/8 are the signed handshake. **Packet 14 `R=d1a90fb0`**, packet 16 `e`, **packet 18 `z=2cffb594`**, **packet 22 the signed request `spend 50 pizza`**, all readable in clear | `server.log` line `login M1 interactive: R=d1a90fb0 e=65984c3a z=2cffb594 … OK`; M1.log, founder.log, ledger.txt |
 | [`2_secure/`](2_secure/) | The same run with the secure version (made 8 Dec on a Docker Linux loopback) | Packets 4/6/8: three handshake messages in clear, GROUP in both certificates, `X=9947aa4f`, `Y=4dc1e49c`. After them only ciphertext, with nonce counters **0,1,2,3** in each direction (first 12 bytes of each frame) | server.log, M1.log, founder.log, ledger.txt, [`packet-index.txt`](2_secure/packet-index.txt) |
 | [`3_A1_mitm/`](3_A1_mitm/) | Attack A1: server and M1 with `--weak unsigned-handshake`, `python -m treasury.mallory --attack A1`, then a second connection with `--tamper` | **Two TCP connections per M1 run**: M1→Mallory on 6000 and Mallory→server on 5050. **The X differs: M1 sends `419b49eb` (packet 4), the server receives `aa3e1d0e` (packet 9).** The Y differs the same way (packets 11 and 13), and no handshake message carries a `sig`. Tamper run: M1 sends a 243-byte request (packet 85), and the server gets 245 bytes (packet 87), Mallory's `5000` | **mallory.log** shows M1's login `R`, `z` and the request in clear, plus `TAMPER: changed amount 50 -> 5000`. server.log: `rejected and closed: request signature … invalid` |
+| [`5_A4_replay/`](5_A4_replay/) | `scripts/demo_a4.sh`: A1 records a non-interactive proof; Mallory then connects directly while M1 is offline | The A4 connection goes directly to port 5050. Its clear handshake identifies M1's public certificate and Mallory's fresh `X`; encrypted frames carry the login challenge and the replayed proof. The capture contains the weak accepted replay; the second, nonce-bound rejection is in the matching logs | `mallory.log` records the proof and accepted offline replay, then the rejected replay. `server.log` shows the same `(R,z)` accepted with `no-nonce`, then `login proof rejected` after `N` is restored. No signed request is sent, so the ledger stays empty |
 | [`6_replayed_frame/`](6_replayed_frame/) | Secure version, `python -m treasury.mallory --attack replay --replay-counter 3` | Packets 45 and **47**: the same encrypted frame with **counter 3** twice on the server connection. Then the server closes (FIN) | server.log: `request M1 seq=1 … OK, ledger #1`, then `rejected and closed: encrypted frame counter 3, expected 4`. mallory.log: `RESENDING the same frame counter=3` |
 
-`4_A3_short_challenge` and `5_A4_replay` are only for the bonus attacks A3 and A4, which we did not choose.
+`4_A3_short_challenge` remains an unimplemented bonus comparison. A4 is implemented and captured above.
 
 ## Attack recordings (at most 3 minutes each, four steps)
 

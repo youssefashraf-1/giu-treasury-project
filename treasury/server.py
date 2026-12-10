@@ -19,7 +19,7 @@ from .vote_service import VOTE_OPERATIONS, VoteService
 LOGIN_HEX_DIGITS = (P.bit_length() + 3) // 4
 
 
-def authenticate(sock, channel, name, state, log) -> None:
+def authenticate(sock, channel, name, state, log, weak=frozenset()) -> None:
     message = channel.receive(sock, log)
     if message and message.get("type") == "register":
         require_fields(message, "type", "X_M")
@@ -52,7 +52,11 @@ def authenticate(sock, channel, name, state, log) -> None:
         channel.send(sock, {"type": "challenge", "N": f"{nonce:032x}"}, log)
         proof = require_fields(channel.receive(sock, log), "type", "R", "z")
         R = parse_hex(proof["R"], LOGIN_HEX_DIGITS)
-        e = H("login", name, commitment, R, nonce, q=Q)
+        if "no-nonce" in weak:
+            e = H("login", name, commitment, R, q=Q)
+            log.warning("WEAK no-nonce: verifying the login without binding it to N")
+        else:
+            e = H("login", name, commitment, R, nonce, q=Q)
     else:
         raise ProtocolError("unknown login mode")
     if proof["type"] != "proof":
@@ -72,7 +76,7 @@ def session(sock, address, identity, members, state, log, vault=None, votes=None
     name = f"peer at {address[0]}:{address[1]}"
     try:
         name, member_key, member_cert, channel = server_handshake(sock, *identity, members, log, weak)
-        authenticate(sock, channel, name, state, log)
+        authenticate(sock, channel, name, state, log, weak)
         while True:
             request = channel.receive(sock, log)
             if request is None:

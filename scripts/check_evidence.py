@@ -17,6 +17,7 @@ For each folder it checks:
       3_A1_mitm        ports 6000 and 5050 both used; the X M1 sends differs from
                        the X the server receives; mallory.log present
       6_replayed_frame a repeated nonce counter and the server closing the connection
+      5_A4_replay     direct login replay on port 5050; both accepted and rejected runs in logs
 """
 from datetime import datetime, timezone
 import json
@@ -214,6 +215,15 @@ def check_folder(tshark: str, folder: Path) -> bool:
         repeats = [f"{s}->{d}" for (_, s, d), seq in counters.items() if len(seq) != len(set(seq))]
         report(bool(repeats), f"a repeated nonce counter on the wire: {repeats or 'none'}")
         report("rejected and closed" in logs.get("server", ""), "server log shows the connection closed")
+    if name.startswith("5_a4"):
+        report(SERVER_PORT in ports and MALLORY_PORT not in ports,
+               f"Mallory connects directly on port 5050, without the proxy (saw {sorted(ports)})")
+        report(not clear_after_handshake, "the replayed login exchange is encrypted after the handshake")
+        report("A4: replayed M1's recorded (R,z); server accepted login while M1 is offline"
+               in logs.get("mallory", ""), "Mallory log confirms the offline replay was accepted")
+        report("login proof rejected" in logs.get("server", ""),
+               "server log confirms nonce-bound replay rejection")
+        report("mallory" in logs, "mallory.log present")
 
     passed = all(results)
     print(f"  => {'MATCHES' if passed else 'CHECK THE FAIL LINES'}")
