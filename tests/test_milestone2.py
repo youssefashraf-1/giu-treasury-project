@@ -1,4 +1,5 @@
 """Verify the secure vault math and persistent server decisions."""
+import os
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -42,11 +43,12 @@ class VaultTests(unittest.TestCase):
         return make_decryption_share(share, i, self.manifest.c1, self.manifest.member_key(i))
 
     def test_founder_writes_only_package_and_private_member_shares(self):
-        files = {str(f.relative_to(self.data)) for f in self.data.rglob("*") if f.is_file()}
+        files = {f.relative_to(self.data).as_posix() for f in self.data.rglob("*") if f.is_file()}
         self.assertEqual(files, {"server/vault.json", *(
             f"M{i}/vault-{self.vault_id}.share" for i in range(1, 6))})
-        for i in range(1, 6):
-            self.assertEqual(share_path(f"M{i}", self.vault_id).stat().st_mode & 0o777, 0o600)
+        if os.name == "posix":  # Windows files have no POSIX permission bits
+            for i in range(1, 6):
+                self.assertEqual(share_path(f"M{i}", self.vault_id).stat().st_mode & 0o777, 0o600)
         self.assertEqual(self.manifest.id, self.vault_id)
         with self.assertRaises(FileExistsError):
             publish_vault(self.source, 3, 5, self.founder)

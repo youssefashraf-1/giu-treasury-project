@@ -40,5 +40,5 @@
 - [x] Capture the Milestone 1 Wireshark traces listed in the handout (1_plain, 2_secure, 3_A1_mitm, 6_replayed_frame).
 - [x] Keep matching logs with every capture (`scripts/check_evidence.py`).
 - [x] README contains secure run commands. The project design sheet is four pages.
-- [ ] Complete the attack and later milestone run instructions.
-- [ ] Screen-record each required attack; keep each recording at or below three minutes.
+- [x] Complete the attack and later milestone run instructions.
+- [x] Screen-record each required attack; keep each recording at or below three minutes (A1 51 s, A5 86 s).

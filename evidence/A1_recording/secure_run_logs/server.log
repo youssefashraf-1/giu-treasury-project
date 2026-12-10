@@ -1,6 +1,6 @@
-server   14:19:49  generated server signing key and exported public key
-server   14:19:52  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
-server   14:19:52  listening on 127.0.0.1:5050
-server   14:19:55  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=ffcbc557
-server   14:19:55  sent server certificate, Y=618a03e8, handshake signature=30460221
-server   14:19:55  connection peer at 127.0.0.1:62620 rejected and closed: Unexpected message fields
+server   15:10:21  generated server signing key and exported public key
+server   15:10:24  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   15:10:24  listening on 127.0.0.1:5050
+server   15:10:26  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=551468ad
+server   15:10:26  sent server certificate, Y=e5e90b17, handshake signature=30440220
+server   15:10:26  connection peer at 127.0.0.1:50790 rejected and closed: Unexpected message fields

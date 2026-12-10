@@ -1,34 +1,34 @@
-M3       14:14:35  generated member signing key and exported public key
-M3       14:14:46  sent certificate and ephemeral X=9938ec84
-M3       14:14:46  server certificate OK (group 16003169-16004383-16006439-16009475), Y=78cf183e, handshake signature=30460221 OK
-M3       14:14:46  sent member handshake signature=30440220
-M3       14:14:46  sending registration X_M=89d8ed51
-M3       14:14:46  sent AES-GCM counter=0 (568 bytes)
-M3       14:14:46  received AES-GCM counter=0 authentication OK
-M3       14:14:47  sending interactive commitment R=25422069
-M3       14:14:47  sent AES-GCM counter=1 (584 bytes)
-M3       14:14:47  received AES-GCM counter=1 authentication OK
-M3       14:14:47  received e=d585b608, sending proof z=5ed4545d
-M3       14:14:47  sent AES-GCM counter=2 (563 bytes)
-M3       14:14:47  received AES-GCM counter=2 authentication OK
-M3       14:14:47  interactive login accepted
-M3       14:14:47  sent AES-GCM counter=3 (232 bytes)
-M3       14:14:47  received AES-GCM counter=3 authentication OK
-M3       14:14:47  founder signature and share commitment verified for vault dcb7e48eff6a
-M3       14:14:56  sent certificate and ephemeral X=28ff170a
-M3       14:14:56  server certificate OK (group 16003169-16004383-16006439-16009475), Y=74ed2597, handshake signature=30440220 OK
-M3       14:14:56  sent member handshake signature=30450221
-M3       14:14:56  sending interactive commitment R=c68d081a
-M3       14:14:56  sent AES-GCM counter=0 (584 bytes)
-M3       14:14:57  received AES-GCM counter=0 authentication OK
-M3       14:14:57  received e=bf0fbf9d, sending proof z=7cceeaf2
-M3       14:14:57  sent AES-GCM counter=1 (563 bytes)
-M3       14:14:57  received AES-GCM counter=1 authentication OK
-M3       14:14:57  interactive login accepted
-M3       14:14:57  sent AES-GCM counter=2 (229 bytes)
-M3       14:14:57  received AES-GCM counter=2 authentication OK
-M3       14:14:57  founder signature and share commitment verified for vault dcb7e48eff6a
-M3       14:14:57  CHEATING (A5): sending d_3*g=4e4f30ab instead of d_3=5393cc2a
-M3       14:14:57  sending d_3=4e4f30ab with proof T1=f92c76ab T2=4150f8c6 z=779657c0
-M3       14:14:57  sent AES-GCM counter=3 (2393 bytes)
-M3       14:14:57  connection or setup failed: Unexpected message fields
+M3       15:14:02  generated member signing key and exported public key
+M3       15:14:13  sent certificate and ephemeral X=1de8c290
+M3       15:14:13  server certificate OK (group 16003169-16004383-16006439-16009475), Y=b8ae7d21, handshake signature=30450220 OK
+M3       15:14:13  sent member handshake signature=30450220
+M3       15:14:13  sending registration X_M=62473593
+M3       15:14:13  sent AES-GCM counter=0 (568 bytes)
+M3       15:14:13  received AES-GCM counter=0 authentication OK
+M3       15:14:13  sending interactive commitment R=b5dd366d
+M3       15:14:13  sent AES-GCM counter=1 (584 bytes)
+M3       15:14:13  received AES-GCM counter=1 authentication OK
+M3       15:14:13  received e=14f159cf, sending proof z=2216b4e7
+M3       15:14:13  sent AES-GCM counter=2 (563 bytes)
+M3       15:14:13  received AES-GCM counter=2 authentication OK
+M3       15:14:13  interactive login accepted
+M3       15:14:13  sent AES-GCM counter=3 (232 bytes)
+M3       15:14:13  received AES-GCM counter=3 authentication OK
+M3       15:14:13  founder signature and share commitment verified for vault b906f79a18c0
+M3       15:14:21  sent certificate and ephemeral X=dfecce33
+M3       15:14:21  server certificate OK (group 16003169-16004383-16006439-16009475), Y=494d4ba8, handshake signature=30450221 OK
+M3       15:14:21  sent member handshake signature=30450220
+M3       15:14:21  sending interactive commitment R=aac07f1b
+M3       15:14:21  sent AES-GCM counter=0 (584 bytes)
+M3       15:14:21  received AES-GCM counter=0 authentication OK
+M3       15:14:21  received e=a67b3e98, sending proof z=8ac5433c
+M3       15:14:21  sent AES-GCM counter=1 (561 bytes)
+M3       15:14:21  received AES-GCM counter=1 authentication OK
+M3       15:14:21  interactive login accepted
+M3       15:14:21  sent AES-GCM counter=2 (227 bytes)
+M3       15:14:21  received AES-GCM counter=2 authentication OK
+M3       15:14:21  founder signature and share commitment verified for vault b906f79a18c0
+M3       15:14:21  CHEATING (A5): sending d_3*g=7ebd7c96 instead of d_3=41faf5f2
+M3       15:14:21  sending d_3=7ebd7c96 with proof T1=63fe3372 T2=afa0ea2d z=12e8c1f9
+M3       15:14:21  sent AES-GCM counter=3 (2390 bytes)
+M3       15:14:21  connection or setup failed: Unexpected message fields

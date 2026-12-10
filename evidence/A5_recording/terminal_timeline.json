@@ -1,0 +1,215 @@
+{
+"title": "PAUSE=6 ./scripts/demo_a5.sh",
+"cols": 150,
+"exit_code": 0,
+"events": [
+[
+0.0,
+"$ PAUSE=6 ./scripts/demo_a5.sh"
+],
+[
+0.269,
+""
+],
+[
+0.269,
+"\u001b[1m=== STEP 1 - Goal: M3 (Mallory) sabotages the vault opening by sending d_3*g instead of d_3. Weakness: --weak no-proof (shares are sent without a Chaum-Pedersen proof) ===\u001b[0m"
+],
+[
+24.102,
+""
+],
+[
+24.102,
+"\u001b[1m=== STEP 2 - Server runs with --weak no-proof. M1 asks to open the vault; M1, M3 (cheating) and M5 send their d_i ===\u001b[0m"
+],
+[
+31.347,
+"\u001b[1m>>> Vault opening 6 requested by M1\u001b[0m"
+],
+[
+33.136,
+"M1       15:13:40  interactive login accepted"
+],
+[
+33.136,
+"M1: share accepted WITHOUT a proof for opening 6 (1/3 verified)"
+],
+[
+34.984,
+"M3       15:13:42  interactive login accepted"
+],
+[
+34.984,
+"M3       15:13:42  CHEATING (A5): sending d_3*g=d4f51dec instead of d_3=f53d477b"
+],
+[
+34.984,
+"M3: share accepted WITHOUT a proof for opening 6 (2/3 verified)"
+],
+[
+36.661,
+"M5       15:13:44  interactive login accepted"
+],
+[
+36.661,
+"M5: share accepted WITHOUT a proof for opening 6 (3/3 verified)"
+],
+[
+36.68,
+"--- server.log ---"
+],
+[
+36.763,
+"server   15:13:40  WEAK no-proof: decryption share from M1: d=7fd370b3 accepted WITHOUT a proof"
+],
+[
+36.763,
+"server   15:13:42  WEAK no-proof: decryption share from M3: d=d4f51dec accepted WITHOUT a proof"
+],
+[
+36.763,
+"server   15:13:44  WEAK no-proof: decryption share from M5: d=a87f8a92 accepted WITHOUT a proof"
+],
+[
+36.766,
+""
+],
+[
+36.766,
+"\u001b[1m=== STEP 3 - Damage: three shares were accepted, but the vault does not open, and nothing says who cheated ===\u001b[0m"
+],
+[
+44.253,
+"M1       15:13:52  connection or setup failed: Unexpected message fields"
+],
+[
+44.26,
+"--- server.log ---"
+],
+[
+44.325,
+"server   15:13:52  vault opening 6: combined d_i from M1,M3,M5 with Lagrange weights -> AES-GCM authentication FAILED, vault stays locked; nothing shows which d_i was wrong"
+],
+[
+44.325,
+"server   15:13:52  connection M1 rejected and closed: vault ciphertext authentication failed"
+],
+[
+44.459,
+""
+],
+[
+44.459,
+"\u001b[1m=== STEP 4 - Secure version: restart WITHOUT --weak. Every d_i must come with a proof that it used the real share ===\u001b[0m"
+],
+[
+70.524,
+"\u001b[1m>>> Vault opening 6 requested by M1\u001b[0m"
+],
+[
+72.255,
+"M1       15:14:19  interactive login accepted"
+],
+[
+72.255,
+"M1: proof accepted for opening 6 (1/3 verified)"
+],
+[
+74.044,
+"M3       15:14:21  interactive login accepted"
+],
+[
+74.044,
+"M3       15:14:21  CHEATING (A5): sending d_3*g=7ebd7c96 instead of d_3=41faf5f2"
+],
+[
+74.044,
+"M3       15:14:21  connection or setup failed: Unexpected message fields"
+],
+[
+75.952,
+"M5       15:14:23  interactive login accepted"
+],
+[
+75.952,
+"M5: proof accepted for opening 6 (2/3 verified)"
+],
+[
+75.957,
+"--- server.log ---"
+],
+[
+76.021,
+"server   15:14:20  decryption share from M1: d=a5c198b1 g^z = T1*h_i^e and c1^z = T2*d^e: proof OK"
+],
+[
+76.021,
+"server   15:14:21  decryption share from M3: d=7ebd7c96 g^z = T1*h_i^e and c1^z = T2*d^e: proof FAILED, rejected"
+],
+[
+76.021,
+"server   15:14:23  decryption share from M5: d=7f0d75bb g^z = T1*h_i^e and c1^z = T2*d^e: proof OK"
+],
+[
+77.121,
+"Vault opening 6 pending: 2/3 approved"
+],
+[
+77.126,
+"\u001b[1m>>> M3 was caught and rejected. Another valid member, M4, approves instead:\u001b[0m"
+],
+[
+78.962,
+"M4       15:14:26  interactive login accepted"
+],
+[
+78.962,
+"M4: proof accepted for opening 6 (3/3 verified)"
+],
+[
+80.392,
+"Vault opening 6 verified: file saved to C:\\Users\\ABDELR~1\\AppData\\Local\\Temp\\claude\\s\\150611903307\\scratchpad\\tmp\\treasury-a5-secure.NAvVjY7X\\opened.txt"
+],
+[
+80.396,
+"--- server.log ---"
+],
+[
+80.458,
+"server   15:14:28  vault opening 6: combined d_i from M1,M4,M5 with Lagrange weights -> file decrypted OK"
+],
+[
+80.696,
+"\u001b[1m>>> Opened file is identical to the founder's file: Treasury vault: club savings 12,400 EGP\u001b[0m"
+],
+[
+80.696,
+"\u001b[1m>>> The line of code that stops M3 (server checks g^z = T1*h_i^e and c1^z = T2*d_i^e):\u001b[0m"
+],
+[
+80.76,
+"89:                accepted = verify_decryption_share(proof, index, manifest.c1, manifest.member_key(index))"
+],
+[
+80.819,
+"33:    return (pow(G, z, P) == T1 * pow(h_i, e, P) % P"
+],
+[
+80.819,
+"34-            and pow(c1, z, P) == T2 * pow(d, e, P) % P)"
+],
+[
+81.836,
+""
+],
+[
+81.836,
+"Logs of this run saved in evidence/A5_recording/ (weak_run_logs, secure_run_logs)"
+],
+[
+81.85,
+""
+]
+]
+}

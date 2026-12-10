@@ -159,7 +159,7 @@ Every weakness is switched on with `--weak <name>` on the server and the members
 | A1 unsigned handshake | `./scripts/demo_a1.sh` | M1 checks the server's signature on `["hs-server", GROUP, M1, X, Y]` (`treasury/channel.py`, `server handshake signature invalid`) |
 | A5 cheating member | `./scripts/demo_a5.sh` | The server checks the Chaum–Pedersen proof of every `d_i` (`treasury/vault_service.py` → `opening.verify_decryption_share`) |
 
-For a recording of at most 3 minutes, slow the steps down with `PAUSE=6 ./scripts/demo_a1.sh`. Each run saves the logs of its weak and secure halves in `evidence/A1_recording/` or `evidence/A5_recording/`.
+For a recording of at most 3 minutes, slow the steps down with `PAUSE=6 ./scripts/demo_a1.sh`. Each run saves the logs of its weak and secure halves in `evidence/A1_recording/` or `evidence/A5_recording/`. The recorded videos `A1_demo.mp4` (51 s) and `A5_demo.mp4` (86 s) are in the same folders, next to the logs of the run they show; `evidence/EVIDENCE_INDEX.md` explains how they were made.
 
 To run A1 by hand, use separate terminals with the same `TREASURY_RUNTIME`:
 
@@ -195,10 +195,12 @@ It writes `evidence/1_plain` (`--weak no-encryption`), `evidence/3_A1_mitm` and 
 | `voting.py`, `vote_service.py`, `vote_client.py` | Ballot encryption, signed storage, and aggregate tally |
 | `mallory.py` | Attacker proxy: A1 man in the middle and the frame replay |
 | `tests/` | Secure-path, rejection and attack tests |
+| `scripts/record_terminal.py` | Records a demo script's terminal output with timing and renders it to MP4 |
 
 ## Course submission status
 
-- **Milestone 1:** Secure code, run logs and the four required captures are included: 1_plain, 2_secure, 3_A1_mitm and 6_replayed_frame. A1 runs in weak and secure modes with saved logs. The screen recording is pending.
-- **Milestone 2:** Secure vault and threshold demo evidence are included. A5 runs in weak and secure modes with saved logs. The screen recording is pending.
+- **Milestone 1:** Secure code, run logs and the four required captures are included: 1_plain, 2_secure, 3_A1_mitm and 6_replayed_frame. A1 runs in weak and secure modes with saved logs and a 51-second recording.
+- **Milestone 2:** Secure vault and threshold demo evidence are included. A5 runs in weak and secure modes with saved logs and an 86-second recording.
 - **Milestone 3:** Required secure voting and demo evidence are included. A7 is optional and not implemented.
+- **Tests and design sheet:** All 33 automated tests pass (`evidence/tests.log`). The four-page design sheet is `docs/Treasury-Design.pdf` (source `docs/Treasury-Design.html`).
 - **Project:** Team contributions, the TA invitation, live evaluation and course submission remain pending. The Overview lists 12 December 2026 as the deadline.

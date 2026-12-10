@@ -1,3 +1,16 @@
+Full test suite, 10 December 2026, Windows 10, Python 3.13.7
+Command: python -m unittest discover -s tests -v
+
+test_secure_server_refuses_a_share_without_proof (test_attacks.CheatingMember.test_secure_server_refuses_a_share_without_proof) ... ok
+test_with_proofs_the_cheater_is_rejected_and_another_member_opens (test_attacks.CheatingMember.test_with_proofs_the_cheater_is_rejected_and_another_member_opens) ... ok
+test_without_proofs_the_vault_fails_and_nobody_knows_why (test_attacks.CheatingMember.test_without_proofs_the_vault_fails_and_nobody_knows_why) ... ok
+test_a1_mallory_reads_everything_with_the_unsigned_handshake (test_attacks.Handshakes.test_a1_mallory_reads_everything_with_the_unsigned_handshake) ... ok
+test_a1_signed_handshake_stops_mallory (test_attacks.Handshakes.test_a1_signed_handshake_stops_mallory) ... ok
+test_a1_tampered_request_no_longer_matches_its_signature (test_attacks.Handshakes.test_a1_tampered_request_no_longer_matches_its_signature) ... ok
+test_no_encryption_sends_plain_json (test_attacks.Handshakes.test_no_encryption_sends_plain_json) ... ok
+test_replayed_frame_closes_the_channel (test_attacks.Handshakes.test_replayed_frame_closes_the_channel) ... ok
+test_secure_member_refuses_an_unsigned_server (test_attacks.Handshakes.test_secure_member_refuses_an_unsigned_server) ... ok
+test_unsigned_handshake_runs_without_any_signature (test_attacks.Handshakes.test_unsigned_handshake_runs_without_any_signature) ... ok
 test_canonical_json_sorts_keys_and_removes_spaces (test_encoding.EncodingTests.test_canonical_json_sorts_keys_and_removes_spaces) ... ok
 test_round_trip (test_framing.FramingTests.test_round_trip) ... ok
 test_expired_certificate_refused (test_milestone1.Certificates.test_expired_certificate_refused) ... ok
@@ -13,8 +26,16 @@ test_noninteractive_proof_is_bound_to_fresh_challenge (test_milestone1.LoginAndL
 test_only_valid_increasing_requests_reach_persistent_ledger (test_milestone1.LoginAndLedger.test_only_valid_increasing_requests_reach_persistent_ledger) ... ok
 test_registration_and_nonce_invariants_survive_restart (test_milestone1.LoginAndLedger.test_registration_and_nonce_invariants_survive_restart) ... ok
 test_signature_covers_body_member_group_and_sequence (test_milestone1.LoginAndLedger.test_signature_covers_body_member_group_and_sequence) ... ok
+test_distinct_quorums_open_and_proofs_bind_to_identity (test_milestone2.VaultTests.test_distinct_quorums_open_and_proofs_bind_to_identity) ... ok
+test_founder_writes_only_package_and_private_member_shares (test_milestone2.VaultTests.test_founder_writes_only_package_and_private_member_shares) ... ok
+test_manifest_requires_trusted_founder (test_milestone2.VaultTests.test_manifest_requires_trusted_founder) ... ok
+test_member_without_a_valid_share_sends_signed_complaint (test_milestone2.VaultTests.test_member_without_a_valid_share_sends_signed_complaint) ... ok
+test_server_requires_a_distinct_threshold_and_preserves_approvals (test_milestone2.VaultTests.test_server_requires_a_distinct_threshold_and_preserves_approvals) ... ok
+test_threshold_validation_and_empty_file (test_milestone2.VaultTests.test_threshold_validation_and_empty_file) ... ok
+test_signature_is_bound_to_vote_and_member (test_milestone3.VoteTests.test_signature_is_bound_to_vote_and_member) ... ok
+test_vote_needs_every_ballot_and_a_unique_threshold (test_milestone3.VoteTests.test_vote_needs_every_ballot_and_a_unique_threshold) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.393s
+Ran 33 tests in 24.832s
 
 OK

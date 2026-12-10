@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Treasury Project · System design</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1f2937; font-size: 9.6pt; line-height: 1.38; }
+  .page { width: 210mm; height: 297mm; padding: 15mm 17mm 18mm; position: relative; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .kicker { color: #1f7a6a; font-weight: bold; font-size: 9pt; letter-spacing: .02em; margin: 0 0 1mm; }
+  h1 { font-size: 25pt; color: #172a45; margin: 0 0 1.5mm; line-height: 1.1; }
+  h2 { font-size: 12.5pt; color: #172a45; margin: 4.5mm 0 1.5mm; }
+  p { margin: 0 0 1.8mm; }
+  .lead { margin-bottom: 3mm; }
+  .mono { font-family: "Courier New", monospace; font-weight: bold; font-size: 10pt; }
+  table { width: 100%; border-collapse: collapse; margin: 1mm 0 1mm; font-size: 8.4pt; line-height: 1.3; }
+  th { background: #172a45; color: #fff; text-align: left; padding: 1.6mm 2mm; font-weight: bold; }
+  td { padding: 1.3mm 2mm; vertical-align: top; border-bottom: 1px solid #dfe6ea; }
+  tr:nth-child(even) td { background: #edf3f5; }
+  td.v { font-weight: bold; white-space: nowrap; }
+  .pub { color: #1f7a6a; font-weight: bold; }
+  .sec { color: #a3302a; font-weight: bold; }
+  .flow { background: #f3f6f8; border-left: 3px solid #1f7a6a; padding: 2mm 3mm; margin: 1mm 0 2mm; font-size: 8.8pt; }
+  .footer { position: absolute; left: 17mm; right: 17mm; bottom: 8mm; border-top: 1px solid #dfe6ea; padding-top: 1.5mm; font-size: 7.5pt; color: #4b5563; display: flex; justify-content: space-between; }
+  .two { display: flex; gap: 6mm; }
+  .two > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <p class="kicker">TREASURY PROJECT / ICS 505 CRYPTOGRAPHY</p>
+  <h1>System design</h1>
+  <p class="lead">A club treasury with authenticated access, a 3-of-5 threshold vault and private spending votes, plus the attacks that break deliberately weakened versions.</p>
+
+  <h2>Project group</h2>
+  <p class="mono">GROUP = 16003169-16004383-16006439-16009475</p>
+  <table>
+    <tr><th style="width:32%">Student</th><th style="width:18%">Student ID</th><th style="width:32%">Student</th><th>Student ID</th></tr>
+    <tr><td>Mohamed Shabrawy</td><td>16003169</td><td>Abdelrahman Ihab</td><td>16006439</td></tr>
+    <tr><td>Omar wael</td><td>16004383</td><td>Youssef Ashraf</td><td>16009475</td></tr>
+  </table>
+  <p>GROUP enters every certificate, every proof hash <i>H</i>, the HKDF channel label and every signed message. Login and vault arithmetic use RFC 3526 group 14 (<i>p</i>, <i>q</i> = (<i>p</i>−1)/2, <i>g</i> = 4). Signatures and ECDH use P-256. Seven programs run on one laptop over 127.0.0.1: the server on port 5050 and Mallory on 6000.</p>
+
+  <h2>Roles</h2>
+  <table>
+    <tr><th style="width:18%">Role</th><th>Responsibility</th></tr>
+    <tr><td class="v">Founder</td><td>Certifies the server and M1–M5, shares the vault key 3-of-5, signs and publishes the vault, then exits and keeps nothing.</td></tr>
+    <tr><td class="v">M1–M5</td><td>Hold their own signing key, login secret and vault share. They log in, sign requests, approve openings with proofs, and vote.</td></tr>
+    <tr><td class="v">Server</td><td>Checks certificates, logins, signatures, sequence numbers and proofs. It keeps the ledger, combines verified partial decryptions and adds encrypted ballots.</td></tr>
+    <tr><td class="v">Mallory</td><td>Attack demos only. A proxy on port 6000 between a member and the server (A1, frame replay), or a member that cheats (A5, <code>--cheat</code>).</td></tr>
+  </table>
+
+  <h2>Attacks: one line each (goal, weakness, fix)</h2>
+  <table>
+    <tr><th style="width:9%">Attack</th><th style="width:27%">Mallory's goal</th><th style="width:30%">Weakness (switched on with --weak)</th><th>Fix in the secure version</th></tr>
+    <tr><td class="v">A1</td><td>Sit between M1 and the server and read everything, including M1's login</td><td><code>unsigned-handshake</code>: nobody signs X and Y, so she runs her own ECDH with each side</td><td>Both sides sign [hs-…, GROUP, name, X, Y]. M1 rejects her substituted Y: "server handshake signature invalid". Even in the weak version she cannot change a signed request.</td></tr>
+    <tr><td class="v">A5</td><td>Stop the vault opening without being identified: M3 sends <i>d</i><sub>3</sub>·<i>g</i></td><td><code>no-proof</code>: <i>d<sub>i</sub></i> is sent without a Chaum–Pedersen proof</td><td>The server checks <i>g<sup>z</sup></i> = <i>T</i><sub>1</sub><i>h<sub>i</sub><sup>e</sup></i> and <i>c</i><sub>1</sub><sup><i>z</i></sup> = <i>T</i><sub>2</sub><i>d<sub>i</sub><sup>e</sup></i>, rejects M3, and opens the vault with another member.</td></tr>
+    <tr><td class="v">Replay</td><td>Get a captured encrypted request processed twice (capture 6)</td><td>None: this runs against the secure channel</td><td>Per-direction nonce counter in AES-GCM: "encrypted frame counter 3, expected 4" closes the connection.</td></tr>
+  </table>
+  <p>Bonus attacks A2, A3, A4, A6 and A7 were not chosen. <code>--weak no-encryption</code> exists only for the plaintext comparison capture.</p>
+
+  <h2>Verified results</h2>
+  <p>Both login methods and four signed requests are accepted. The vault opens with M1/M3/M5 and with M2/M4/M5 (same file), stays locked at two approvals, and works with 2-of-4 and 4-of-5. Votes 3–2 pass and 2–3 fail. A1 and A5 run in weak and secure mode. Captures 1_plain, 2_secure, 3_A1_mitm and 6_replayed_frame each match their program logs. All 33 automated tests pass.</p>
+  <div class="footer"><span>German International University / ICS 505</span><span>1</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <p class="kicker">MILESTONE 1</p>
+  <h1>Secure channel and login</h1>
+  <p class="lead">Frames are a 4-byte big-endian length plus JSON. After the three handshake messages, every frame is a 12-byte counter nonce followed by AES-256-GCM ciphertext.</p>
+  <table>
+    <tr><th style="width:22%">Value</th><th style="width:30%">Chosen by, when</th><th style="width:30%">Known by</th><th style="width:18%">Public / secret</th></tr>
+    <tr><td class="v">Founder key, founder.pub</td><td>Founder, once at setup</td><td>Private key: founder only. founder.pub: every program</td><td><span class="sec">secret</span> / <span class="pub">public</span></td></tr>
+    <tr><td class="v">Role signing key, certificate</td><td>Each role creates its P-256 key at setup. Founder signs {group, name, public_key, expires}</td><td>Private key: its owner only. Certificate: anyone it is sent to</td><td><span class="sec">secret</span> / <span class="pub">public</span></td></tr>
+    <tr><td class="v">x, y</td><td>Member (x) and server (y), fresh for every connection</td><td>Only the side that chose it. Erased when the connection ends</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">X = xP, Y = yP</td><td>Member, server, per connection</td><td>Both sides and anyone watching the wire</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">Handshake signatures</td><td>Server on [hs-server, GROUP, name, X, Y]. Member on [hs-member, …]</td><td>Both sides, on the wire</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">ECDH secret, 2 × 32-byte keys</td><td>Both endpoints, per connection. HKDF-SHA256, info = ICS505|GROUP|channel|SHA-256(transcript)</td><td>Member and server only</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">Nonce counter</td><td>Each sender: 0, 1, 2, … per direction</td><td>Visible in every encrypted frame</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">x_M</td><td>Member, once at registration (separate from its ECDSA key)</td><td>Member only</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">X_M = g^x_M</td><td>Member, at registration. The server keeps the first one per name</td><td>Member and server</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">k</td><td>Member, fresh for every login</td><td>Member only</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">R = g^k, z = k + e·x_M</td><td>Member, per login</td><td>Member and server (inside the channel)</td><td><span class="pub">public</span>: reveals nothing about x_M</td></tr>
+    <tr><td class="v">e (128-bit) or N</td><td>Server, fresh per login. Non-interactive: e = H("login", name, X_M, R, N), each N accepted once</td><td>Member and server</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">op, seq, body, sig</td><td>Member, per request. sig on [request, GROUP, name, seq, op, body]</td><td>Member and server. Ledger after acceptance</td><td><span class="pub">public</span> to the server</td></tr>
+  </table>
+  <h2>Message flow</h2>
+  <div class="flow">M → S {cert, X} → S → M {cert, Y, sig} → M → S {sig} → both derive keys → [AES-GCM] register X_M (once) → login: R → e → z (or N → R, z) → server checks g<sup>z</sup> = R·X_M<sup>e</sup> → signed request {op, seq, body, sig} → server checks signature and seq &gt; last → ledger.</div>
+  <h2>Live explanation</h2>
+  <p>Fresh x and y per connection give forward secrecy: a long-term signing key stolen later cannot rebuild old ECDH secrets. The login transcript (R, e, z) can be simulated without x_M, so it tells the server nothing about the secret. One reused ECDSA nonce gives two equations in two unknowns and exposes the private key, so the library draws a fresh nonce for every signature. Captures 1_plain and 2_secure show the same run in clear and encrypted. 3_A1_mitm shows that the X M1 sends differs from the X the server receives.</p>
+  <div class="footer"><span>German International University / ICS 505</span><span>2</span></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <p class="kicker">MILESTONE 2</p>
+  <h1>The Treasury Key</h1>
+  <p class="lead">The vault key is shared t-of-n (default 3-of-5, polynomial degree t−1). The server opens the vault from t verified partial decryptions. Nobody ever rebuilds s.</p>
+  <table>
+    <tr><th style="width:22%">Value</th><th style="width:30%">Chosen by, when</th><th style="width:30%">Known by</th><th style="width:18%">Public / secret</th></tr>
+    <tr><td class="v">s, a_1, a_2</td><td>Founder at setup. f(x) = s + a_1x + a_2x² mod q</td><td>Founder only, erased after setup. Nobody afterwards</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">s_i = f(i)</td><td>Founder at setup, written to member i's own file</td><td>Member i only</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">C_j = g^a_j, h = C_0</td><td>Founder at setup, signed in the vault manifest</td><td>Server and all members</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">h_i = ∏ C_j^(i^j)</td><td>Computed by anyone from the commitments</td><td>Everyone. Member i checks g^s_i = h_i</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">u, r</td><td>Founder at vault creation</td><td>Founder only, erased</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">m = g^u, file key</td><td>Founder at vault creation. Key = HKDF(m)</td><td>Founder (erased). Server only after t verified shares</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">c_1 = g^r, c_2 = m·h^r, AES-GCM file</td><td>Founder at vault creation</td><td>Server and members</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">Opening ID</td><td>Server, per signed open request</td><td>Server and members</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">w</td><td>Member, fresh for every proof</td><td>Member only</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">d_i = c_1^s_i, T_1, T_2, e, z</td><td>Member, per approval. e = H("dec", i, c_1, h_i, d_i, T_1, T_2)</td><td>Member and server (inside the channel)</td><td><span class="pub">public</span> to the server</td></tr>
+    <tr><td class="v">λ_i</td><td>Server, from the accepted indices: ∏ j·(j−i)<sup>−1</sup> mod q</td><td>Anyone can compute it</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">D = ∏ d_i^λ_i</td><td>Server at combination. m = c_2·D<sup>−1</sup></td><td>Server only</td><td><span class="sec">secret</span> (it yields m)</td></tr>
+  </table>
+  <h2>Message flow</h2>
+  <div class="flow">Founder → server: signed manifest {C_j, c_1, c_2, encrypted file}. Founder → Mi: s_i. Each Mi checks g<sup>s_i</sup> = h_i (signed complaint if not). M1 → S: signed vault-open → opening ID. Each approving Mi → S: d_i + proof → S checks both equations → after t accepted: λ_i, D, m, file key → AES-GCM decrypt → file returned to the requester only.</div>
+  <h2>A5 and live explanation</h2>
+  <p>Any t points fix a degree-(t−1) polynomial, so 3 shares determine s. With 2 shares, every value of s is still equally likely. The server computes D = c_1<sup>s</sup> "in the exponent" from the d_i and never learns s. A founder who kept s could open the vault alone; a distributed key generation (each member deals a polynomial) would remove that trust. <b>A5:</b> under <code>--weak no-proof</code> M3's d_3·g is accepted, the AES-GCM tag fails, and the log cannot say whose share was wrong. In the secure version the proof check fails for M3 only, the opening stays pending at 2/3, and M4 completes it with the identical file.</p>
+  <div class="footer"><span>German International University / ICS 505</span><span>3</span></div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <p class="kicker">MILESTONE 3</p>
+  <h1>Private spending vote</h1>
+  <p class="lead">Members encrypt a yes/no vote under the vault key h. The server multiplies the ballots and three members decrypt only the total, using the Milestone 2 proofs.</p>
+  <table>
+    <tr><th style="width:22%">Value</th><th style="width:30%">Chosen by, when</th><th style="width:30%">Known by</th><th style="width:18%">Public / secret</th></tr>
+    <tr><td class="v">Proposal, vote number</td><td>Member signs the spending request. Server assigns a fresh vote number</td><td>Server and members</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">v ∈ {0, 1}</td><td>Each member, when voting</td><td>That member only</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">r (ballot)</td><td>Each member, fresh per ballot</td><td>That member only</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">c_1 = g^r, c_2 = g^v·h^r</td><td>Member, per ballot</td><td>Server and all members (ballot board)</td><td><span class="pub">public</span> (hides v)</td></tr>
+    <tr><td class="v">Ballot signature</td><td>Member, on [ballot, GROUP, name, vote number, c_1, c_2]</td><td>Server and all members</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">C_1 = ∏c_1, C_2 = ∏c_2</td><td>Server after all five ballots. Each member recomputes it before approving</td><td>Server and members</td><td><span class="pub">public</span></td></tr>
+    <tr><td class="v">s_i, w</td><td>Member's share (Milestone 2) and a fresh proof nonce</td><td>That member only</td><td><span class="sec">secret</span></td></tr>
+    <tr><td class="v">d_i = C_1^s_i + proof</td><td>Approving member, per tally</td><td>Member and server</td><td><span class="pub">public</span> to the server</td></tr>
+    <tr><td class="v">g^T, T, outcome</td><td>Server after 3 verified approvals. T found by trying 0…n. Passes if T ≥ 3</td><td>Everyone</td><td><span class="pub">public</span></td></tr>
+  </table>
+  <h2>Message flow</h2>
+  <div class="flow">Signed proposal → vote number → five signed encrypted ballots (one per member) → server multiplies into (C_1, C_2) → each approving member verifies the full signed board and recomputes C_1 → three d_i with proofs → g<sup>T</sup> = C_2·D<sup>−1</sup> → T and APPROVED / REJECTED. Every step runs over the Milestone 1 channel as a signed request.</div>
+  <h2>Demo and limits</h2>
+  <p>The 3–2 vote passed and the 2–3 vote failed. Both stayed pending after two tally approvals. The server log contains only counts and the public total, never a vote. <b>Why multiplication adds:</b> (g<sup>r1</sup>, g<sup>v1</sup>h<sup>r1</sup>)·(g<sup>r2</sup>, g<sup>v2</sup>h<sup>r2</sup>) = (g<sup>r1+r2</sup>, g<sup>v1+v2</sup>h<sup>r1+r2</sup>). <b>Limit:</b> a member who encrypts v = 5 has a valid signature and valid group elements, so it is not caught. A zero-knowledge OR-proof (disjunctive Chaum–Pedersen) that the ballot encrypts 0 or 1 would stop it. The members' check of the whole board stops a dishonest server from getting a single ballot decrypted.</p>
+  <div class="footer"><span>German International University / ICS 505</span><span>4</span></div>
+</div>
+
+</body>
+</html>
