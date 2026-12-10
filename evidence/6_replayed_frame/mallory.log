@@ -1,0 +1,13 @@
+mallory  14:06:17  attack replay, victims' weakness: none (secure version); listening on 127.0.0.1:6000, server at 127.0.0.1:5050
+mallory  14:06:18  member connected from 127.0.0.1:61328 (connection 1)
+mallory  14:06:18  replay: relayed clear handshake frame 0 (577 bytes)
+mallory  14:06:18  replay: relayed clear handshake frame 1 (150 bytes)
+mallory  14:06:18  replay: captured encrypted frame counter=0 (568 bytes), cannot read it
+mallory  14:06:18  replay: captured encrypted frame counter=1 (584 bytes), cannot read it
+mallory  14:06:18  replay: captured encrypted frame counter=2 (563 bytes), cannot read it
+mallory  14:06:18  replay: captured encrypted frame counter=3 (239 bytes), cannot read it
+mallory  14:06:18  replay: RESENDING the same frame counter=3 (239 bytes) to the server
+mallory  14:06:18  server -> member: connection closed
+mallory  14:06:18  member -> server: connection closed
+mallory  14:06:18  replay: the server closed the connection after the repeated counter
+mallory  14:06:18  mallory stopped

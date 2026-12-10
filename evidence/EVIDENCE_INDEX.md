@@ -1,0 +1,44 @@
+# Evidence index
+
+GROUP `16003169-16004383-16006439-16009475`. Every capture sits in its own folder with the logs of **all programs from the same run**, as the Overview requires (Submission, item 4). Wireshark filter for all captures: `tcp.port == 5050 || tcp.port == 6000`. Use **Follow TCP Stream** to show a whole conversation.
+
+Verify any time (read-only, needs Wireshark's `tshark`):
+
+```sh
+python scripts/check_evidence.py evidence/1_plain evidence/2_secure evidence/3_A1_mitm evidence/6_replayed_frame
+```
+
+On 10 December 2026 all four printed **MATCHES**. For each capture, every handshake X and Y also appears in that folder's logs, and the capture time overlaps the log times.
+
+## Wireshark captures (Milestone 1 table)
+
+| Folder | How it was made | What to point at | Matching logs |
+|---|---|---|---|
+| [`1_plain/`](1_plain/) | `scripts/capture_evidence.sh`: server and M1 with `--weak no-encryption`. M1 registers, logs in interactively and sends one request | Packets 4/6/8 are the signed handshake. **Packet 14 `R=d1a90fb0`**, packet 16 `e`, **packet 18 `z=2cffb594`**, **packet 22 the signed request `spend 50 pizza`**, all readable in clear | `server.log` line `login M1 interactive: R=d1a90fb0 e=65984c3a z=2cffb594 … OK`; M1.log, founder.log, ledger.txt |
+| [`2_secure/`](2_secure/) | The same run with the secure version (made 8 Dec on a Docker Linux loopback) | Packets 4/6/8: three handshake messages in clear, GROUP in both certificates, `X=9947aa4f`, `Y=4dc1e49c`. After them only ciphertext, with nonce counters **0,1,2,3** in each direction (first 12 bytes of each frame) | server.log, M1.log, founder.log, ledger.txt, [`packet-index.txt`](2_secure/packet-index.txt) |
+| [`3_A1_mitm/`](3_A1_mitm/) | Attack A1: server and M1 with `--weak unsigned-handshake`, `python -m treasury.mallory --attack A1`, then a second connection with `--tamper` | **Two TCP connections per M1 run**: M1→Mallory on 6000 and Mallory→server on 5050. **The X differs: M1 sends `419b49eb` (packet 4), the server receives `aa3e1d0e` (packet 9).** The Y differs the same way (packets 11 and 13), and no handshake message carries a `sig`. Tamper run: M1 sends a 243-byte request (packet 85), and the server gets 245 bytes (packet 87), Mallory's `5000` | **mallory.log** shows M1's login `R`, `z` and the request in clear, plus `TAMPER: changed amount 50 -> 5000`. server.log: `rejected and closed: request signature … invalid` |
+| [`6_replayed_frame/`](6_replayed_frame/) | Secure version, `python -m treasury.mallory --attack replay --replay-counter 3` | Packets 45 and **47**: the same encrypted frame with **counter 3** twice on the server connection. Then the server closes (FIN) | server.log: `request M1 seq=1 … OK, ledger #1`, then `rejected and closed: encrypted frame counter 3, expected 4`. mallory.log: `RESENDING the same frame counter=3` |
+
+`4_A3_short_challenge` and `5_A4_replay` are only for the bonus attacks A3 and A4, which we did not choose.
+
+## Attack recordings (at most 3 minutes each, four steps)
+
+| Folder | Script (all four steps) | Logs of the recorded run | What the logs show |
+|---|---|---|---|
+| [`A1_recording/`](A1_recording/) | `PAUSE=6 ./scripts/demo_a1.sh` (52 s at this pace) | `weak_run_logs/`, `secure_run_logs/`, `terminal_output.txt` | Weak: Mallory reads `LOGIN PROOF R=… z=…` and the `SIGNED REQUEST`, and her tampered amount is rejected by the server. Secure: M1 `server handshake signature invalid`; Mallory `A1 FAILED` |
+| [`A5_recording/`](A5_recording/) | `PAUSE=6 ./scripts/demo_a5.sh` (92 s at this pace) | `weak_run_logs/`, `secure_run_logs/`, `terminal_output.txt` | Weak: three shares `accepted WITHOUT a proof`, then `AES-GCM authentication FAILED … nothing shows which d_i was wrong`. Secure: `share from M3 … proof FAILED, rejected`, pending 2/3, M4 approves, `M1,M4,M5 … file decrypted OK`, identical file |
+
+**Video files:** save the OBS recording as `A1_recording/A1_demo.mp4` and `A5_recording/A5_demo.mp4`. The scripts rewrite the two log folders on every run, so **record the run whose logs you keep**. Record once, then don't re-run the script before committing.
+
+A5 needs no Wireshark capture: it happens inside the encrypted channel and is shown with the program logs.
+
+## Other evidence already in the project
+
+| Folder | Content |
+|---|---|
+| [`secure-demo/`](secure-demo/) | Milestone 1 four-request demo: M1 and M2, both login methods, ledger |
+| [`milestone-2/`](milestone-2/) | Vault transcript (3-of-5 with both groups, 2-of-4, 4-of-5) and test output |
+| [`milestone-3/`](milestone-3/) | Vote transcript (3–2 pass, 2–3 fail) and the matching `server.log` with no individual vote in it |
+| [`tests.log`](tests.log) | Test output from the secure milestones |
+
+The Milestone 3 live checklist is in [`docs/Milestone-3-Demo-Checklist.md`](../docs/Milestone-3-Demo-Checklist.md).

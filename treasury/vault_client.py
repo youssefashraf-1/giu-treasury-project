@@ -2,7 +2,7 @@
 import base64
 
 from .config import G, P, Q
-from .encoding import parse_hex
+from .encoding import hex_prefix, parse_hex
 from .framing import ProtocolError
 from .identity import write_new
 from .opening import HEX_DIGITS, make_decryption_share
@@ -51,8 +51,24 @@ def run_vault_command(args, channel, sock, private, founder_key, log) -> None:
     if args.vault_check:
         print(f"{args.name}: share matches the founder's commitments")
         return
+    weak = getattr(args, "weak", frozenset())
+    cheat = getattr(args, "cheat", False)
     proof = make_decryption_share(share, index, manifest.c1, h_i)
-    result = send(args.seq + 1, "vault-share",
-                  {"opening": args.vault_approve, "vault": manifest.id, "proof": proof})
-    print(f"{args.name}: proof accepted for opening {result['opening']} "
+    if cheat:
+        # Attack A5: replace the honest d_i = c1^(s_i) with d_i * g. The proof still
+        # belongs to the honest d_i, so a server that checks proofs rejects it.
+        honest = parse_hex(proof["d"], HEX_DIGITS)
+        proof["d"] = format(honest * G % P, "x")
+        log.warning("CHEATING (A5): sending d_%d*g=%s instead of d_%d=%s",
+                    index, proof["d"][:8], index, hex_prefix(honest))
+    if "no-proof" in weak:
+        log.warning("WEAK no-proof: sending d_%d=%s WITHOUT a proof", index, proof["d"][:8])
+        body = {"opening": args.vault_approve, "vault": manifest.id, "d": proof["d"]}
+    else:
+        log.info("sending d_%d=%s with proof T1=%s T2=%s z=%s", index, proof["d"][:8],
+                 proof["T1"][:8], proof["T2"][:8], proof["z"][:8])
+        body = {"opening": args.vault_approve, "vault": manifest.id, "proof": proof}
+    result = send(args.seq + 1, "vault-share", body)
+    what = "share accepted WITHOUT a proof" if "no-proof" in weak else "proof accepted"
+    print(f"{args.name}: {what} for opening {result['opening']} "
           f"({result['verified']}/{result['threshold']} verified)")

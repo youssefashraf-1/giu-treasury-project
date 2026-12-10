@@ -14,7 +14,7 @@
 - [x] HKDF-SHA256 directional keys and AES-256-GCM framing with monotonic counters.
 - [x] Login-secret registration and interactive proof-of-knowledge login.
 - [x] Signed requests with strictly increasing sequence numbers.
-- [ ] Mandatory A1: implement `--weak unsigned-handshake`; demonstrate the MITM proxy and secure rejection.
+- [x] Mandatory A1: implement `--weak unsigned-handshake`; demonstrate the MITM proxy and secure rejection (`scripts/demo_a1.sh`).
 - [x] Non-interactive login with a one-time challenge.
 - [ ] Optional bonus attack.
 
@@ -24,7 +24,7 @@
 - [x] Encrypted vault file and erasure of founder's temporary secret values.
 - [x] Decryption shares with equality-of-discrete-logs proofs.
 - [x] Lagrange combination using any valid threshold-sized subset.
-- [ ] Mandatory A5: implement `--weak no-proof`; show invalid share damage and proof-based rejection.
+- [x] Mandatory A5: implement `--weak no-proof`; show invalid share damage and proof-based rejection (`scripts/demo_a5.sh`).
 - [ ] Optional bonus A6: implement `--weak no-share-check`.
 
 ## Milestone 3 — private spending vote
@@ -37,8 +37,8 @@
 ## Evaluation and submission
 - [x] Write test cases for normal behavior, invalid inputs and replay attempts.
 - [x] Secure test expectations are in the tests and observed results are in evidence/tests.log.
-- [ ] Capture the Milestone 1 Wireshark traces listed in the handout.
-- [x] Keep matching logs with the secure capture. Other captures are pending.
+- [x] Capture the Milestone 1 Wireshark traces listed in the handout (1_plain, 2_secure, 3_A1_mitm, 6_replayed_frame).
+- [x] Keep matching logs with every capture (`scripts/check_evidence.py`).
 - [x] README contains secure run commands. The project design sheet is four pages.
 - [ ] Complete the attack and later milestone run instructions.
 - [ ] Screen-record each required attack; keep each recording at or below three minutes.

@@ -1,0 +1,32 @@
+mallory  14:19:19  attack A1, victims' weakness: unsigned-handshake; listening on 127.0.0.1:6000, server at 127.0.0.1:5050
+mallory  14:19:27  member connected from 127.0.0.1:62584 (connection 1)
+mallory  14:19:27  A1: intercepted M1 hello on :6000, certificate for M1, X=d4257a86
+mallory  14:19:27  A1: sent M1's certificate to the server on :5050 with HER OWN X=3b8a74f6 (M1 sent X=d4257a86)
+mallory  14:19:27  A1: server sent Y=ba0deb2f with NO signature; she sends M1 her own Y=9c445d0f
+mallory  14:19:27  A1: two separate AES-GCM channels set up (M1<->Mallory, Mallory<->server); she now decrypts and re-encrypts every frame
+mallory  14:19:27  A1 read M1 -> server: registration X_M=c9e90227
+mallory  14:19:27  A1 read server -> M1: type=registration-ok
+mallory  14:19:27  A1 read M1 -> server: LOGIN mode=noninteractive
+mallory  14:19:27  A1 read server -> M1: challenge N=96ecc610
+mallory  14:19:27  A1 read M1 -> server: LOGIN PROOF R=c8b3bfe6 z=7cc45a85
+mallory  14:19:27  A1 read server -> M1: type=login-ok
+mallory  14:19:27  A1 read M1 -> server: SIGNED REQUEST op=spend seq=1 body={"amount":50,"reason":"pizza"} sig=30460221
+mallory  14:19:27  A1 read server -> M1: entry=1 seq=1 type=request-ok
+mallory  14:19:27  M1 -> server: connection closed
+mallory  14:19:27  server -> M1: stopped ([WinError 10058] A request to send or receive data was disallowed because the socket had already been shut down in that direction with a previous shutdown call)
+mallory  14:19:27  mallory stopped
+mallory  14:19:36  attack A1, victims' weakness: unsigned-handshake; listening on 127.0.0.1:6000, server at 127.0.0.1:5050
+mallory  14:19:37  member connected from 127.0.0.1:62596 (connection 1)
+mallory  14:19:37  A1: intercepted M1 hello on :6000, certificate for M1, X=9986c43f
+mallory  14:19:37  A1: sent M1's certificate to the server on :5050 with HER OWN X=eb0193bf (M1 sent X=9986c43f)
+mallory  14:19:37  A1: server sent Y=9a1073cc with NO signature; she sends M1 her own Y=ddfe0ef5
+mallory  14:19:37  A1: two separate AES-GCM channels set up (M1<->Mallory, Mallory<->server); she now decrypts and re-encrypts every frame
+mallory  14:19:37  A1 read M1 -> server: LOGIN mode=interactive R=6b600579
+mallory  14:19:37  A1 read server -> M1: challenge e=62047653
+mallory  14:19:37  A1 read M1 -> server: LOGIN PROOF z=45d3cc32
+mallory  14:19:37  A1 read server -> M1: type=login-ok
+mallory  14:19:37  A1 read M1 -> server: SIGNED REQUEST op=spend seq=2 body={"amount":50,"reason":"pizza"} sig=30450220
+mallory  14:19:37  A1 TAMPER: changed amount 50 -> 5000 and kept M1's signature=30450220
+mallory  14:19:37  server -> M1: connection closed
+mallory  14:19:37  M1 -> server: stopped ([WinError 10058] A request to send or receive data was disallowed because the socket had already been shut down in that direction with a previous shutdown call)
+mallory  14:19:37  mallory stopped

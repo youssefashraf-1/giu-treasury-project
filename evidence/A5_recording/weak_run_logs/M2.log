@@ -1,0 +1,17 @@
+M2       14:13:45  generated member signing key and exported public key
+M2       14:13:56  sent certificate and ephemeral X=8a22b09c
+M2       14:13:56  server certificate OK (group 16003169-16004383-16006439-16009475), Y=f91fcc85, handshake signature=30450221 OK
+M2       14:13:56  sent member handshake signature=30440220
+M2       14:13:56  sending registration X_M=109f9e22
+M2       14:13:56  sent AES-GCM counter=0 (568 bytes)
+M2       14:13:56  received AES-GCM counter=0 authentication OK
+M2       14:13:56  sending interactive commitment R=99601322
+M2       14:13:56  sent AES-GCM counter=1 (584 bytes)
+M2       14:13:56  received AES-GCM counter=1 authentication OK
+M2       14:13:56  received e=a6023ac2, sending proof z=1f9d80fd
+M2       14:13:56  sent AES-GCM counter=2 (563 bytes)
+M2       14:13:56  received AES-GCM counter=2 authentication OK
+M2       14:13:56  interactive login accepted
+M2       14:13:56  sent AES-GCM counter=3 (228 bytes)
+M2       14:13:56  received AES-GCM counter=3 authentication OK
+M2       14:13:57  founder signature and share commitment verified for vault ba583a2795b6
