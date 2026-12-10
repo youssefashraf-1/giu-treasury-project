@@ -1,0 +1,19 @@
+M1       14:05:02  generated member signing key and exported public key
+M1       14:05:09  WEAK MODE --weak no-encryption is ON: this member is deliberately insecure
+M1       14:05:09  sent certificate and ephemeral X=ef917bbf
+M1       14:05:09  server certificate OK (group 16003169-16004383-16006439-16009475), Y=e9a19eb9, handshake signature=30450220 OK
+M1       14:05:09  sent member handshake signature=30450221
+M1       14:05:09  sending registration X_M=b1a70c77
+M1       14:05:09  WEAK no-encryption: sent PLAINTEXT frame 0 (540 bytes)
+M1       14:05:09  WEAK no-encryption: received PLAINTEXT frame 0
+M1       14:05:09  sending interactive commitment R=d1a90fb0
+M1       14:05:09  WEAK no-encryption: sent PLAINTEXT frame 1 (556 bytes)
+M1       14:05:09  WEAK no-encryption: received PLAINTEXT frame 1
+M1       14:05:09  received e=65984c3a, sending proof z=2cffb594
+M1       14:05:09  WEAK no-encryption: sent PLAINTEXT frame 2 (535 bytes)
+M1       14:05:09  WEAK no-encryption: received PLAINTEXT frame 2
+M1       14:05:09  interactive login accepted
+M1       14:05:09  sending signed request seq=1 op='spend' signature=30440220
+M1       14:05:09  WEAK no-encryption: sent PLAINTEXT frame 3 (209 bytes)
+M1       14:05:09  WEAK no-encryption: received PLAINTEXT frame 3
+M1       14:05:09  server accepted seq=1 into ledger #1

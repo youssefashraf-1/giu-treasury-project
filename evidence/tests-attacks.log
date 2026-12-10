@@ -1,0 +1,15 @@
+test_secure_server_refuses_a_share_without_proof (tests.test_attacks.CheatingMember.test_secure_server_refuses_a_share_without_proof) ... ok
+test_with_proofs_the_cheater_is_rejected_and_another_member_opens (tests.test_attacks.CheatingMember.test_with_proofs_the_cheater_is_rejected_and_another_member_opens) ... ok
+test_without_proofs_the_vault_fails_and_nobody_knows_why (tests.test_attacks.CheatingMember.test_without_proofs_the_vault_fails_and_nobody_knows_why) ... ok
+test_a1_mallory_reads_everything_with_the_unsigned_handshake (tests.test_attacks.Handshakes.test_a1_mallory_reads_everything_with_the_unsigned_handshake) ... ok
+test_a1_signed_handshake_stops_mallory (tests.test_attacks.Handshakes.test_a1_signed_handshake_stops_mallory) ... ok
+test_a1_tampered_request_no_longer_matches_its_signature (tests.test_attacks.Handshakes.test_a1_tampered_request_no_longer_matches_its_signature) ... ok
+test_no_encryption_sends_plain_json (tests.test_attacks.Handshakes.test_no_encryption_sends_plain_json) ... ok
+test_replayed_frame_closes_the_channel (tests.test_attacks.Handshakes.test_replayed_frame_closes_the_channel) ... ok
+test_secure_member_refuses_an_unsigned_server (tests.test_attacks.Handshakes.test_secure_member_refuses_an_unsigned_server) ... ok
+test_unsigned_handshake_runs_without_any_signature (tests.test_attacks.Handshakes.test_unsigned_handshake_runs_without_any_signature) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.703s
+
+OK

@@ -3,7 +3,8 @@ import argparse
 import sqlite3
 
 from .channel import server_handshake
-from .config import DATA_DIR, DEFAULT_N, G, GROUP, HOST, P, Q, SERVER_PORT, validate_group
+from .config import DATA_DIR, DEFAULT_N, G, GROUP, HOST, P, Q, SERVER_PORT, WEAKNESS_NAMES
+from .config import validate_group
 from .encoding import H, hex_prefix, parse_hex
 from .framing import ProtocolError, require_fields
 from .identity import generate_identity, load_identity
@@ -66,10 +67,11 @@ def authenticate(sock, channel, name, state, log) -> None:
     channel.send(sock, {"type": "login-ok"}, log)
 
 
-def session(sock, address, identity, members, state, log, vault=None, votes=None) -> None:
+def session(sock, address, identity, members, state, log, vault=None, votes=None,
+            weak=frozenset()) -> None:
     name = f"peer at {address[0]}:{address[1]}"
     try:
-        name, member_key, member_cert, channel = server_handshake(sock, *identity, members, log)
+        name, member_key, member_cert, channel = server_handshake(sock, *identity, members, log, weak)
         authenticate(sock, channel, name, state, log)
         while True:
             request = channel.receive(sock, log)
@@ -115,6 +117,8 @@ def main() -> None:
     parser.add_argument("--host", choices=[HOST], default=HOST)
     parser.add_argument("--port", type=int, default=SERVER_PORT)
     parser.add_argument("--n", type=int, default=DEFAULT_N)
+    parser.add_argument("--weak", action="append", default=[], choices=sorted(WEAKNESS_NAMES),
+                        help="switch on a deliberate weakness for an attack demo (repeatable)")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--generate-key", action="store_true")
     action.add_argument("--ledger", action="store_true")
@@ -138,20 +142,23 @@ def main() -> None:
         identity = load_identity("server")
         state = TreasuryState(state_path)
         members = {f"M{i}" for i in range(1, args.n + 1)}
+        weak = frozenset(args.weak)
+        for weakness in sorted(weak):
+            log.warning("WEAK MODE --weak %s is ON: this server is deliberately insecure", weakness)
         vault = votes = None
         if VAULT_PATH.is_file():
             encrypted = EncryptedVault.load(identity[2])
             manifest = encrypted.manifest
             if manifest.member_count != args.n:
                 raise ProtocolError("server --n differs from the founder-signed vault roster")
-            vault = VaultService(encrypted, state_path)
+            vault = VaultService(encrypted, state_path, weak, log)
             votes = VoteService(manifest, state_path)
             log.info("loaded founder-signed vault %s (%d of %d)",
                      manifest.id[:12], manifest.threshold, manifest.member_count)
         log.info("loaded founder-signed server certificate for group %s", GROUP)
 
         def handle_connection(sock, address):
-            session(sock, address, identity, members, state, log, vault, votes)
+            session(sock, address, identity, members, state, log, vault, votes, weak)
 
         serve_connections(handle_connection, args.host, args.port, log)
     except KeyboardInterrupt:

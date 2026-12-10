@@ -5,7 +5,8 @@ from pathlib import Path
 import re
 
 from .channel import member_handshake
-from .config import DATA_DIR, DEFAULT_N, G, GROUP, HOST, P, Q, SERVER_PORT, validate_group
+from .config import DATA_DIR, DEFAULT_N, G, GROUP, HOST, P, Q, SERVER_PORT, WEAKNESS_NAMES
+from .config import validate_group
 from .encoding import hex_prefix, parse_hex
 from .framing import ProtocolError, decode_json, require_fields
 from .identity import generate_identity, load_identity, write_new
@@ -89,7 +90,12 @@ def main() -> None:
     vault.add_argument("--vote-status", type=int, metavar="ID", help="view the aggregate vote result")
     parser.add_argument("--choice", choices=["yes", "no"], help="local choice for --ballot")
     parser.add_argument("--output", type=Path, help="new destination file for --vault-status")
+    parser.add_argument("--weak", action="append", default=[], choices=sorted(WEAKNESS_NAMES),
+                        help="switch on a deliberate weakness for an attack demo (repeatable)")
+    parser.add_argument("--cheat", action="store_true",
+                        help="attack A5: send d_i * g instead of d_i with --vault-approve")
     args = parser.parse_args()
+    args.weak = frozenset(args.weak)
     uses_vault = (args.vault_check or args.vault_open or args.vault_approve is not None
                   or args.vault_status is not None)
     uses_vote = (args.vote_propose or args.ballot is not None or args.vote_approve is not None
@@ -98,6 +104,8 @@ def main() -> None:
         parser.error("vault and vote commands require --seq")
     if args.choice is not None and args.ballot is None:
         parser.error("--choice is only for --ballot")
+    if args.cheat and args.vault_approve is None:
+        parser.error("--cheat is only for --vault-approve")
     if (args.vault_status is not None) != (args.output is not None):
         parser.error("--vault-status and --output must be used together")
     two_requests = (args.vault_check or args.vault_approve is not None
@@ -120,10 +128,13 @@ def main() -> None:
             args.choice = getpass("Private ballot (yes/no): ").strip().lower()
             if args.choice not in ("yes", "no"):
                 raise ProtocolError("enter yes or no")
+        for weakness in sorted(args.weak):
+            log.warning("WEAK MODE --weak %s is ON: this member is deliberately insecure", weakness)
         private, certificate, founder_key = load_identity(args.name)
         secret, commitment = own_login_secret(args.name, args.register)
         with connect(args.host, args.port) as sock:
-            channel = member_handshake(sock, args.name, private, certificate, founder_key, log)
+            channel = member_handshake(sock, args.name, private, certificate, founder_key, log,
+                                       args.weak)
             if args.register:
                 log.info("sending registration X_M=%s", hex_prefix(commitment))
                 channel.send(sock, {"type": "register", "X_M": format(commitment, "x")}, log)

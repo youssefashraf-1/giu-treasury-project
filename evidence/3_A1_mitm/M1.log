@@ -1,0 +1,30 @@
+M1       14:05:36  generated member signing key and exported public key
+M1       14:05:43  WEAK MODE --weak unsigned-handshake is ON: this member is deliberately insecure
+M1       14:05:44  sent certificate and ephemeral X=419b49eb
+M1       14:05:44  WEAK unsigned-handshake: server certificate OK, Y=226669a1, NO handshake signature checked
+M1       14:05:44  sending registration X_M=81967c18
+M1       14:05:44  sent AES-GCM counter=0 (568 bytes)
+M1       14:05:44  received AES-GCM counter=0 authentication OK
+M1       14:05:44  sent AES-GCM counter=1 (68 bytes)
+M1       14:05:44  received AES-GCM counter=1 authentication OK
+M1       14:05:44  received N=6334d1da, sending proof R=48648642 z=32e83b8d
+M1       14:05:44  sent AES-GCM counter=2 (1082 bytes)
+M1       14:05:44  received AES-GCM counter=2 authentication OK
+M1       14:05:44  noninteractive login accepted
+M1       14:05:44  sending signed request seq=1 op='spend' signature=30450221
+M1       14:05:44  sent AES-GCM counter=3 (239 bytes)
+M1       14:05:44  received AES-GCM counter=3 authentication OK
+M1       14:05:44  server accepted seq=1 into ledger #1
+M1       14:05:46  WEAK MODE --weak unsigned-handshake is ON: this member is deliberately insecure
+M1       14:05:47  sent certificate and ephemeral X=b8d3ff6f
+M1       14:05:47  WEAK unsigned-handshake: server certificate OK, Y=5a8f183d, NO handshake signature checked
+M1       14:05:47  sending interactive commitment R=1d6c1161
+M1       14:05:47  sent AES-GCM counter=0 (584 bytes)
+M1       14:05:47  received AES-GCM counter=0 authentication OK
+M1       14:05:47  received e=2ebdd355, sending proof z=615d8f2c
+M1       14:05:47  sent AES-GCM counter=1 (563 bytes)
+M1       14:05:47  received AES-GCM counter=1 authentication OK
+M1       14:05:47  interactive login accepted
+M1       14:05:47  sending signed request seq=2 op='spend' signature=30450221
+M1       14:05:47  sent AES-GCM counter=2 (239 bytes)
+M1       14:05:47  connection or setup failed: Unexpected message fields

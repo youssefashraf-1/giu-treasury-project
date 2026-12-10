@@ -1,0 +1,190 @@
+server   14:14:32  generated server signing key and exported public key
+server   14:14:41  loaded founder-signed vault dcb7e48eff6a (3 of 5)
+server   14:14:41  loaded founder-signed server certificate for group 16003169-16004383-16006439-16009475
+server   14:14:41  listening on 127.0.0.1:5050
+server   14:14:42  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=4c57783f
+server   14:14:42  sent server certificate, Y=664e9270, handshake signature=30450221
+server   14:14:42  handshake M1: signature=30450221 OK
+server   14:14:42  received AES-GCM counter=0 authentication OK
+server   14:14:42  registration M1 X_M=14a61d99: stored first commitment
+server   14:14:42  sent AES-GCM counter=0 (54 bytes)
+server   14:14:42  received AES-GCM counter=1 authentication OK
+server   14:14:42  login M1 interactive: received R=c24a88e6, sending e=5ca5dea1163a7afc4e1627a9d07b7703
+server   14:14:42  sent AES-GCM counter=1 (87 bytes)
+server   14:14:42  received AES-GCM counter=2 authentication OK
+server   14:14:42  login M1 interactive: R=c24a88e6 e=5ca5dea1 z=c53f6fb4 X_M=14a61d99 g^z = R*X_M^e: OK
+server   14:14:42  sent AES-GCM counter=2 (47 bytes)
+server   14:14:42  received AES-GCM counter=3 authentication OK
+server   14:14:42  vault M1 vault-info seq=1 ledger #1 {}
+server   14:14:42  sent AES-GCM counter=3 (3023 bytes)
+server   14:14:43  connection M1 closed
+server   14:14:44  handshake M2: certificate OK (group 16003169-16004383-16006439-16009475), X=1e57122b
+server   14:14:44  sent server certificate, Y=737e6d69, handshake signature=30460221
+server   14:14:44  handshake M2: signature=30450221 OK
+server   14:14:44  received AES-GCM counter=0 authentication OK
+server   14:14:44  registration M2 X_M=ed7bfff4: stored first commitment
+server   14:14:44  sent AES-GCM counter=0 (54 bytes)
+server   14:14:44  received AES-GCM counter=1 authentication OK
+server   14:14:44  login M2 interactive: received R=1f4046c5, sending e=30d8b8304dbfecdc088c8bf11310f6da
+server   14:14:45  sent AES-GCM counter=1 (87 bytes)
+server   14:14:45  received AES-GCM counter=2 authentication OK
+server   14:14:45  login M2 interactive: R=1f4046c5 e=30d8b830 z=150315c6 X_M=ed7bfff4 g^z = R*X_M^e: OK
+server   14:14:45  sent AES-GCM counter=2 (47 bytes)
+server   14:14:45  received AES-GCM counter=3 authentication OK
+server   14:14:45  vault M2 vault-info seq=1 ledger #2 {}
+server   14:14:45  sent AES-GCM counter=3 (3023 bytes)
+server   14:14:45  connection M2 closed
+server   14:14:46  handshake M3: certificate OK (group 16003169-16004383-16006439-16009475), X=9938ec84
+server   14:14:46  sent server certificate, Y=78cf183e, handshake signature=30460221
+server   14:14:46  handshake M3: signature=30440220 OK
+server   14:14:46  received AES-GCM counter=0 authentication OK
+server   14:14:46  registration M3 X_M=89d8ed51: stored first commitment
+server   14:14:46  sent AES-GCM counter=0 (54 bytes)
+server   14:14:47  received AES-GCM counter=1 authentication OK
+server   14:14:47  login M3 interactive: received R=25422069, sending e=d585b6088e80dae496f39bc13af2abc7
+server   14:14:47  sent AES-GCM counter=1 (87 bytes)
+server   14:14:47  received AES-GCM counter=2 authentication OK
+server   14:14:47  login M3 interactive: R=25422069 e=d585b608 z=5ed4545d X_M=89d8ed51 g^z = R*X_M^e: OK
+server   14:14:47  sent AES-GCM counter=2 (47 bytes)
+server   14:14:47  received AES-GCM counter=3 authentication OK
+server   14:14:47  vault M3 vault-info seq=1 ledger #3 {}
+server   14:14:47  sent AES-GCM counter=3 (3023 bytes)
+server   14:14:47  connection M3 closed
+server   14:14:48  handshake M4: certificate OK (group 16003169-16004383-16006439-16009475), X=95397614
+server   14:14:48  sent server certificate, Y=14f36bfb, handshake signature=30460221
+server   14:14:48  handshake M4: signature=30460221 OK
+server   14:14:48  received AES-GCM counter=0 authentication OK
+server   14:14:48  registration M4 X_M=6a339406: stored first commitment
+server   14:14:48  sent AES-GCM counter=0 (54 bytes)
+server   14:14:48  received AES-GCM counter=1 authentication OK
+server   14:14:49  login M4 interactive: received R=27d7c370, sending e=e91e87e30cfdcae2b52cd6ac17333d24
+server   14:14:49  sent AES-GCM counter=1 (87 bytes)
+server   14:14:49  received AES-GCM counter=2 authentication OK
+server   14:14:49  login M4 interactive: R=27d7c370 e=e91e87e3 z=51581eb8 X_M=6a339406 g^z = R*X_M^e: OK
+server   14:14:49  sent AES-GCM counter=2 (47 bytes)
+server   14:14:49  received AES-GCM counter=3 authentication OK
+server   14:14:49  vault M4 vault-info seq=1 ledger #4 {}
+server   14:14:49  sent AES-GCM counter=3 (3023 bytes)
+server   14:14:49  connection M4 closed
+server   14:14:50  handshake M5: certificate OK (group 16003169-16004383-16006439-16009475), X=6ababe5d
+server   14:14:50  sent server certificate, Y=94c6661d, handshake signature=30450221
+server   14:14:50  handshake M5: signature=30440220 OK
+server   14:14:50  received AES-GCM counter=0 authentication OK
+server   14:14:50  registration M5 X_M=71893ec3: stored first commitment
+server   14:14:50  sent AES-GCM counter=0 (54 bytes)
+server   14:14:50  received AES-GCM counter=1 authentication OK
+server   14:14:51  login M5 interactive: received R=44a345ec, sending e=373c3bcc1ed12c1969578610163f61b1
+server   14:14:51  sent AES-GCM counter=1 (87 bytes)
+server   14:14:51  received AES-GCM counter=2 authentication OK
+server   14:14:51  login M5 interactive: R=44a345ec e=373c3bcc z=6ed6cb4a X_M=71893ec3 g^z = R*X_M^e: OK
+server   14:14:51  sent AES-GCM counter=2 (47 bytes)
+server   14:14:51  received AES-GCM counter=3 authentication OK
+server   14:14:51  vault M5 vault-info seq=1 ledger #5 {}
+server   14:14:51  sent AES-GCM counter=3 (3023 bytes)
+server   14:14:51  connection M5 closed
+server   14:14:52  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=bcaad70c
+server   14:14:52  sent server certificate, Y=b04bb95e, handshake signature=30450221
+server   14:14:52  handshake M1: signature=30460221 OK
+server   14:14:52  received AES-GCM counter=0 authentication OK
+server   14:14:52  login M1 interactive: received R=47cade93, sending e=a43ae4c57715e492ae9ace7a03cd217d
+server   14:14:52  sent AES-GCM counter=0 (87 bytes)
+server   14:14:52  received AES-GCM counter=1 authentication OK
+server   14:14:53  login M1 interactive: R=47cade93 e=a43ae4c5 z=1d479d33 X_M=14a61d99 g^z = R*X_M^e: OK
+server   14:14:53  sent AES-GCM counter=1 (47 bytes)
+server   14:14:53  received AES-GCM counter=2 authentication OK
+server   14:14:53  vault M1 vault-open seq=3 ledger #6 {'opening': 6, 'threshold': 3}
+server   14:14:53  sent AES-GCM counter=2 (92 bytes)
+server   14:14:53  connection M1 closed
+server   14:14:54  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=d21173ef
+server   14:14:54  sent server certificate, Y=48ddedb0, handshake signature=30450221
+server   14:14:54  handshake M1: signature=30440220 OK
+server   14:14:54  received AES-GCM counter=0 authentication OK
+server   14:14:54  login M1 interactive: received R=e32cd0f9, sending e=a56f0874be0767d60bdded8eeb6a3628
+server   14:14:54  sent AES-GCM counter=0 (87 bytes)
+server   14:14:54  received AES-GCM counter=1 authentication OK
+server   14:14:54  login M1 interactive: R=e32cd0f9 e=a56f0874 z=28f015cb X_M=14a61d99 g^z = R*X_M^e: OK
+server   14:14:54  sent AES-GCM counter=1 (47 bytes)
+server   14:14:54  received AES-GCM counter=2 authentication OK
+server   14:14:54  vault M1 vault-info seq=4 ledger #7 {}
+server   14:14:54  sent AES-GCM counter=2 (3023 bytes)
+server   14:14:55  received AES-GCM counter=3 authentication OK
+server   14:14:55  decryption share from M1: d=f3be88fb g^z = T1*h_i^e and c1^z = T2*d^e: proof OK
+server   14:14:55  vault M1 vault-share seq=5 ledger #8 {'opening': 6, 'verified': 1, 'threshold': 3, 'new_approval': True}
+server   14:14:55  sent AES-GCM counter=3 (125 bytes)
+server   14:14:55  connection M1 closed
+server   14:14:56  handshake M3: certificate OK (group 16003169-16004383-16006439-16009475), X=28ff170a
+server   14:14:56  sent server certificate, Y=74ed2597, handshake signature=30440220
+server   14:14:56  handshake M3: signature=30450221 OK
+server   14:14:56  received AES-GCM counter=0 authentication OK
+server   14:14:57  login M3 interactive: received R=c68d081a, sending e=bf0fbf9dda392b49862880c7d0702d36
+server   14:14:57  sent AES-GCM counter=0 (87 bytes)
+server   14:14:57  received AES-GCM counter=1 authentication OK
+server   14:14:57  login M3 interactive: R=c68d081a e=bf0fbf9d z=7cceeaf2 X_M=89d8ed51 g^z = R*X_M^e: OK
+server   14:14:57  sent AES-GCM counter=1 (47 bytes)
+server   14:14:57  received AES-GCM counter=2 authentication OK
+server   14:14:57  vault M3 vault-info seq=3 ledger #9 {}
+server   14:14:57  sent AES-GCM counter=2 (3023 bytes)
+server   14:14:57  received AES-GCM counter=3 authentication OK
+server   14:14:57  decryption share from M3: d=4e4f30ab g^z = T1*h_i^e and c1^z = T2*d^e: proof FAILED, rejected
+server   14:14:57  connection M3 rejected and closed: vault proof rejected
+server   14:14:59  handshake M5: certificate OK (group 16003169-16004383-16006439-16009475), X=29c42411
+server   14:14:59  sent server certificate, Y=6d8ba34a, handshake signature=30450221
+server   14:14:59  handshake M5: signature=30440220 OK
+server   14:14:59  received AES-GCM counter=0 authentication OK
+server   14:14:59  login M5 interactive: received R=f7971eb6, sending e=a4662cd9a333e6d56e584f677cfbd83f
+server   14:14:59  sent AES-GCM counter=0 (87 bytes)
+server   14:14:59  received AES-GCM counter=1 authentication OK
+server   14:14:59  login M5 interactive: R=f7971eb6 e=a4662cd9 z=1cd4af29 X_M=71893ec3 g^z = R*X_M^e: OK
+server   14:14:59  sent AES-GCM counter=1 (47 bytes)
+server   14:14:59  received AES-GCM counter=2 authentication OK
+server   14:14:59  vault M5 vault-info seq=3 ledger #10 {}
+server   14:14:59  sent AES-GCM counter=2 (3023 bytes)
+server   14:15:00  received AES-GCM counter=3 authentication OK
+server   14:15:00  decryption share from M5: d=1e543d3d g^z = T1*h_i^e and c1^z = T2*d^e: proof OK
+server   14:15:00  vault M5 vault-share seq=4 ledger #11 {'opening': 6, 'verified': 2, 'threshold': 3, 'new_approval': True}
+server   14:15:00  sent AES-GCM counter=3 (125 bytes)
+server   14:15:00  connection M5 closed
+server   14:15:01  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=8fd6ccc4
+server   14:15:01  sent server certificate, Y=56b9773b, handshake signature=30440220
+server   14:15:01  handshake M1: signature=30450220 OK
+server   14:15:01  received AES-GCM counter=0 authentication OK
+server   14:15:01  login M1 interactive: received R=601e90fe, sending e=c3b0baa8118437c519dfe71f29241cfb
+server   14:15:01  sent AES-GCM counter=0 (87 bytes)
+server   14:15:01  received AES-GCM counter=1 authentication OK
+server   14:15:01  login M1 interactive: R=601e90fe e=c3b0baa8 z=37b6d0a5 X_M=14a61d99 g^z = R*X_M^e: OK
+server   14:15:01  sent AES-GCM counter=1 (47 bytes)
+server   14:15:01  received AES-GCM counter=2 authentication OK
+server   14:15:01  vault M1 vault-status seq=6 ledger #12 {'opening': 6, 'verified': 2, 'threshold': 3, 'status': 'pending'}
+server   14:15:01  sent AES-GCM counter=2 (124 bytes)
+server   14:15:01  connection M1 closed
+server   14:15:02  handshake M4: certificate OK (group 16003169-16004383-16006439-16009475), X=34983f6a
+server   14:15:02  sent server certificate, Y=f4433054, handshake signature=30450221
+server   14:15:02  handshake M4: signature=30450221 OK
+server   14:15:02  received AES-GCM counter=0 authentication OK
+server   14:15:02  login M4 interactive: received R=47f6ded5, sending e=e7cd30fd4a0f1c02e5e3842e427ee4dd
+server   14:15:02  sent AES-GCM counter=0 (87 bytes)
+server   14:15:02  received AES-GCM counter=1 authentication OK
+server   14:15:03  login M4 interactive: R=47f6ded5 e=e7cd30fd z=40a041eb X_M=6a339406 g^z = R*X_M^e: OK
+server   14:15:03  sent AES-GCM counter=1 (47 bytes)
+server   14:15:03  received AES-GCM counter=2 authentication OK
+server   14:15:03  vault M4 vault-info seq=3 ledger #13 {}
+server   14:15:03  sent AES-GCM counter=2 (3023 bytes)
+server   14:15:03  received AES-GCM counter=3 authentication OK
+server   14:15:03  decryption share from M4: d=11ffa258 g^z = T1*h_i^e and c1^z = T2*d^e: proof OK
+server   14:15:03  vault M4 vault-share seq=4 ledger #14 {'opening': 6, 'verified': 3, 'threshold': 3, 'new_approval': True}
+server   14:15:03  sent AES-GCM counter=3 (125 bytes)
+server   14:15:03  connection M4 closed
+server   14:15:04  handshake M1: certificate OK (group 16003169-16004383-16006439-16009475), X=e68e348c
+server   14:15:04  sent server certificate, Y=0353f43c, handshake signature=30460221
+server   14:15:04  handshake M1: signature=30450220 OK
+server   14:15:04  received AES-GCM counter=0 authentication OK
+server   14:15:04  login M1 interactive: received R=51b68d88, sending e=3953a26c5ca4e887036edc55f40f59d8
+server   14:15:04  sent AES-GCM counter=0 (87 bytes)
+server   14:15:04  received AES-GCM counter=1 authentication OK
+server   14:15:05  login M1 interactive: R=51b68d88 e=3953a26c z=6c826437 X_M=14a61d99 g^z = R*X_M^e: OK
+server   14:15:05  sent AES-GCM counter=1 (47 bytes)
+server   14:15:05  received AES-GCM counter=2 authentication OK
+server   14:15:05  vault opening 6: combined d_i from M1,M4,M5 with Lagrange weights -> file decrypted OK
+server   14:15:05  vault M1 vault-status seq=8 ledger #15 {'opening': 6, 'verified': 3, 'threshold': 3, 'status': 'open'}
+server   14:15:05  sent AES-GCM counter=2 (187 bytes)
+server   14:15:05  connection M1 closed

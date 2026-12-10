@@ -100,12 +100,53 @@ class SecureChannel:
         return message
 
 
-def member_handshake(sock, name: str, private_key, certificate: dict, founder_key, log):
+class PlainChannel:
+    """WEAK no-encryption: same interface as SecureChannel, but frames are plain JSON."""
+
+    def __init__(self):
+        self.send_counter = 0
+        self.receive_counter = 0
+
+    def send(self, sock, message: dict, log) -> None:
+        frame = canonical_json(message)
+        send_frame(sock, frame)
+        log.info("WEAK no-encryption: sent PLAINTEXT frame %d (%d bytes)", self.send_counter, len(frame))
+        self.send_counter += 1
+
+    def receive(self, sock, log) -> dict | None:
+        frame = recv_frame(sock)
+        if frame is None:
+            return None
+        message = decode_json(frame)
+        if not isinstance(message, dict):
+            raise ProtocolError("expected JSON object")
+        log.info("WEAK no-encryption: received PLAINTEXT frame %d", self.receive_counter)
+        self.receive_counter += 1
+        return message
+
+
+def _channel(send_key: bytes, receive_key: bytes, weak):
+    return PlainChannel() if "no-encryption" in weak else SecureChannel(send_key, receive_key)
+
+
+def member_handshake(sock, name: str, private_key, certificate: dict, founder_key, log,
+                     weak=frozenset()):
     ephemeral, public = generate_p256_keypair()
     X = _point_hex(public)
     send_json(sock, {"cert": certificate, "X": X})
     log.info("sent certificate and ephemeral X=%s", X[2:10])
     reply = recv_json(sock)
+    if "unsigned-handshake" in weak:
+        # A1 weakness: nobody signs the handshake, so a proxy can swap X and Y unnoticed.
+        require_fields(reply, "cert", "Y")
+        certified_key(reply["cert"], founder_key, "server")
+        Y = reply["Y"]
+        peer = _decode_point(Y)
+        log.info("WEAK unsigned-handshake: server certificate OK, Y=%s, NO handshake signature checked",
+                 Y[2:10])
+        keys = derive_directional_keys(ephemeral.exchange(ec.ECDH(), peer), name, X, Y)
+        del ephemeral
+        return _channel(*keys, weak)
     if isinstance(reply, dict) and "sig" not in reply:
         raise ProtocolError("server handshake signature missing")
     require_fields(reply, "cert", "Y", "sig")
@@ -121,10 +162,11 @@ def member_handshake(sock, name: str, private_key, certificate: dict, founder_ke
     log.info("sent member handshake signature=%s", signature[:8])
     keys = derive_directional_keys(ephemeral.exchange(ec.ECDH(), peer), name, X, Y)
     del ephemeral
-    return SecureChannel(*keys)
+    return _channel(*keys, weak)
 
 
-def server_handshake(sock, private_key, certificate: dict, founder_key, members, log):
+def server_handshake(sock, private_key, certificate: dict, founder_key, members, log,
+                     weak=frozenset()):
     hello = require_fields(recv_json(sock), "cert", "X")
     name = hello["cert"].get("name") if isinstance(hello["cert"], dict) else None
     if name not in members:
@@ -135,6 +177,14 @@ def server_handshake(sock, private_key, certificate: dict, founder_key, members,
     log.info("handshake %s: certificate OK (group %s), X=%s", name, GROUP, X[2:10])
     ephemeral, public = generate_p256_keypair()
     Y = _point_hex(public)
+    if "unsigned-handshake" in weak:
+        send_json(sock, {"cert": certificate, "Y": Y})
+        log.info("WEAK unsigned-handshake: sent server certificate, Y=%s, NO signature; "
+                 "member signature NOT required", Y[2:10])
+        member_key_bytes, server_key_bytes = derive_directional_keys(
+            ephemeral.exchange(ec.ECDH(), peer), name, X, Y)
+        del ephemeral
+        return name, member_key, hello["cert"], _channel(server_key_bytes, member_key_bytes, weak)
     signature = sign(private_key, ["hs-server", GROUP, name, X, Y])
     send_json(sock, {"cert": certificate, "Y": Y, "sig": signature})
     log.info("sent server certificate, Y=%s, handshake signature=%s", Y[2:10], signature[:8])
@@ -148,4 +198,4 @@ def server_handshake(sock, private_key, certificate: dict, founder_key, members,
     member_key_bytes, server_key_bytes = derive_directional_keys(
         ephemeral.exchange(ec.ECDH(), peer), name, X, Y)
     del ephemeral
-    return name, member_key, hello["cert"], SecureChannel(server_key_bytes, member_key_bytes)
+    return name, member_key, hello["cert"], _channel(server_key_bytes, member_key_bytes, weak)
