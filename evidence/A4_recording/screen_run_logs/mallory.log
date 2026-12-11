@@ -1,0 +1,35 @@
+mallory  19:28:03  attack A1, victims' weakness: no-nonce; listening on 127.0.0.1:6000, server at 127.0.0.1:5050
+mallory  19:28:04  member connected from 127.0.0.1:63354 (connection 1)
+mallory  19:28:04  A1: intercepted M1 hello on :6000, certificate for M1, X=7839f6aa
+mallory  19:28:04  A1: sent M1's certificate to the server on :5050 with HER OWN X=aad3257a (M1 sent X=7839f6aa)
+mallory  19:28:04  A1: server sent Y=c7a1aa4a with NO signature; she sends M1 her own Y=a92b78bb
+mallory  19:28:04  A1: two separate AES-GCM channels set up (M1<->Mallory, Mallory<->server); she now decrypts and re-encrypts every frame
+mallory  19:28:04  A1 read M1 -> server: registration X_M=1014cf02
+mallory  19:28:04  A1 read server -> M1: type=registration-ok
+mallory  19:28:04  A1 read M1 -> server: LOGIN mode=noninteractive
+mallory  19:28:04  A1 read server -> M1: challenge N=7b5591af
+mallory  19:28:04  A1 read M1 -> server: LOGIN PROOF R=75dbac4c z=312b4bb7
+mallory  19:28:04  A4 recording: saved M1's public certificate and non-interactive proof R=75dbac4c z=312b4bb7 to /var/folders/b9/xfdvc6qx70n99wmtvlv9bchm0000gp/T/treasury-a4-replay.b2Oakk6c/mallory_recording.json
+mallory  19:28:04  A1 read server -> M1: type=login-ok
+mallory  19:28:04  M1 -> server: connection closed
+mallory  19:28:04  server -> M1: connection closed
+mallory  19:28:04  mallory stopped
+mallory  19:28:11  attack A4, victims' weakness: no-nonce; connecting directly to 127.0.0.1:5050
+mallory  19:28:11  A4: M1 is offline; Mallory connects directly to the server using M1's public certificate
+mallory  19:28:11  sent certificate and ephemeral X=f2ed6301
+mallory  19:28:11  WEAK unsigned-handshake: server certificate OK, Y=68e6ca51, NO handshake signature checked
+mallory  19:28:11  sent AES-GCM counter=0 (68 bytes)
+mallory  19:28:11  received AES-GCM counter=0 authentication OK
+mallory  19:28:11  A4: received fresh N=cfc42c4e and ignored it
+mallory  19:28:11  sent AES-GCM counter=1 (1082 bytes)
+mallory  19:28:11  received AES-GCM counter=1 authentication OK
+mallory  19:28:11  A4: replayed M1's recorded (R,z); server accepted login while M1 is offline
+mallory  19:28:18  attack A4, victims' weakness: none (secure version); connecting directly to 127.0.0.1:5050
+mallory  19:28:18  A4: M1 is offline; Mallory connects directly to the server using M1's public certificate
+mallory  19:28:18  sent certificate and ephemeral X=81c730ab
+mallory  19:28:18  WEAK unsigned-handshake: server certificate OK, Y=019a0ea8, NO handshake signature checked
+mallory  19:28:18  sent AES-GCM counter=0 (68 bytes)
+mallory  19:28:18  received AES-GCM counter=0 authentication OK
+mallory  19:28:18  A4: received fresh N=73187831 and ignored it
+mallory  19:28:18  sent AES-GCM counter=1 (1082 bytes)
+mallory  19:28:18  A4: replay rejected; server did not accept M1's recorded proof

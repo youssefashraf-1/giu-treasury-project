@@ -1,0 +1,15 @@
+M1       19:27:57  generated member signing key and exported public key
+M1       19:28:04  WEAK MODE --weak no-nonce is ON: this member is deliberately insecure
+M1       19:28:04  WEAK MODE --weak unsigned-handshake is ON: this member is deliberately insecure
+M1       19:28:04  sent certificate and ephemeral X=7839f6aa
+M1       19:28:04  WEAK unsigned-handshake: server certificate OK, Y=a92b78bb, NO handshake signature checked
+M1       19:28:04  sending registration X_M=1014cf02
+M1       19:28:04  sent AES-GCM counter=0 (568 bytes)
+M1       19:28:04  received AES-GCM counter=0 authentication OK
+M1       19:28:04  sent AES-GCM counter=1 (68 bytes)
+M1       19:28:04  received AES-GCM counter=1 authentication OK
+M1       19:28:04  WEAK no-nonce: building a replayable proof without the server nonce
+M1       19:28:04  received N=7b5591af, sending proof R=75dbac4c z=312b4bb7
+M1       19:28:04  sent AES-GCM counter=2 (1082 bytes)
+M1       19:28:04  received AES-GCM counter=2 authentication OK
+M1       19:28:04  noninteractive login accepted
