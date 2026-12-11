@@ -1,0 +1,33 @@
+M5       19:05:14  generated member signing key and exported public key
+M5       19:05:18  sent certificate and ephemeral X=4cd1eae5
+M5       19:05:18  server certificate OK (group 16003169-16004383-16006439-16009475), Y=cb4ccaf9, handshake signature=30450221 OK
+M5       19:05:18  sent member handshake signature=30440220
+M5       19:05:18  sending registration X_M=a6bff8c6
+M5       19:05:18  sent AES-GCM counter=0 (568 bytes)
+M5       19:05:18  received AES-GCM counter=0 authentication OK
+M5       19:05:18  sending interactive commitment R=ed818269
+M5       19:05:18  sent AES-GCM counter=1 (584 bytes)
+M5       19:05:18  received AES-GCM counter=1 authentication OK
+M5       19:05:18  received e=f8aac79d, sending proof z=6f058308
+M5       19:05:18  sent AES-GCM counter=2 (563 bytes)
+M5       19:05:18  received AES-GCM counter=2 authentication OK
+M5       19:05:18  interactive login accepted
+M5       19:05:18  sent AES-GCM counter=3 (232 bytes)
+M5       19:05:18  received AES-GCM counter=3 authentication OK
+M5       19:05:18  founder signature and share commitment verified for vault da97c6b376d1
+M5       19:05:20  sent certificate and ephemeral X=bd0c62c4
+M5       19:05:20  server certificate OK (group 16003169-16004383-16006439-16009475), Y=c68e16c9, handshake signature=30450221 OK
+M5       19:05:20  sent member handshake signature=30450221
+M5       19:05:20  sending interactive commitment R=196d8aa7
+M5       19:05:20  sent AES-GCM counter=0 (584 bytes)
+M5       19:05:21  received AES-GCM counter=0 authentication OK
+M5       19:05:21  received e=e4e3fd19, sending proof z=ab48bc2d
+M5       19:05:21  sent AES-GCM counter=1 (562 bytes)
+M5       19:05:21  received AES-GCM counter=1 authentication OK
+M5       19:05:21  interactive login accepted
+M5       19:05:21  sent AES-GCM counter=2 (227 bytes)
+M5       19:05:21  received AES-GCM counter=2 authentication OK
+M5       19:05:21  founder signature and share commitment verified for vault da97c6b376d1
+M5       19:05:21  sending d_5=e377340d with proof T1=d839619e T2=65f69840 z=748f71bf
+M5       19:05:21  sent AES-GCM counter=3 (2388 bytes)
+M5       19:05:21  received AES-GCM counter=3 authentication OK

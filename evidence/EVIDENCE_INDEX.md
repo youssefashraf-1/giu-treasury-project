@@ -28,6 +28,8 @@ On 10 December 2026 all five printed **MATCHES**. For each capture, every handsh
 |---|---|---|---|
 | [`A1_recording/`](A1_recording/) | `PAUSE=6 ./scripts/demo_a1.sh` | `A1_demo.mp4` (51 s), `weak_run_logs/`, `secure_run_logs/`, `terminal_output.txt`, `terminal_timeline.json` | Weak: Mallory reads `LOGIN PROOF R=… z=…` and the `SIGNED REQUEST`, and her tampered amount is rejected by the server. Secure: M1 `server handshake signature invalid`; Mallory `A1 FAILED` |
 | [`A5_recording/`](A5_recording/) | `PAUSE=6 ./scripts/demo_a5.sh` | `A5_demo.mp4` (86 s), `weak_run_logs/`, `secure_run_logs/`, `terminal_output.txt`, `terminal_timeline.json` | Weak: three shares `accepted WITHOUT a proof`, then `AES-GCM authentication FAILED … nothing shows which d_i was wrong`. Secure: `share from M3 … proof FAILED, rejected`, pending 2/3, M4 approves, `M1,M4,M5 … file decrypted OK`, identical file |
+| [`A5_recording/A5_screen.mov`](A5_recording/A5_screen.mov) | `PAUSE=6 ./scripts/demo_a5.sh`, screen-recorded on macOS (11 Dec) | `A5_screen.mov` (75 s), `screen_run_logs/weak/`, `screen_run_logs/secure/` | Real screen recording: Wireshark capturing on lo0 with `tcp.port == 5050 \|\| tcp.port == 6000` beside the terminal, all four steps. Weak: M3 sends `d_3*g`, three shares `accepted WITHOUT a proof`, AES-GCM FAILED. Secure: M3 `proof FAILED, rejected`, M4 approves, `M1,M4,M5 … file decrypted OK` (19:05:23 in the video and in `screen_run_logs/secure/server.log`) |
+| [`A4_recording/`](A4_recording/) | `PAUSE=6 ./scripts/demo_a4.sh` | `A4_demo.mp4` (32 s), `run_logs/` (weak and secure halves share one runtime), `terminal_output.txt`, `terminal_timeline.json` | Weak (`--weak no-nonce`): Mallory records M1's `LOGIN PROOF R=… z=…` through the A1 proxy; with M1 offline, her replay gives `login M1 noninteractive … g^z = R*X_M^e: OK`. Secure: same `(R,z)` against a fresh `N` gives `… FAILED`, `login proof rejected` |
 
 **How the videos were made:** `scripts/record_terminal.py` ran each demo script once, stored every output line with the second it appeared (`terminal_timeline.json`) and rendered that timeline at real speed into the MP4. The logs in the same folder come from that same run: every log line shown in the video is in `weak_run_logs/` or `secure_run_logs/`. The scripts rewrite the log folders on every run, so re-record (below) instead of re-running a demo on its own.
 
@@ -45,6 +47,6 @@ A5 needs no Wireshark capture: it happens inside the encrypted channel and is sh
 | [`secure-demo/`](secure-demo/) | Milestone 1 four-request demo: M1 and M2, both login methods, ledger |
 | [`milestone-2/`](milestone-2/) | Vault transcript (3-of-5 with both groups, 2-of-4, 4-of-5) and test output |
 | [`milestone-3/`](milestone-3/) | Vote transcript (3–2 pass, 2–3 fail) and the matching `server.log` with no individual vote in it |
-| [`tests.log`](tests.log) | Full test suite (33 tests, including the attack tests), all passing |
+| [`tests.log`](tests.log) | Full test suite (39 tests, including the attack tests), all passing |
 
 The Milestone 3 live checklist is in [`docs/Milestone-3-Demo-Checklist.md`](../docs/Milestone-3-Demo-Checklist.md).

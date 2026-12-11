@@ -1,0 +1,35 @@
+M3       19:04:48  generated member signing key and exported public key
+M3       19:04:51  sent certificate and ephemeral X=2fe6b866
+M3       19:04:51  server certificate OK (group 16003169-16004383-16006439-16009475), Y=3216ee06, handshake signature=30440220 OK
+M3       19:04:51  sent member handshake signature=30440220
+M3       19:04:51  sending registration X_M=cc3c5962
+M3       19:04:51  sent AES-GCM counter=0 (568 bytes)
+M3       19:04:51  received AES-GCM counter=0 authentication OK
+M3       19:04:51  sending interactive commitment R=9ddaac60
+M3       19:04:51  sent AES-GCM counter=1 (584 bytes)
+M3       19:04:51  received AES-GCM counter=1 authentication OK
+M3       19:04:51  received e=f7745b4f, sending proof z=2bd6a8d1
+M3       19:04:51  sent AES-GCM counter=2 (563 bytes)
+M3       19:04:51  received AES-GCM counter=2 authentication OK
+M3       19:04:51  interactive login accepted
+M3       19:04:51  sent AES-GCM counter=3 (232 bytes)
+M3       19:04:51  received AES-GCM counter=3 authentication OK
+M3       19:04:51  founder signature and share commitment verified for vault 56a8601e5082
+M3       19:04:59  WEAK MODE --weak no-proof is ON: this member is deliberately insecure
+M3       19:04:59  sent certificate and ephemeral X=16a0e246
+M3       19:04:59  server certificate OK (group 16003169-16004383-16006439-16009475), Y=3f363cb2, handshake signature=30450221 OK
+M3       19:04:59  sent member handshake signature=30450220
+M3       19:04:59  sending interactive commitment R=4b027f60
+M3       19:04:59  sent AES-GCM counter=0 (583 bytes)
+M3       19:04:59  received AES-GCM counter=0 authentication OK
+M3       19:04:59  received e=1448312e, sending proof z=4f0512ba
+M3       19:04:59  sent AES-GCM counter=1 (563 bytes)
+M3       19:05:00  received AES-GCM counter=1 authentication OK
+M3       19:05:00  interactive login accepted
+M3       19:05:00  sent AES-GCM counter=2 (227 bytes)
+M3       19:05:00  received AES-GCM counter=2 authentication OK
+M3       19:05:00  founder signature and share commitment verified for vault 56a8601e5082
+M3       19:05:00  CHEATING (A5): sending d_3*g=4eb9f105 instead of d_3=13ae7c41
+M3       19:05:00  WEAK no-proof: sending d_3=4eb9f105 WITHOUT a proof
+M3       19:05:00  sent AES-GCM counter=3 (822 bytes)
+M3       19:05:00  received AES-GCM counter=3 authentication OK

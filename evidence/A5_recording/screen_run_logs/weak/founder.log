@@ -1,0 +1,8 @@
+founder  19:04:47  created founder signing key and founder.pub for group 16003169-16004383-16006439-16009475
+founder  19:04:48  issued server: group=16003169-16004383-16006439-16009475 expires=2026-12-31 signature=30440220
+founder  19:04:48  issued M1: group=16003169-16004383-16006439-16009475 expires=2026-12-31 signature=30450221
+founder  19:04:48  issued M2: group=16003169-16004383-16006439-16009475 expires=2026-12-31 signature=30440220
+founder  19:04:48  issued M3: group=16003169-16004383-16006439-16009475 expires=2026-12-31 signature=30450220
+founder  19:04:48  issued M4: group=16003169-16004383-16006439-16009475 expires=2026-12-31 signature=30450221
+founder  19:04:48  issued M5: group=16003169-16004383-16006439-16009475 expires=2026-12-31 signature=30450220
+founder  19:04:49  published vault 56a8601e5082 (3 of 5); founder scalars were not saved

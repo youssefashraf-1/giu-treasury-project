@@ -1,0 +1,34 @@
+M3       19:05:14  generated member signing key and exported public key
+M3       19:05:17  sent certificate and ephemeral X=27c625c5
+M3       19:05:17  server certificate OK (group 16003169-16004383-16006439-16009475), Y=8f3b5abd, handshake signature=30460221 OK
+M3       19:05:17  sent member handshake signature=30460221
+M3       19:05:17  sending registration X_M=1099f628
+M3       19:05:17  sent AES-GCM counter=0 (568 bytes)
+M3       19:05:17  received AES-GCM counter=0 authentication OK
+M3       19:05:17  sending interactive commitment R=5250c522
+M3       19:05:17  sent AES-GCM counter=1 (584 bytes)
+M3       19:05:17  received AES-GCM counter=1 authentication OK
+M3       19:05:17  received e=79c92de3, sending proof z=12fd8231
+M3       19:05:17  sent AES-GCM counter=2 (563 bytes)
+M3       19:05:17  received AES-GCM counter=2 authentication OK
+M3       19:05:17  interactive login accepted
+M3       19:05:17  sent AES-GCM counter=3 (232 bytes)
+M3       19:05:17  received AES-GCM counter=3 authentication OK
+M3       19:05:17  founder signature and share commitment verified for vault da97c6b376d1
+M3       19:05:20  sent certificate and ephemeral X=8e746f84
+M3       19:05:20  server certificate OK (group 16003169-16004383-16006439-16009475), Y=401c6174, handshake signature=30460221 OK
+M3       19:05:20  sent member handshake signature=30440220
+M3       19:05:20  sending interactive commitment R=727993a4
+M3       19:05:20  sent AES-GCM counter=0 (584 bytes)
+M3       19:05:20  received AES-GCM counter=0 authentication OK
+M3       19:05:20  received e=37001fef, sending proof z=57e019ce
+M3       19:05:20  sent AES-GCM counter=1 (563 bytes)
+M3       19:05:20  received AES-GCM counter=1 authentication OK
+M3       19:05:20  interactive login accepted
+M3       19:05:20  sent AES-GCM counter=2 (227 bytes)
+M3       19:05:20  received AES-GCM counter=2 authentication OK
+M3       19:05:20  founder signature and share commitment verified for vault da97c6b376d1
+M3       19:05:20  CHEATING (A5): sending d_3*g=d59a44d6 instead of d_3=35669135
+M3       19:05:20  sending d_3=d59a44d6 with proof T1=5a85e4ba T2=5400b17e z=b96fc73a
+M3       19:05:20  sent AES-GCM counter=3 (2389 bytes)
+M3       19:05:20  connection or setup failed: Unexpected message fields
