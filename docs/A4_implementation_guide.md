@@ -1,5 +1,7 @@
 # A4 — Replayed Login (`--weak no-nonce`): Implementation Spec
 
+> **Status: implemented.** This is the team's original plan for A4, kept for the explanation in section 1 and the evaluation questions in section 6. The final version is `scripts/demo_a4.sh`; its evidence is `evidence/5_A4_replay/` and `evidence/A4_recording/A4_screen.mov`. One difference from the plan: the replay only logs Mallory in as M1, so no ledger entry is created (she has no M1 signing key to sign a request).
+
 **Goal (Mallory):** log in to the server **as M1 while M1 is not running**, by replaying a
 `(R, z)` login proof she recorded earlier. **Weaknesses switched on:** `no-nonce` (defeats the
 replay protection) **and** `unsigned-handshake` (lets her open a channel as M1 without M1's ECDSA

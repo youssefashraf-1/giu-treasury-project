@@ -201,8 +201,8 @@ It writes `evidence/1_plain` (`--weak no-encryption`), `evidence/3_A1_mitm` and 
 
 ## Course submission status
 
-- **Milestone 1:** Secure code, run logs and the four required captures are included: 1_plain, 2_secure, 3_A1_mitm and 6_replayed_frame. Optional A4 is implemented with a matching offline-login replay capture and accepted/rejected logs.
-- **Milestone 2:** Secure vault and threshold demo evidence are included. A5 runs in weak and secure modes with saved logs and an 86-second recording.
-- **Milestone 3:** Required secure voting and demo evidence are included. A7 is optional and not implemented.
-- **Tests and design sheet:** All 33 automated tests pass (`evidence/tests.log`). The four-page design sheet is `docs/Treasury-Design.pdf` (source `docs/Treasury-Design.html`).
-- **Project:** Team contributions, the TA invitation, live evaluation and course submission remain pending. The Overview lists 12 December 2026 as the deadline.
+- **Milestone 1:** Secure channel, both login methods and signed requests. Captures 1_plain, 2_secure, 3_A1_mitm, 5_A4_replay and 6_replayed_frame, each with the logs of all programs from the same run. Mandatory A1 and bonus A4 run in weak and secure modes.
+- **Milestone 2:** Threshold vault (3-of-5, also 2-of-4 and 4-of-5). Mandatory A5 runs in weak and secure modes.
+- **Milestone 3:** Private voting with signed encrypted ballots and a threshold tally. A7 is optional and not implemented.
+- **Recordings:** Screen recordings with Wireshark for A1, A5 and A4 (see `evidence/EVIDENCE_INDEX.md`).
+- **Tests and design sheet:** All 39 automated tests pass (`evidence/tests.log`). The four-page design sheet is `docs/Treasury-Design.pdf` (source `docs/Treasury-Design.html`).

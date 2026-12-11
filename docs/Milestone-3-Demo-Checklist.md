@@ -104,4 +104,4 @@ Multiplying the ciphertexts adds the exponents, so the product of the five ballo
 
 ## 7. A7 (optional bonus): not done
 
-`--weak unsigned-ballots` is listed in `config.py`, but nothing uses it yet. `mallory.py` implements A1 and the frame replay, not A7. The secure side (the ballot signature check) is already in place. Only show A7 if we implement it, because a bonus attack must be shown in **both** weak and secure modes.
+`--weak unsigned-ballots` is listed in `config.py`, but nothing uses it yet. `mallory.py` implements A1, A4 and the frame replay, not A7. The secure side (the ballot signature check) is already in place. Only show A7 if we implement it, because a bonus attack must be shown in **both** weak and secure modes.
