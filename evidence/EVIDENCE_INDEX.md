@@ -24,22 +24,13 @@ On 10 December 2026 all five printed **MATCHES**. For each capture, every handsh
 
 ## Attack recordings (at most 3 minutes each, four steps)
 
-| Folder | Script (all four steps) | Video and logs of the same run | What the video and logs show |
+Each attack was screen-recorded on macOS with Wireshark capturing on `lo0` (filter `tcp.port == 5050 || tcp.port == 6000`) beside the Terminal running the attack script.
+
+| Video | Script (all four steps) | Logs of the same run | What the video shows |
 |---|---|---|---|
-| [`A1_recording/A1_wireshark_demo.mov`](A1_recording/A1_wireshark_demo.mov) | `PAUSE=6 ./scripts/demo_a1.sh`, screen-recorded on macOS (10 Dec) | `A1_wireshark_demo.mov` (43 s) | Real screen recording: Wireshark capturing on lo0 beside the terminal, all four steps. Weak: Mallory reads M1's login and signed request, her tampered amount is rejected. Secure: M1 `server handshake signature invalid`, Mallory `A1 FAILED` |
-| [`A1_recording/`](A1_recording/) | `PAUSE=6 ./scripts/demo_a1.sh` | `A1_demo.mp4` (51 s), `weak_run_logs/`, `secure_run_logs/`, `terminal_output.txt`, `terminal_timeline.json` | Weak: Mallory reads `LOGIN PROOF R=… z=…` and the `SIGNED REQUEST`, and her tampered amount is rejected by the server. Secure: M1 `server handshake signature invalid`; Mallory `A1 FAILED` |
-| [`A5_recording/A5_screen.mov`](A5_recording/A5_screen.mov) | `PAUSE=6 ./scripts/demo_a5.sh`, screen-recorded on macOS (11 Dec) | `A5_screen.mov` (75 s), `screen_run_logs/weak/`, `screen_run_logs/secure/` | Real screen recording: Wireshark capturing on lo0 with `tcp.port == 5050 \|\| tcp.port == 6000` beside the terminal, all four steps. Weak: M3 sends `d_3*g`, three shares `accepted WITHOUT a proof`, AES-GCM FAILED. Secure: M3 `proof FAILED, rejected`, M4 approves, `M1,M4,M5 … file decrypted OK` (19:05:23 in the video and in `screen_run_logs/secure/server.log`) |
-| [`A5_recording/`](A5_recording/) | `PAUSE=6 ./scripts/demo_a5.sh` | `A5_demo.mp4` (86 s), `weak_run_logs/`, `secure_run_logs/`, `terminal_output.txt`, `terminal_timeline.json` | Weak: three shares `accepted WITHOUT a proof`, then `AES-GCM authentication FAILED … nothing shows which d_i was wrong`. Secure: `share from M3 … proof FAILED, rejected`, pending 2/3, M4 approves, `M1,M4,M5 … file decrypted OK`, identical file |
-| [`A4_recording/A4_screen.mov`](A4_recording/A4_screen.mov) | `PAUSE=6 ./scripts/demo_a4.sh`, screen-recorded on macOS (11 Dec) | `A4_screen.mov` (53 s), `screen_run_logs/` | Real screen recording with Wireshark on lo0 beside the terminal: M1 → Mallory on port 6000 while she records `(R,z)`, then her direct replay to 5050 accepted with `no-nonce` (19:28:11), then rejected with N restored: `g^z = R*X_M^e: FAILED` (19:28:18), as in `screen_run_logs/server.log` |
-| [`A4_recording/`](A4_recording/) | `PAUSE=6 ./scripts/demo_a4.sh` | `A4_demo.mp4` (32 s), `run_logs/` (weak and secure halves share one runtime), `terminal_output.txt`, `terminal_timeline.json` | Weak (`--weak no-nonce`): Mallory records M1's `LOGIN PROOF R=… z=…` through the A1 proxy; with M1 offline, her replay gives `login M1 noninteractive … g^z = R*X_M^e: OK`. Secure: same `(R,z)` against a fresh `N` gives `… FAILED`, `login proof rejected` |
-
-**Two kinds of video.** The `.mov` files (`A1_wireshark_demo.mov`, `A5_screen.mov`, `A4_screen.mov`) are real screen recordings with Wireshark open; each sits next to the logs of the run it shows. `A5_recording/A5_walkthrough.mov` is an earlier walkthrough of saved logs, kept for reference. The `.mp4` files are backups made as follows: `scripts/record_terminal.py` ran each demo script once, stored every output line with the second it appeared (`terminal_timeline.json`) and rendered that timeline at real speed into the MP4. The logs in the same folder come from that same run: every log line shown in the video is in `weak_run_logs/` or `secure_run_logs/`. The scripts rewrite the log folders on every run, so re-record (below) instead of re-running a demo on its own.
-
-```sh
-pip install pillow imageio-ffmpeg   # only needed to make the videos
-PAUSE=6 python scripts/record_terminal.py --title "PAUSE=6 ./scripts/demo_a1.sh" \
-    --out evidence/A1_recording/A1_demo.mp4 --timeline evidence/A1_recording/terminal_timeline.json \n    bash ./scripts/demo_a1.sh
-```
+| [`A1_recording/A1_wireshark_demo.mov`](A1_recording/A1_wireshark_demo.mov) (43 s, 10 Dec) | `PAUSE=6 ./scripts/demo_a1.sh` | Shown in the Terminal in the video | Weak: Mallory reads M1's `LOGIN PROOF R=… z=…` and the signed request; her tampered amount is rejected by the server. Secure: M1 `server handshake signature invalid`, Mallory `A1 FAILED` |
+| [`A5_recording/A5_screen.mov`](A5_recording/A5_screen.mov) (75 s, 11 Dec) | `PAUSE=6 ./scripts/demo_a5.sh` | [`screen_run_logs/weak/`](A5_recording/screen_run_logs/weak/), [`screen_run_logs/secure/`](A5_recording/screen_run_logs/secure/) | Weak: M3 sends `d_3*g`, three shares `accepted WITHOUT a proof`, AES-GCM FAILED and nothing shows who cheated. Secure: M3 `proof FAILED, rejected`, M4 approves, `M1,M4,M5 … file decrypted OK` (19:05:23 in the video and in `screen_run_logs/secure/server.log`) |
+| [`A4_recording/A4_screen.mov`](A4_recording/A4_screen.mov) (53 s, 11 Dec) | `PAUSE=6 ./scripts/demo_a4.sh` | [`screen_run_logs/`](A4_recording/screen_run_logs/) | M1 → Mallory on port 6000 while she records `(R,z)`; with M1 offline, her direct replay to 5050 is accepted with `no-nonce` (19:28:11); with N restored it fails, `g^z = R*X_M^e: FAILED` (19:28:18) |
 
 A5 needs no Wireshark capture: it happens inside the encrypted channel and is shown with the program logs.
 

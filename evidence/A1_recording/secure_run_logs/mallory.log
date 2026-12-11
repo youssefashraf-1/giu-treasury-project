@@ -1,7 +1,0 @@
-mallory  15:10:25  attack A1, victims' weakness: none (secure version); listening on 127.0.0.1:6000, server at 127.0.0.1:5050
-mallory  15:10:26  member connected from 127.0.0.1:50789 (connection 1)
-mallory  15:10:26  A1: intercepted M1 hello on :6000, certificate for M1, X=d3c6cbe1
-mallory  15:10:26  A1: sent M1's certificate to the server on :5050 with HER OWN X=551468ad (M1 sent X=d3c6cbe1)
-mallory  15:10:26  A1: server sent Y=e5e90b17 WITH signature=30440220 over (M1, X=551468ad, Y=e5e90b17); she cannot sign for her Y=dd57ae30, so she forwards the server's signature
-mallory  15:10:26  A1 FAILED: M1 closed the connection; the server's handshake signature did not match the X and Y that M1 saw
-mallory  15:10:26  mallory stopped

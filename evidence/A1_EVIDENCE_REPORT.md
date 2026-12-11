@@ -51,7 +51,7 @@ TSHARK=/Applications/Wireshark.app/Contents/MacOS/tshark CAPTURE_IFACE=lo0 ./scr
 
 **File:** `evidence/A1_recording/A1_wireshark_demo.mov` (≈43 s, under the 3-minute limit).
 Shows the macOS Terminal and the live Wireshark loopback capture side by side for a single
-`PAUSE=6 ./scripts/demo_a1.sh` run. (The older `A1_demo.mp4` is a terminal-only rendering and does **not** show Wireshark; this new clip adds the Wireshark window.)
+`PAUSE=6 ./scripts/demo_a1.sh` run.
 
 Key timestamps (approximate):
 
@@ -64,13 +64,13 @@ Key timestamps (approximate):
 | 0:37 | **STEP 4** — secure run: M1 logs `server handshake signature invalid`, `mallory` logs `A1 FAILED`; the stopping check is shown (`treasury/channel.py:157`) |
 | 0:43 | `Logs of this run saved in evidence/A1_recording/`; prompt returns |
 
-The Mac recording shows the Terminal logs from its own run. The separate `weak_run_logs/` and `secure_run_logs/` folders contain logs from the earlier Terminal-rendered demo.
+The logs of this run are shown in the Terminal in the recording.
 
 ---
 
 ## 3. Files produced / verified for this report
 
-- **Produced:** `evidence/A1_recording/A1_wireshark_demo.mov` (new Terminal + Wireshark recording); this report.
+- **Produced:** `evidence/A1_recording/A1_wireshark_demo.mov` (Terminal + Wireshark screen recording); this report.
 - **Verified (open in Wireshark + logs from the same run):** `1_plain.pcapng`, `2_secure.pcapng`, `3_A1_mitm.pcapng`, `6_replayed_frame.pcapng`, each against its adjacent logs — all `MATCHES`.
 
 ---
@@ -104,6 +104,6 @@ python scripts/check_evidence.py evidence/5_A4_replay
 
 The capture was checked on 10 December 2026 and reports **MATCHES**: six TCP data packets, a visible
 GROUP value, handshake points found in the logs, matching capture/log times, an encrypted login exchange,
-the accepted replay in Mallory's log, and the nonce-bound rejection in the server log. The A4 packet
-capture has no separate desktop video; the offline and secure outcomes are preserved in the matching
-program logs.
+the accepted replay in Mallory's log, and the nonce-bound rejection in the server log. The A4 screen
+recording with Wireshark is `evidence/A4_recording/A4_screen.mov`, with the logs of that run in
+`evidence/A4_recording/screen_run_logs/`.

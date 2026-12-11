@@ -42,4 +42,4 @@
 - [x] A4 replay capture shows acceptance with `no-nonce` and rejection when nonce binding is restored.
 - [x] README contains secure run commands. The project design sheet is four pages.
 - [x] Complete the attack and later milestone run instructions.
-- [x] Screen-record each required attack; keep each recording at or below three minutes (A1 51 s, A5 86 s, bonus A4 32 s).
+- [x] Screen-record each required attack; keep each recording at or below three minutes (A1 43 s, A5 75 s, bonus A4 53 s), with Wireshark open.

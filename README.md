@@ -160,7 +160,7 @@ Every weakness is switched on with `--weak <name>` on the server and the members
 | A4 replayed login | `./scripts/demo_a4.sh` | The server includes fresh `N` in `H("login", M1, X_M, R, N)`; the recorded `(R,z)` no longer verifies |
 | A5 cheating member | `./scripts/demo_a5.sh` | The server checks the Chaum–Pedersen proof of every `d_i` (`treasury/vault_service.py` → `opening.verify_decryption_share`) |
 
-For a recording of at most 3 minutes, slow the steps down with `PAUSE=6 ./scripts/demo_a1.sh`. Each run saves the logs of its weak and secure halves in `evidence/A1_recording/` or `evidence/A5_recording/`. The A1 screen recording with Wireshark is `evidence/A1_recording/A1_wireshark_demo.mov` (43 s). The recorded videos `A1_demo.mp4` (51 s), `A5_demo.mp4` (86 s) and the bonus `evidence/A4_recording/A4_demo.mp4` (32 s) are in their folders. `evidence/A5_recording/A5_screen.mov` (75 s) and `evidence/A4_recording/A4_screen.mov` (53 s) are real screen recordings of the A5 and A4 runs with Wireshark open, with each run's logs in `screen_run_logs/` next to the video. All are next to the logs of the run they show; `evidence/EVIDENCE_INDEX.md` explains how they were made.
+For a recording of at most 3 minutes, slow the steps down with `PAUSE=6`, for example `PAUSE=6 ./scripts/demo_a1.sh`. The screen recordings, made with Wireshark open beside the Terminal, are `evidence/A1_recording/A1_wireshark_demo.mov` (43 s), `evidence/A5_recording/A5_screen.mov` (75 s) and `evidence/A4_recording/A4_screen.mov` (53 s). The A5 and A4 folders also hold the logs of the recorded run in `screen_run_logs/`. See `evidence/EVIDENCE_INDEX.md` for what each video shows.
 
 To run A1 by hand, use separate terminals with the same `TREASURY_RUNTIME`:
 
@@ -198,7 +198,6 @@ It writes `evidence/1_plain` (`--weak no-encryption`), `evidence/3_A1_mitm` and 
 | `voting.py`, `vote_service.py`, `vote_client.py` | Ballot encryption, signed storage, and aggregate tally |
 | `mallory.py` | A1 man-in-the-middle proxy, A4 login replay, and encrypted-frame replay |
 | `tests/` | Secure-path, rejection and attack tests |
-| `scripts/record_terminal.py` | Records a demo script's terminal output with timing and renders it to MP4 |
 
 ## Course submission status
 
