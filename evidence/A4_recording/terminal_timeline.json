@@ -1,0 +1,247 @@
+{
+"title": "PAUSE=6 ./scripts/demo_a4.sh",
+"cols": 150,
+"exit_code": 0,
+"events": [
+[
+0.0,
+"$ PAUSE=6 ./scripts/demo_a4.sh"
+],
+[
+0.016,
+""
+],
+[
+0.016,
+"\u001b[1m=== STEP 1 - Goal: log in as M1 while M1 is offline by replaying a captured (R,z) proof ===\u001b[0m"
+],
+[
+6.895,
+""
+],
+[
+6.895,
+"\u001b[1m=== STEP 2 - Record M1's non-interactive proof through A1 with --weak no-nonce ===\u001b[0m"
+],
+[
+13.984,
+"M1       18:44:41  WEAK MODE --weak no-nonce is ON: this member is deliberately insecure"
+],
+[
+13.984,
+"M1       18:44:41  WEAK MODE --weak unsigned-handshake is ON: this member is deliberately insecure"
+],
+[
+13.984,
+"M1       18:44:41  WEAK unsigned-handshake: server certificate OK, Y=b4abb3ff, NO handshake signature checked"
+],
+[
+13.984,
+"M1       18:44:41  WEAK no-nonce: building a replayable proof without the server nonce"
+],
+[
+13.984,
+"M1       18:44:42  noninteractive login accepted"
+],
+[
+14.99,
+"--- mallory.log ---"
+],
+[
+14.998,
+"mallory  18:44:41  A1 read M1 -> server: LOGIN PROOF R=488eac50 z=1463eb12"
+],
+[
+14.998,
+"mallory  18:44:41  A4 recording: saved M1's public certificate and non-interactive proof R=488eac50 z=1463eb12 to /var/folders/b9/xfdvc6qx70n99wmtvlv9bchm0000gp/T/treasury-a4-replay.iFTiXcct/mallory_recording.json"
+],
+[
+14.998,
+""
+],
+[
+14.998,
+"\u001b[1m=== STEP 3 - Close M1; replay the saved proof over a new connection ===\u001b[0m"
+],
+[
+21.228,
+"mallory  18:44:49  attack A4, victims' weakness: no-nonce; connecting directly to 127.0.0.1:5050"
+],
+[
+21.234,
+"mallory  18:44:49  A4: M1 is offline; Mallory connects directly to the server using M1's public certificate"
+],
+[
+21.234,
+"mallory  18:44:49  sent certificate and ephemeral X=49d319a1"
+],
+[
+21.236,
+"mallory  18:44:49  WEAK unsigned-handshake: server certificate OK, Y=1bf8c065, NO handshake signature checked"
+],
+[
+21.236,
+"mallory  18:44:49  sent AES-GCM counter=0 (68 bytes)"
+],
+[
+21.237,
+"mallory  18:44:49  received AES-GCM counter=0 authentication OK"
+],
+[
+21.238,
+"mallory  18:44:49  A4: received fresh N=4a96151b and ignored it"
+],
+[
+21.238,
+"mallory  18:44:49  sent AES-GCM counter=1 (1082 bytes)"
+],
+[
+21.325,
+"mallory  18:44:49  received AES-GCM counter=1 authentication OK"
+],
+[
+21.325,
+"mallory  18:44:49  A4: replayed M1's recorded (R,z); server accepted login while M1 is offline"
+],
+[
+21.333,
+"--- server.log ---"
+],
+[
+21.335,
+"server   18:44:41  login M1 noninteractive: sending one-time N=bc37922bdea5c8c04bff75515f6cb4e9"
+],
+[
+21.335,
+"server   18:44:41  WEAK no-nonce: verifying the login without binding it to N"
+],
+[
+21.335,
+"server   18:44:42  login M1 noninteractive: R=488eac50 e=29b2d650 z=1463eb12 X_M=faf00921 g^z = R*X_M^e: OK"
+],
+[
+21.335,
+"server   18:44:49  login M1 noninteractive: sending one-time N=4a96151b9e455f7fbd9e8f1956b6bbae"
+],
+[
+21.335,
+"server   18:44:49  WEAK no-nonce: verifying the login without binding it to N"
+],
+[
+21.335,
+"server   18:44:49  login M1 noninteractive: R=488eac50 e=29b2d650 z=1463eb12 X_M=faf00921 g^z = R*X_M^e: OK"
+],
+[
+21.336,
+"--- mallory.log ---"
+],
+[
+21.338,
+"mallory  18:44:49  A4: replayed M1's recorded (R,z); server accepted login while M1 is offline"
+],
+[
+21.338,
+"\u001b[1m>>> The server accepted the login proof. A4 authenticates M1 but does not create a ledger request.\u001b[0m"
+],
+[
+21.526,
+""
+],
+[
+21.526,
+"\u001b[1m=== STEP 4 - Keep the unsigned handshake weak, restore nonce binding, and replay again ===\u001b[0m"
+],
+[
+27.948,
+"mallory  18:44:56  attack A4, victims' weakness: none (secure version); connecting directly to 127.0.0.1:5050"
+],
+[
+27.953,
+"mallory  18:44:56  A4: M1 is offline; Mallory connects directly to the server using M1's public certificate"
+],
+[
+27.953,
+"mallory  18:44:56  sent certificate and ephemeral X=c9c3c1d9"
+],
+[
+27.956,
+"mallory  18:44:56  WEAK unsigned-handshake: server certificate OK, Y=a46b646d, NO handshake signature checked"
+],
+[
+27.956,
+"mallory  18:44:56  sent AES-GCM counter=0 (68 bytes)"
+],
+[
+27.957,
+"mallory  18:44:56  received AES-GCM counter=0 authentication OK"
+],
+[
+27.957,
+"mallory  18:44:56  A4: received fresh N=945249be and ignored it"
+],
+[
+27.957,
+"mallory  18:44:56  sent AES-GCM counter=1 (1082 bytes)"
+],
+[
+28.045,
+"mallory  18:44:56  A4: replay rejected; server did not accept M1's recorded proof"
+],
+[
+28.052,
+"--- server.log ---"
+],
+[
+28.055,
+"server   18:44:41  login M1 noninteractive: sending one-time N=bc37922bdea5c8c04bff75515f6cb4e9"
+],
+[
+28.055,
+"server   18:44:42  login M1 noninteractive: R=488eac50 e=29b2d650 z=1463eb12 X_M=faf00921 g^z = R*X_M^e: OK"
+],
+[
+28.055,
+"server   18:44:49  login M1 noninteractive: sending one-time N=4a96151b9e455f7fbd9e8f1956b6bbae"
+],
+[
+28.055,
+"server   18:44:49  login M1 noninteractive: R=488eac50 e=29b2d650 z=1463eb12 X_M=faf00921 g^z = R*X_M^e: OK"
+],
+[
+28.055,
+"server   18:44:56  login M1 noninteractive: sending one-time N=945249be77654f0de9932792bd98a153"
+],
+[
+28.055,
+"server   18:44:56  login M1 noninteractive: R=488eac50 e=c8fc89b1 z=1463eb12 X_M=faf00921 g^z = R*X_M^e: FAILED"
+],
+[
+28.055,
+"server   18:44:56  connection M1 rejected and closed: login proof rejected"
+],
+[
+28.055,
+"--- mallory.log ---"
+],
+[
+28.057,
+"mallory  18:44:49  A4: replayed M1's recorded (R,z); server accepted login while M1 is offline"
+],
+[
+28.057,
+"mallory  18:44:56  A4: replay rejected; server did not accept M1's recorded proof"
+],
+[
+28.267,
+""
+],
+[
+28.267,
+"A4 evidence saved to evidence/5_A4_replay"
+],
+[
+28.267,
+""
+]
+]
+}

@@ -5,7 +5,7 @@
 - [x] Create and activate a virtual environment; install requirements.
 - [x] Run the baseline server and member in two terminals.
 - [x] Confirm `runtime/logs/server.log` and `runtime/logs/M1.log` are created.
-- [ ] Initialize a private GitHub repository and ensure every student commits their own work.
+- [x] Initialize a private GitHub repository and ensure every student commits their own work.
 
 ## Milestone 1 — secure channel and login
 - [x] Founder and program P-256 key generation and private-key storage.
@@ -42,4 +42,4 @@
 - [x] A4 replay capture shows acceptance with `no-nonce` and rejection when nonce binding is restored.
 - [x] README contains secure run commands. The project design sheet is four pages.
 - [x] Complete the attack and later milestone run instructions.
-- [x] Screen-record each required attack; keep each recording at or below three minutes (A1 51 s, A5 86 s).
+- [x] Screen-record each required attack; keep each recording at or below three minutes (A1 51 s, A5 86 s, bonus A4 32 s).

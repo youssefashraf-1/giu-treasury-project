@@ -48,23 +48,24 @@
   <h2>Roles</h2>
   <table>
     <tr><th style="width:18%">Role</th><th>Responsibility</th></tr>
-    <tr><td class="v">Founder</td><td>Certifies the server and M1–M5, shares the vault key 3-of-5, signs and publishes the vault, then exits and keeps nothing.</td></tr>
-    <tr><td class="v">M1–M5</td><td>Hold their own signing key, login secret and vault share. They log in, sign requests, approve openings with proofs, and vote.</td></tr>
-    <tr><td class="v">Server</td><td>Checks certificates, logins, signatures, sequence numbers and proofs. It keeps the ledger, combines verified partial decryptions and adds encrypted ballots.</td></tr>
-    <tr><td class="v">Mallory</td><td>Attack demos only. A proxy on port 6000 between a member and the server (A1, frame replay), or a member that cheats (A5, <code>--cheat</code>).</td></tr>
+    <tr><td class="v">Founder</td><td>Certifies the server and M1–M5, shares the vault key 3-of-5, publishes the signed vault, then keeps nothing.</td></tr>
+    <tr><td class="v">M1–M5</td><td>Each holds its own signing key, login secret and share; logs in, signs requests, approves openings, votes.</td></tr>
+    <tr><td class="v">Server</td><td>Checks certificates, logins, signatures, seq numbers and proofs; keeps the ledger; combines shares and ballots.</td></tr>
+    <tr><td class="v">Mallory</td><td>Attacks only: proxy on port 6000 (A1, frame replay), login replayer (A4), cheating member (A5, <code>--cheat</code>).</td></tr>
   </table>
 
   <h2>Attacks: one line each (goal, weakness, fix)</h2>
   <table>
     <tr><th style="width:9%">Attack</th><th style="width:27%">Mallory's goal</th><th style="width:30%">Weakness (switched on with --weak)</th><th>Fix in the secure version</th></tr>
-    <tr><td class="v">A1</td><td>Sit between M1 and the server and read everything, including M1's login</td><td><code>unsigned-handshake</code>: nobody signs X and Y, so she runs her own ECDH with each side</td><td>Both sides sign [hs-…, GROUP, name, X, Y]. M1 rejects her substituted Y: "server handshake signature invalid". Even in the weak version she cannot change a signed request.</td></tr>
+    <tr><td class="v">A1</td><td>Sit between M1 and the server and read everything, including M1's login</td><td><code>unsigned-handshake</code>: nobody signs X and Y, so she runs her own ECDH with each side</td><td>Both sides sign [hs-…, GROUP, name, X, Y]. M1 rejects her substituted Y: "server handshake signature invalid". Even when weak, she cannot change a signed request.</td></tr>
     <tr><td class="v">A5</td><td>Stop the vault opening without being identified: M3 sends <i>d</i><sub>3</sub>·<i>g</i></td><td><code>no-proof</code>: <i>d<sub>i</sub></i> is sent without a Chaum–Pedersen proof</td><td>The server checks <i>g<sup>z</sup></i> = <i>T</i><sub>1</sub><i>h<sub>i</sub><sup>e</sup></i> and <i>c</i><sub>1</sub><sup><i>z</i></sup> = <i>T</i><sub>2</sub><i>d<sub>i</sub><sup>e</sup></i>, rejects M3, and opens the vault with another member.</td></tr>
     <tr><td class="v">Replay</td><td>Get a captured encrypted request processed twice (capture 6)</td><td>None: this runs against the secure channel</td><td>Per-direction nonce counter in AES-GCM: "encrypted frame counter 3, expected 4" closes the connection.</td></tr>
+    <tr><td class="v">A4 (bonus)</td><td>Log in as M1 while M1 is offline, replaying its recorded (R, z)</td><td><code>no-nonce</code>: N is left out of H("login", …)</td><td>Fresh N inside H, accepted once: the replay gives "g<sup>z</sup> = R·X_M<sup>e</sup>: FAILED".</td></tr>
   </table>
-  <p>Bonus attacks A2, A3, A4, A6 and A7 were not chosen. <code>--weak no-encryption</code> exists only for the plaintext comparison capture.</p>
+  <p>Bonus attack chosen: A4. <code>--weak no-encryption</code> exists only for the plaintext comparison capture.</p>
 
   <h2>Verified results</h2>
-  <p>Both login methods and four signed requests are accepted. The vault opens with M1/M3/M5 and with M2/M4/M5 (same file), stays locked at two approvals, and works with 2-of-4 and 4-of-5. Votes 3–2 pass and 2–3 fail. A1 and A5 run in weak and secure mode. Captures 1_plain, 2_secure, 3_A1_mitm and 6_replayed_frame each match their program logs. All 33 automated tests pass.</p>
+  <p>Both login methods and four signed requests are accepted. The vault opens with M1/M3/M5 and with M2/M4/M5 (same file), stays locked at two approvals, and works with 2-of-4 and 4-of-5. Votes 3–2 pass and 2–3 fail. A1, A5 and bonus A4 run in weak and secure mode. Captures 1_plain, 2_secure, 3_A1_mitm, 5_A4_replay and 6_replayed_frame each match their program logs. All 39 automated tests pass.</p>
   <div class="footer"><span>German International University / ICS 505</span><span>1</span></div>
 </div>
 

@@ -109,7 +109,8 @@ class Handshakes(unittest.TestCase):
         """M1 <-> Mallory (A1 proxy) <-> server, all over real sockets."""
         member_sock, mallory_front = self.pair()
         mallory_back, server_sock = self.pair()
-        args = SimpleNamespace(listen_port=6000, server_port=5050, tamper=tamper, tamper_amount=5000)
+        args = SimpleNamespace(listen_port=6000, server_port=5050, tamper=tamper, tamper_amount=5000,
+                               record_login=False, record_file=None)
         with self.assertLogs("treasury-test-mallory", level="INFO") as seen:
             log = logging.getLogger("treasury-test-mallory")
             proxy, proxy_box = in_thread(mallory.attack_a1, mallory_front, mallory_back, args, log)

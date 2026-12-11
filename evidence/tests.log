@@ -1,6 +1,3 @@
-Full test suite, 10 December 2026, Windows 10, Python 3.13.7
-Command: python -m unittest discover -s tests -v
-
 test_secure_server_refuses_a_share_without_proof (test_attacks.CheatingMember.test_secure_server_refuses_a_share_without_proof) ... ok
 test_with_proofs_the_cheater_is_rejected_and_another_member_opens (test_attacks.CheatingMember.test_with_proofs_the_cheater_is_rejected_and_another_member_opens) ... ok
 test_without_proofs_the_vault_fails_and_nobody_knows_why (test_attacks.CheatingMember.test_without_proofs_the_vault_fails_and_nobody_knows_why) ... ok
@@ -34,8 +31,14 @@ test_server_requires_a_distinct_threshold_and_preserves_approvals (test_mileston
 test_threshold_validation_and_empty_file (test_milestone2.VaultTests.test_threshold_validation_and_empty_file) ... ok
 test_signature_is_bound_to_vote_and_member (test_milestone3.VoteTests.test_signature_is_bound_to_vote_and_member) ... ok
 test_vote_needs_every_ballot_and_a_unique_threshold (test_milestone3.VoteTests.test_vote_needs_every_ballot_and_a_unique_threshold) ... ok
+test_alternative_thresholds_require_a_full_quorum (test_vault_regressions.VaultRegressionTests.test_alternative_thresholds_require_a_full_quorum) ... ok
+test_load_rejects_ciphertext_that_differs_from_signed_digest (test_vault_regressions.VaultRegressionTests.test_load_rejects_ciphertext_that_differs_from_signed_digest) ... ok
+test_partial_proof_is_bound_to_the_ciphertext (test_vault_regressions.VaultRegressionTests.test_partial_proof_is_bound_to_the_ciphertext) ... ok
+test_approval_client_signs_a_proof_for_the_full_board_aggregate (test_voting_regressions.VotingRegressionTests.test_approval_client_signs_a_proof_for_the_full_board_aggregate) ... ok
+test_approval_client_stops_before_accessing_its_share_on_invalid_boards (test_voting_regressions.VotingRegressionTests.test_approval_client_stops_before_accessing_its_share_on_invalid_boards) ... ok
+test_five_member_tally_counts_edge_totals_and_applies_pass_boundary (test_voting_regressions.VotingRegressionTests.test_five_member_tally_counts_edge_totals_and_applies_pass_boundary) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 24.832s
+Ran 39 tests in 24.241s
 
 OK
